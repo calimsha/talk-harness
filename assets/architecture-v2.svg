@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 470" role="img" aria-labelledby="t d">
+<title id="t">V2: Claude Code agents with state and execution controls</title><desc id="d">The operator works through an LLM orchestrator. State writes use statectl. Handlers and helpers execute through hooks and Exegol MCP. Markdown skills supply knowledge. Scope remains an instruction.</desc>
+<style>svg{--fg:#eef0f3;--muted:#aeb4be;--border:#343b47;--surface:#161a20;--accent:#8aa9ff;--mint:#5fe3c4;font-family:Arial,sans-serif}rect{fill:var(--surface);stroke:var(--border);stroke-width:2}text{fill:var(--fg);font-size:26px}.small{font-size:21px;fill:var(--muted)}.label{font-size:19px;fill:var(--mint)}path{fill:none;stroke:var(--accent);stroke-width:2.5}.knowledge{stroke:var(--mint);stroke-dasharray:6 6}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent);stroke:none"/></marker></defs>
+<rect x="10" y="160" width="190" height="105" rx="8"/><text x="35" y="202">Operator</text><text class="small" x="35" y="238">Claude Code chat</text>
+<rect x="260" y="150" width="260" height="125" rx="8"/><text x="285" y="195">LLM orchestrator</text><text class="small" x="285" y="233">Chooses and dispatches</text><text class="small" x="285" y="259">the next work</text>
+<rect x="260" y="15" width="260" height="87" rx="8"/><text x="285" y="52">statectl MCP</text><text class="small" x="285" y="83">Validated state mutations</text>
+<rect x="610" y="15" width="255" height="87" rx="8"/><text x="635" y="53">state.json</text><text class="small" x="635" y="83">Durable engagement state</text>
+<rect x="610" y="150" width="255" height="125" rx="8"/><text x="635" y="194">Handler + helpers</text><text class="small" x="635" y="233">Scouts and generators</text><text class="small" x="635" y="259">Separate review roles</text>
+<rect x="950" y="150" width="255" height="125" rx="8"/><text x="975" y="194">Tool boundary</text><text class="small" x="975" y="231">guard-exec hook</text><text class="small" x="975" y="259">step-budget hook</text>
+<rect x="950" y="338" width="255" height="103" rx="8"/><text x="975" y="379">Exegol</text><text class="small" x="975" y="413">Via exegol-mcp</text>
+<rect x="610" y="338" width="255" height="103" rx="8"/><text x="635" y="379">Markdown skills</text><text class="small" x="635" y="413">Technique and methodology</text>
+<path d="M200 212H250" marker-end="url(#arrow)"/><path d="M390 150V112" marker-end="url(#arrow)"/><path d="M520 58H600" marker-end="url(#arrow)"/><path d="M520 212H600" marker-end="url(#arrow)"/><path d="M865 212H940" marker-end="url(#arrow)"/><path d="M1077 275V328" marker-end="url(#arrow)"/><path class="knowledge" d="M737 338V285" marker-end="url(#arrow)"/>
+<text class="label" x="16" y="348">STILL AN LLM-RUN LOOP</text><text class="small" x="16" y="382">Hooks constrain specific actions.</text><text class="small" x="16" y="414">They do not become the scheduler.</text>
+</svg>
