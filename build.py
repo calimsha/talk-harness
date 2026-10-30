@@ -61,7 +61,7 @@ for index, slide in enumerate(slides,1):
     lead = paragraph(slide.get('lead'), 'lead')
     body = listing(slide.get('bullets'))
     if kind == 'about':
-        body = f'<div class="about-copy">{head}{lead}{body}</div><figure class="portrait"><img src="assets/portrait.webp" alt="Portrait supplied by calimsha, wearing cat ears"><figcaption>calimsha</figcaption></figure>'
+        body = f'<div class="about-copy">{head}{lead}{body}</div><figure class="portrait"><img src="assets/portrait.webp" alt="Portrait supplied by calimsha, wearing cat ears"></figure>'
         head = lead = ''
     elif kind in ('title','closing'):
         head = '<div class="brand"><img src="assets/calimsec.svg" alt="Calimsec logo">calimsec</div>' + head
