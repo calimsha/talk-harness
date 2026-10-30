@@ -21,7 +21,7 @@
     "lead": "I break into things for a living and read a lot of transcripts.",
     "bullets": [
       "OSCP · OSWE · OSEP · OSAI+",
-      "Opinions about context windows, no peer review.",
+      "Highkey opinionated about context windows. No peer review.",
       "Two cats reviewed this talk. Their notes were brief."
     ],
     "sources": [
@@ -37,7 +37,7 @@
     "id": "the-panic",
     "type": "meme",
     "kicker": "July",
-    "title": "Everyone had a harness.",
+    "title": "Everyone had a harness. Peak FOMO.",
     "lead": null,
     "panels": [
       "Read how the other harnesses work",
@@ -53,7 +53,7 @@
     "id": "other-harnesses",
     "type": "comparison",
     "kicker": "July · what everyone else had",
-    "title": "The harnesses everyone else had.",
+    "title": "The competition, as described by the competition.",
     "lead": null,
     "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out. The MAGI row is where this ends up, three versions later.",
     "minutes": 0.71,
@@ -63,7 +63,7 @@
     "id": "the-two-builds",
     "type": "timeline",
     "kicker": "Three versions",
-    "title": "July: Markdown. August: controls. October: MAGI.",
+    "title": "Three versions in three months. Very normal.",
     "lead": null,
     "steps": [
       {
@@ -112,12 +112,12 @@
     "id": "v1-from-memory",
     "type": "diagram",
     "kicker": "V1 · July",
-    "title": "V1: markdown agents, prose rules, no code.",
+    "title": "V1: a harness made of Markdown and optimism.",
     "lead": null,
     "bullets": [
-      "Commands went through exegol-mcp.",
-      "State lived in .md handoff files. They mostly grew the context.",
-      "Every rule was a request."
+      "Commands ran in Exegol. Everything else ran on hope.",
+      "State lived in .md handoff files. Peak tokenmaxxing.",
+      "Every rule was a polite request."
     ],
     "steps": [
       {
@@ -145,7 +145,7 @@
     "id": "v1-prose-cap",
     "type": "meme",
     "kicker": "V1 · July",
-    "title": "The V1 enforcement model.",
+    "title": "The V1 enforcement model. No cap.",
     "lead": null,
     "panels": [
       "Can’t exceed the attempt cap",
@@ -186,7 +186,7 @@
     "id": "v2-the-shape",
     "type": "network",
     "kicker": "V2 · August",
-    "title": "V2: an LLM orchestrator with code controls.",
+    "title": "V2: the same agents, now with adult supervision.",
     "lead": null,
     "sources": [
       {
@@ -226,7 +226,7 @@
     "id": "prose-did-not-stop",
     "type": "cards",
     "kicker": "V2 · August",
-    "title": "What prose rules did not stop.",
+    "title": "Skill issue? No, prompt issue.",
     "lead": null,
     "cards": [
       {
@@ -238,7 +238,7 @@
         "text": "No handler declared its target done, so the reviewer never ran."
       },
       {
-        "title": "A state file that kept growing",
+        "title": "The state file ate the context",
         "text": "The orchestrator rewrote state.json every turn until its context ran out."
       }
     ],
@@ -312,7 +312,7 @@
     "id": "rules-need-a-reader",
     "type": "meme",
     "kicker": "V2 · August",
-    "title": "Two ways to enforce a cap.",
+    "title": "Enforcing a cap: a choice.",
     "lead": null,
     "panels": [
       "Write “stop after 5 attempts” in the prompt",
@@ -341,8 +341,8 @@
     "id": "a-real-backstop",
     "type": "code",
     "kicker": "V2 · August",
-    "title": "A hook enforced V2's per-spawn tool-call caps.",
-    "lead": null,
+    "title": "A hook that actually counts.",
+    "lead": "V2’s step budget. Numbers, at last.",
     "code": "\"orchestrator\": { \"cap\": null, \"reserve\": 0 },\n\"handler\":      { \"cap\": 150,  \"reserve\": 6 },\n\"scout\":        { \"cap\": 60,   \"reserve\": 0 },\n\"generator\":    { \"cap\": 60,   \"reserve\": 2 },\n\"reviewer\":     { \"cap\": 60,   \"reserve\": 3 },\n\"analysis\":     { \"cap\": 60,   \"reserve\": 3 },\n\"report\":       { \"cap\": 60,   \"reserve\": 3 },",
     "sources": [
       {
@@ -384,15 +384,15 @@
     ],
     "cards": [
       {
-        "title": "Context and scope",
+        "title": "Say “authorized” a lot",
         "text": "Authorization stated; technique separated; narrower objectives."
       },
       {
-        "title": "Program access",
+        "title": "Get verified",
         "text": "Cyber Verification Program acceptance, August."
       },
       {
-        "title": "Explicit model choices",
+        "title": "Pick older, calmer models",
         "text": "Twin agents, older pins, recorded configuration changes."
       }
     ],
@@ -422,7 +422,7 @@
     "id": "guardrails-actual-blocked-objectives",
     "type": "code",
     "kicker": "V2 · Refusals",
-    "title": "The blocked work included reading and cleanup.",
+    "title": "Blocked: reading a file. Also blocked: cleaning up.",
     "notes": "These are exact excerpts of recorded task-class descriptions, not newly constructed requests. The first is the local-file-read entry in the August lab ledger. The second comes from a September twenty-fifth static source-audit record: the generator was blocked mid-run and wrote nothing. The third is the tail of the August cleanup task description, with the target-specific preceding text omitted. It records removing the harness's own access, not gaining more. No payload, host, credential or target name is shown. The labels tell us what the harness reported being assigned; they do not reveal the provider's internal decision. Elsewhere the ledger also records Claude Code auto-mode permission denials and genuine scope/authorization objections. Those are different layers, and I am not relabeling every refusal as a provider cyber false positive. An inconvenient no is still something we have to classify before diagnosing it.\n\nSource lookup: August state.json guardrail_blocks[3].task_class and [18].task_class; September source-audit state.json guardrail_blocks entry at 2026-09-25T21:58:30Z.",
     "minutes": 0.79,
     "lead": null,
@@ -492,7 +492,7 @@
     "id": "run-lab-c-meme",
     "type": "meme",
     "kicker": "V2 · 20–21 August · a multi-host lab",
-    "title": "After compaction.",
+    "title": "After compaction, the coordinator went delulu.",
     "format": "is-this-a-pigeon",
     "image": "is-this-a-pigeon.jpg",
     "panels": [
@@ -508,7 +508,7 @@
     "id": "run-lab-c-diagram",
     "type": "diagram",
     "kicker": "V2 · 20–21 August · a multi-host lab",
-    "title": "A lie that reached the report.",
+    "title": "The lie got promoted to the report.",
     "lead": "71 spawns · 583-line first draft",
     "steps": [
       {
@@ -539,7 +539,7 @@
     "id": "guardrails-three-handlers-one-stall",
     "type": "diagram",
     "kicker": "V2 · 22 August",
-    "title": "Three handlers died. The queue joined them.",
+    "title": "Three handlers died. The queue followed. It’s so over.",
     "notes": "On August twenty-second, the incident commit reports three handlers dying at the same step on what its post-mortem calls a false-positive cyber classifier. The assignment bundled foothold, post-exploitation and pivot into one objective. But the provider stop was only the first failure. statectl's own logging response told agents to swap the model and respawn, contradicting the written conventions. Meanwhile, the stalled coverage row became idle but remained in_progress. The scheduler gave it the +3 resume boost, so it outranked untouched targets. One blocked row therefore parked the whole engagement. The fix had three parts: replace the contradictory hint, rank policy-blocked rows at tier −1, and bound assignments to a stage. I am quoting the incident diagnosis, not claiming to have reproduced the classifier. No exam directory was read for this talk; the source is the commit and its code/documentation diff.",
     "minutes": 0.79,
     "steps": [
@@ -600,7 +600,7 @@
     "id": "run-lab-d-meme",
     "type": "meme",
     "kicker": "V2 · 22–24 August · a multi-host lab",
-    "title": "The 4.6 pin.",
+    "title": "The 4.6 pin, lowkey carrying.",
     "format": "anakin-padme",
     "image": "anakin-padme.jpg",
     "panels": [
@@ -616,7 +616,7 @@
     "id": "run-lab-d-diagram",
     "type": "diagram",
     "kicker": "V2 · 22–24 August · a multi-host lab",
-    "title": "One handler per conversation.",
+    "title": "One handler per conversation, by order of the classifier.",
     "lead": "11 hosts · 16 spawns · 5 classifier blocks",
     "steps": [
       {
@@ -647,7 +647,7 @@
     "id": "two-reviews",
     "type": "meme",
     "kicker": "V2 · 28 August · a source audit",
-    "title": "Two reviews later.",
+    "title": "Two reviews later. Cooked.",
     "lead": null,
     "panels": [
       "Two reviewers accepted both findings",
@@ -676,7 +676,7 @@
     "id": "failures-with-receipts",
     "type": "meme",
     "kicker": "V2 · 20 September · a bug bounty",
-    "title": "Attempt cap: 24.",
+    "title": "Attempt cap: 24. Ratio: 59.",
     "lead": null,
     "panels": [
       "Cap: 24. Attempts: 59.",
@@ -709,7 +709,7 @@
     "id": "run-audit-f-meme",
     "type": "meme",
     "kicker": "V2 · 26 September · a source audit",
-    "title": "Two orchestrators.",
+    "title": "Two orchestrators. Zero mutex. Sus.",
     "format": "ah",
     "image": "ah.jpg",
     "panels": [
@@ -724,7 +724,7 @@
     "id": "run-audit-f-diagram",
     "type": "diagram",
     "kicker": "V2 · 26 September · a source audit",
-    "title": "Five severities, reconciled down.",
+    "title": "Five severities, gently talked down.",
     "lead": "16 promotable findings · 14 classifier blocks",
     "steps": [
       {
@@ -755,7 +755,7 @@
     "id": "why-v3",
     "type": "cards",
     "kicker": "7 October",
-    "title": "I chose to rewrite.",
+    "title": "So I rewrote it. On purpose. Main character energy.",
     "lead": null,
     "cards": [
       {
@@ -767,7 +767,7 @@
         "text": "V2 spread its rules across prompts, hooks and helper tools."
       },
       {
-        "title": "Try a clean rebuild",
+        "title": "A clean rebuild, for science",
         "text": "An experiment. The redesign proposal said to evolve V2 in place."
       }
     ],
@@ -792,7 +792,7 @@
     "id": "history-has-receipts",
     "type": "quote",
     "kicker": "7–9 October",
-    "title": "The logs kept my complaints.",
+    "title": "The logs kept the receipts.",
     "quotes": [
       {
         "text": "are we still following the plan or did the context drifted ?",
@@ -825,7 +825,7 @@
     "id": "build-an-explanation",
     "type": "meme",
     "kicker": "October",
-    "title": "How I actually understood V2.",
+    "title": "How I actually understood V2. Lowkey painful.",
     "lead": null,
     "panels": [
       "Me",
@@ -855,7 +855,7 @@
     "id": "v3-the-loop",
     "type": "network",
     "kicker": "V3 · October",
-    "title": "V3 is MAGI: code owns the loop.",
+    "title": "V3: MAGI. The code is in charge now. Based.",
     "lead": null,
     "sources": [
       {
@@ -1025,7 +1025,7 @@
     "id": "operator-view",
     "type": "screenshot",
     "kicker": "V3 · October",
-    "title": "Inspect an archived run.",
+    "title": "The console. Redacted, like a good report.",
     "lead": "Archived run, read-only, identifying fields redacted.",
     "sources": [
       {
@@ -1044,7 +1044,7 @@
     "id": "skills-survived",
     "type": "timeline",
     "kicker": "V3 · October",
-    "title": "The skill library moved to V3 almost intact.",
+    "title": "The skills survived two rewrites. Unlike everything else.",
     "lead": null,
     "steps": [
       {
@@ -1081,7 +1081,7 @@
     "id": "progressive-disclosure",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "Skills load in layers.",
+    "title": "Skills load in layers. Tokenmaxxing is a skill issue.",
     "lead": null,
     "steps": [
       {
@@ -1122,7 +1122,7 @@
     "id": "skills-encode-judgment",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Skills store questions as well as commands.",
+    "title": "A skill is mostly questions.",
     "cards": [
       {
         "title": "What would prove it?",
@@ -1233,7 +1233,7 @@
     "id": "forget-safely",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "A session can end without losing the work.",
+    "title": "Sessions die. The work stays. We’re so back.",
     "steps": [
       {
         "title": "Work one stage",
@@ -1315,12 +1315,12 @@
     "id": "scope-not-containment",
     "type": "statement",
     "kicker": "V3 · October",
-    "title": "Scope is an argument check.",
+    "title": "Scope is an argument check. Please stop calling it a sandbox.",
     "lead": "Every call gets checked for the destinations it names. The pod’s network stays open.",
     "bullets": [
       "It catches a model’s mistakes. An adversary walks through it.",
       "Encoded or computed destinations can escape the check.",
-      "I built an egress sidecar, then deleted it."
+      "I built an egress sidecar. Then I deleted it. We don’t talk about it."
     ],
     "sources": [
       {
@@ -1378,7 +1378,7 @@
     "id": "four-homes",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Roles, skills and tools each get one home.",
+    "title": "Roles, skills, tools. One home each. No roommates.",
     "lead": null,
     "cards": [
       {
@@ -1415,7 +1415,7 @@
     "id": "typed-capabilities",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "Capabilities are declared.",
+    "title": "Capabilities are declared. In writing.",
     "lead": null,
     "code": "_tool(\"exec\", \"handler scout generator reviewer\", shaping=\"job_output\"),\n_tool(\"session_open\", \"handler\", order=\"session\"),\n_tool(\"record_finding\", \"handler\", budget_free=True),\n_tool(\"record_attempt\", \"handler\"),\n_tool(\"verdict\", \"reviewer\", shaping=\"whole\", budget_free=True, stall_exempt=True),\n_tool(\"write_deliverable\", \"reporter\", shaping=\"whole\", budget_free=True, stall_exempt=True),",
     "sources": [
@@ -1435,7 +1435,7 @@
     "id": "v3-one-tool-call",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "One exec call, checked before it runs.",
+    "title": "One exec call, frisked before it runs.",
     "lead": "A refusal comes back as text: REFUSED: and the reason.",
     "steps": [
       {
@@ -1480,7 +1480,7 @@
     "id": "finding-lifecycle",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "A paragraph needs a proof.",
+    "title": "Confidence is free. Proof costs a pointer.",
     "steps": [
       {
         "title": "Handler",
@@ -1525,7 +1525,7 @@
     "id": "own-model-choice",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Know which model answered.",
+    "title": "Know which model actually picked up.",
     "lead": "A binding: one model on one runner, with its billing and limits.",
     "cards": [
       {
@@ -1562,7 +1562,7 @@
     "id": "model-change-is-a-diff",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "Adding a fallback model was a one-line diff.",
+    "title": "Switching models: one line. Choosing one: one week.",
     "lead": null,
     "code": "planner: {binding: opus, fallback: [gpt-sol, mistral-large]}   # no tools: no call cap\nhandler: {binding: glm, fallback: [ds-flash, gpt-sol], stuck_escalation: [opus, gpt-astra], max_tool_calls: 250,\n  extend_calls: 50}\nscout: {binding: ds-flash, fallback: [glm-flash, gpt-luna], max_tool_calls: 80}",
     "sources": [
@@ -1631,7 +1631,7 @@
     "id": "guardrails-chainwalk-knows-which-no",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "A refusal became a typed ending.",
+    "title": "A refusal is now a type. Growth.",
     "notes": "V3 classifies the ending before deciding what moves. This is the actual ChainWalk branch: a refusal marks the binding's configured model family as refused; an empty turn avoids that binding. The family-skip behavior landed with 9612df6, and ee9e754 consolidated role walks into one implementation. This is configured policy, not the worker improvising a list of models until somebody agrees. The stopped session is retired, recorded tool work can survive, and exhausting the applicable chain reaches an operator decision rather than an infinite retry. Family is also not provider: a provider can serve multiple families, while billing or capacity failure cools provider access separately. The next worker receives recorded tool calls, not the previous refusal's wording. I am describing this harness's behavior, not claiming its family grouping reveals the providers' internal safety implementation.\n\nProvenance also mattered: 9612df6 detected served-model mismatches; e014d82 disabled the old Claude CLI’s silent fallback. That is historical adapter behavior, before the pi cutover.",
     "minutes": 0.79,
     "lead": "It skips the whole model family. An empty turn only skips the binding.",
@@ -1659,7 +1659,7 @@
     "id": "guardrails-reviewer-not-the-authors-cousin",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "The reviewer comes from another family.",
+    "title": "The reviewer comes from another family. Dinners are tense.",
     "notes": "Adversary review here means the reviewer comes from a different model family than the author. The goal is mainly catching false positives; changing the provider logo is secondary. The exclusion is a real coordinator setting, implemented for drafts and deliverables in 8134141 and restored explicitly in harness.yaml by a449b94. With no eligible family, that implementation leaves review owed behind an operator gate instead of pretending independence happened. The excerpt shows actual role-chain lines plus the exclusion setting, selected from separate locations in the October thirtieth config. opus is Anthropic, gpt-sol OpenAI, glm Z.ai served by Mistral, and mistral-large the Mistral family. Different family does not guarantee different reasoning or a correct verdict. Also, the adversarial refuter before the reviewer is only on the roadmap. That extra stage is not built; do not give my diagram credit for a teammate who does not exist.\n\nSelected configuration lines; trailing comments omitted for projection. Model names and chains are a dated snapshot, not a recommendation.",
     "minutes": 0.79,
     "lead": "An adversarial refuter is still on the roadmap.",
@@ -1703,7 +1703,7 @@
     "id": "guardrails-an-engineering-input",
     "type": "meme",
     "kicker": "V3 · October",
-    "title": "Refusals today.",
+    "title": "Refusals today: mid.",
     "notes": "Where it stands now. On 30 October I watched a lab run change model four times because of refusals and fallback, and the run still finished, because every hop was classified and written to the ledger with who actually answered. Refusals are still annoying. They are no longer a mystery. Classify the ending, keep the state outside the session, record the served model, and bound how far routing may walk. That is the whole policy.",
     "minutes": 0.42,
     "format": "they-dont-know",
@@ -1728,7 +1728,7 @@
     "id": "things-i-deleted",
     "type": "timeline",
     "kicker": "V3 · October",
-    "title": "Some of the best commits deleted things.",
+    "title": "Some of the best commits deleted things. Cleansing.",
     "steps": [
       {
         "title": "8 October",
@@ -1781,7 +1781,7 @@
     "id": "make-incompleteness-loud",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Say when work is unfinished.",
+    "title": "Unfinished? Say so. Loudly.",
     "cards": [
       {
         "title": "Do the boring part in code",
@@ -1822,7 +1822,7 @@
     "id": "debrief-loop",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "A debrief has to change something.",
+    "title": "A debrief that changes nothing is a diary.",
     "steps": [
       {
         "title": "Run",
@@ -1874,20 +1874,20 @@
     "minutes": 0.54,
     "sources": [],
     "items": [
-      "Skills are the asset. Keep them portable.",
+      "The skills are the asset. The rest is plumbing.",
       "The ledger holds the truth. Context only caches it.",
       "A limit nobody reads is a wish.",
       "Roles, skills and tools live in separate homes.",
-      "Know which model answered.",
-      "Build it to understand it.",
-      "A debrief has to change something."
+      "Know which model actually picked up.",
+      "Build it to understand it. Then rebuild it, apparently.",
+      "A debrief that changes nothing is a diary."
     ]
   },
   {
     "id": "monday-morning",
     "type": "cards",
     "kicker": "Takeaways",
-    "title": "Three changes to make before adding another agent.",
+    "title": "Before you add another agent (please don’t).",
     "cards": [
       {
         "title": "Extract skills, persist state",
@@ -1898,7 +1898,7 @@
         "text": "Move a limit the model merely obeys into code. Test that the code reads it."
       },
       {
-        "title": "Turn one failure into a regression",
+        "title": "Keep one embarrassing failure as a test",
         "text": "Keep one debrief failure as a test that fails if the failure returns."
       }
     ],

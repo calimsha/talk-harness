@@ -70,7 +70,7 @@ for index, slide in enumerate(slides,1):
         comparison = json.loads((ROOT / 'comparison.json').read_text())
         rows = comparison['rows']
         slide.setdefault('sources', comparison['sources'])
-        body = '<table><thead><tr><th>Project</th><th>Layer</th><th>Who owns the loop?</th></tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in row) + '</tr>' for row in rows) + '</tbody></table>' + paragraph('Source descriptions, not a hands-on evaluation or performance ranking.', 'caption')
+        body = '<table><thead><tr><th>Project</th><th>Layer</th><th>Who owns the loop?</th></tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in row) + '</tr>' for row in rows) + '</tbody></table>' + paragraph('Their README, their words. I ran none of them.', 'caption')
     elif kind == 'table':
         cols = slide.get('columns', [])
         body = '<table class="grid"><thead><tr>' + ''.join(f'<th>{esc(c)}</th>' for c in cols) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in row) + '</tr>' for row in slide.get('rows', [])) + '</tbody></table>' + body
