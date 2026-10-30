@@ -63,7 +63,7 @@
     "id": "the-two-builds",
     "type": "timeline",
     "kicker": "Three versions",
-    "title": "Three versions in three months. Very normal.",
+    "title": "Three versions, July to October. Very normal.",
     "lead": null,
     "steps": [
       {
@@ -105,7 +105,7 @@
         "url": "../harnessV3"
       }
     ],
-    "notes": "The map for the next forty minutes. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
+    "notes": "The map for the next forty minutes: four months, three versions. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
     "minutes": 0.71
   },
   {

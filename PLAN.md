@@ -20,7 +20,7 @@
 | 2 | Why I’m qualified to be wrong about this | Pentester first, ML second. |
 | 3 | Everyone had a harness. Peak FOMO. (meme) | I started building in mid-to-late July 2026. |
 | 4 | The competition, as described by the competition. | Before building anything I looked at what existed. |
-| 5 | Three versions in three months. Very normal. | The map for the next forty minutes. |
+| 5 | Three versions, July to October. Very normal. | The map for the next forty minutes. |
 
 ### V1 · July — slides 6–8 · 2 min · leave at 5 min
 
