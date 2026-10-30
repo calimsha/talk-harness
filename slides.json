@@ -470,14 +470,14 @@
     "id": "guardrails-twins-needed-their-own-lore",
     "type": "meme",
     "kicker": "V2 · Refusals",
-    "title": "Naming things, part 1.",
-    "notes": "The August twenty-second commit introduced handler-46 and generator-46: small stubs reading the base role, rather than duplicated agent bodies. They were pinned to Opus 4.6. On August twenty-third the orchestrator moved back to 4.6 while handler and generator moved to Opus 5. September brought Opus 5.5 primaries, while those older twins stayed. Then October seventh renamed them handler-escalation and generator-escalation, because embedding the model version in the job title made every pin change a naming project. The handler twin was restricted to the blocked facet, not the whole target. This was an observed, recorded mechanism, not a universal claim that older is better. The October baseline actually changed the planned pin choice. And the September rationale correction explicitly stopped describing the older generation as a capability upgrade. Even the fallback acquired a maintenance burden. Naturally.",
+    "title": "Meet the twins.",
+    "notes": "The twins: small stub agents that read the base handler or generator role but ran on the older Opus 4.6 pin, used for a facet the newer pin kept refusing. The older pin had seen it all before. They were introduced on 22 August and renamed by role on 7 October, handler-46 becoming handler-escalation, because a role name that encodes a model pin goes stale the day the pin changes. That renaming is the small lesson; the bigger one is that in V2 the fallback lived in a file name, and in V3 it lives in a role’s chain.",
     "minutes": 0.42,
-    "format": "change-my-mind",
-    "image": "change-my-mind.jpg",
+    "format": "first-time",
+    "image": "first-time.jpg",
     "panels": [
-      "Name the role after the job",
-      ""
+      "handler-46, the Opus 4.6 twin",
+      "A new model pin, refused at the first exploit step"
     ],
     "sources": [
       {

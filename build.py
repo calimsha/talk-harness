@@ -49,7 +49,7 @@ def image_aspect(path):
     return 1.0
 
 # Panel index shown at each overlay position on the template (positions live in theme.css)
-OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4], 'change-my-mind': [0]}
+OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4], 'first-time': [0, 1]}
 
 slides = json.loads((ROOT / 'slides.json').read_text())
 main_count = len(slides)

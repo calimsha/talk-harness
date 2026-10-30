@@ -257,3 +257,7 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .slide-meme .slide-body:has(.meme-tall) h2{grid-column:1;grid-row:2}
 .meme-tall{grid-column:2;grid-row:1/span 3;align-self:start;justify-self:end}
 .meme-tall .stack,.meme-tall .stack img,.meme-tall img{max-height:740px}
+
+.ov-first-time-1,.ov-first-time-2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:none;background:none;padding:0;font-size:26px;line-height:1.08;width:46%;height:auto;text-align:center;justify-content:center}
+.ov-first-time-1{left:52%;top:4%}
+.ov-first-time-2{left:3%;top:54%}
