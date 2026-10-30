@@ -212,3 +212,11 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .reveal ol.numbered li{display:flex;align-items:baseline;gap:26px;font-size:36px;line-height:1.25;padding:0}
 .reveal ol.numbered .n{font-family:'Geist Mono',monospace;color:var(--mint);font-size:22px;min-width:44px}
 .slide-numbered h2{font-size:80px}
+
+@font-face{font-family:'Comic Neue';src:url('assets/fonts/ComicNeue-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+.ov-doge-1,.ov-doge-2,.ov-doge-3,.ov-doge-4,.ov-doge-5{font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;font-size:30px;text-transform:none;letter-spacing:0;background:none;padding:0;width:auto;height:auto;text-shadow:0 0 6px #000,0 0 2px #000}
+.ov-doge-1{left:5%;top:5%;color:#ff5ad9}
+.ov-doge-2{left:62%;top:14%;color:#7cff5a}
+.ov-doge-3{left:6%;top:44%;color:#ffd83d}
+.ov-doge-4{left:58%;top:62%;color:#5ad9ff}
+.ov-doge-5{left:40%;top:86%;color:#ff8a5a;font-size:36px}

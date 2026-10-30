@@ -31,7 +31,7 @@ def steps(values, kind):
     return f'<ol class="{kind}">' + ''.join(f'<li><span class="step-index">{i:02}</span><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></li>' for i,v in enumerate(values,1)) + '</ol>'
 
 # Panel index shown at each overlay position on the template (positions live in theme.css)
-OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1]}
+OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4]}
 
 slides = json.loads((ROOT / 'slides.json').read_text())
 main_count = len(slides)

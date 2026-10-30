@@ -173,11 +173,14 @@
     "title": "V1, week one.",
     "notes": "The first version was markdown skills and agents inside Claude Code, started in mid-to-late July. Refusals were there from day one. They tended to arrive near exploitation, which is an inconvenient place for a pentest assistant to discover a scheduling conflict. Sometimes the agent stopped before starting; sometimes it died halfway through work. And the same task did not always get the same outcome. That made this an operational problem immediately, not a surprise discovered after the rewrite. I am not assigning July a refusal percentage or inventing a model comparison. The artifact I can still supply from that period is the operator's extremely developed sigh.",
     "minutes": 0.42,
-    "format": "stonks",
-    "image": "stonks.jpg",
+    "format": "doge",
+    "image": "doge.jpg",
     "panels": [
-      "Refusals",
-      "Harness: still a draft"
+      "such refusal",
+      "very july",
+      "no harness yet",
+      "much markdown",
+      "wow"
     ],
     "sources": [],
     "lead": null
@@ -264,7 +267,7 @@
     "type": "timeline",
     "kicker": "V2 · August",
     "title": "Ten days of bolting controls onto prompts.",
-    "lead": null,
+    "lead": "many hooks. such enforcement. wow.",
     "steps": [
       {
         "title": "15 Aug",
@@ -1026,7 +1029,7 @@
     "type": "screenshot",
     "kicker": "V3 · October",
     "title": "The console. Redacted, like a good report.",
-    "lead": "Archived run, read-only, identifying fields redacted.",
+    "lead": "much console. very redacted. wow.",
     "sources": [
       {
         "label": "Sanitised archived operator view",
@@ -1045,7 +1048,7 @@
     "type": "timeline",
     "kicker": "V3 · October",
     "title": "The skills survived two rewrites. Unlike everything else.",
-    "lead": null,
+    "lead": "such portable. many references. wow.",
     "steps": [
       {
         "title": "V2 · August",
@@ -1912,7 +1915,7 @@
     "type": "closing",
     "kicker": "calimsec",
     "title": "Questions? Please do not ask the clanker.",
-    "lead": null,
+    "lead": "such questions. no clanker. wow.",
     "bullets": [
       "calimsec.com",
       "calimsha on Discord · Twitter · GitHub"
