@@ -21,8 +21,8 @@
     "lead": "I break into things for a living and read a lot of transcripts.",
     "bullets": [
       "OSCP · OSWE · OSEP · OSAI+",
-      "Highkey opinionated about context windows. No peer review.",
-      "Two cats reviewed this talk. Their notes were brief."
+      "Highkey opinionated about context windows. Zero ML credentials.",
+      "Peer review: two cats. Verdict: revise. Reason: lunch."
     ],
     "sources": [
       {
@@ -30,7 +30,7 @@
         "url": "https://calimsec.com/about"
       }
     ],
-    "notes": "Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side, not peer-reviewed research. The cats did not request a co-author credit, but they were present.",
+    "notes": "Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side. The peer review was two cats; like every reviewer in this talk, they returned a verdict, and like most of them, it was revise.",
     "minutes": 0.71
   },
   {
