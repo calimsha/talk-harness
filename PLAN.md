@@ -1,6 +1,6 @@
 # Run of show — *So Long, and Thanks for All the Refusals*
 
-45 minutes: 41 of talk, 4 of questions. 64 slides, 13 of them memes. Times are the per-slide budget in the speaker notes; the cumulative column is where you should be when you *leave* the act.
+45 minutes: 41 of talk, 4 of questions. 62 slides, 13 of them memes. Times are the per-slide budget in the speaker notes; the cumulative column is where you should be when you *leave* the act.
 
 ## Before you start
 
@@ -42,7 +42,7 @@
 | 13 | Ten days of bolting controls onto prompts. | These dates come straight from V2's commit history. |
 | 14 | Enforcing a cap: a choice. (meme) | Two ways to enforce a cap, and V2 tried both in order. |
 
-### V2 · Refusals — slides 15–17 · 2 min · leave at 10 min
+### V2 · Refusals — slides 15–17 · 2 min · leave at 11 min
 
 | # | Slide | Beat |
 |---|---|---|
@@ -65,7 +65,7 @@
 | 26 | Two orchestrators. Zero mutex. Sus. (meme) | An agent listing reported the owning orchestrator as completed, and a successor was spawned onto the same engagement. |
 | 27 | Five severities, gently talked down. | Audit F, September, a white-box audit of an open-source collaboration platform against a local instance. |
 
-### The bill, the post-mortem and the rewrite · October — slides 28–32 · 3 min · leave at 20 min
+### The bill, the post-mortem and the rewrite · October — slides 28–32 · 3 min · leave at 21 min
 
 | # | Slide | Beat |
 |---|---|---|
@@ -75,7 +75,7 @@
 | 31 | The logs kept the receipts. | Two of my own messages from the sessions where V3 was built. |
 | 32 | How I actually understood V2. Lowkey painful. (meme) | These repositories were built with coding-agent assistance, and the early commit trailers say so. |
 
-### V3 · October: MAGI — slides 33–61 · 20 min · leave at 40 min
+### V3 · October: MAGI — slides 33–59 · 19 min · leave at 40 min
 
 | # | Slide | Beat |
 |---|---|---|
@@ -86,41 +86,39 @@
 | 37 | Roles and fallback chains, as configured. | The Settings page is harness.yaml with a form on it. |
 | 38 | The skills survived two rewrites. Unlike everything else. | These counts come from the git trees at the named commits. |
 | 39 | Skills load in layers. Tokenmaxxing is a skill issue. | Skills use progressive disclosure. |
-| 40 | A skill is mostly questions. | The most valuable parts of a skill are often its questions, not its commands. |
-| 41 | Context windows. (meme) | This sentence comes from the V2 redesign proposal: the context is a cache; the ingested state is the truth. |
-| 42 | Events in. Snapshot out. Replay must agree. | The ledger is one SQLite file per engagement, and EventStore.apply is its only write path. |
-| 43 | Sessions die. The work stays. We’re so back. | A handler works one stage. |
-| 44 | Modes decide which gates wait. | A gate is a decision the operator owns, recorded in the ledger. |
-| 45 | Scope is an argument check. Please stop calling it a sandbox. | This is the sentence I most want to keep intact when someone retells the talk. |
-| 46 | Scope checks, four levels. (meme) | Checking shell text is a software project, not a regex and a feeling. |
-| 47 | Roles, skills, tools. One home each. No roommates. | One source of tangled prompts is asking the same text to do four jobs. |
-| 48 | One exec call, frisked before it runs. | Follow one exec call. |
-| 49 | Confidence is free. Proof costs a pointer. | A handler records a finding with its draft, its evidence and, optionally, a proof pointer. |
-| 50 | Know which model actually picked up. | V2 pinned Claude models by role. |
-| 51 | Switching models: one line. Choosing one: one week. | This is a real role configuration excerpt. |
-| 52 | Name the failure. Then handle it. | One useful discovery was that the agent CLI could silently retry a refused turn on a hardcoded fallback and persistently swap the session model. |
-| 53 | A refusal is now a type. Growth. | V3 classifies the ending before deciding what moves. |
-| 54 | The reviewer comes from another family. Dinners are tense. | Adversary review here means the reviewer comes from a different model family than the author. |
-| 55 | Approved. Still flagged. Excellent paperwork. | The first quotation is the exact visible refusal received during preparation of this talk on October thirtieth. |
-| 56 | Refusals today: mid. (meme) | Where it stands now. |
-| 57 | Some of the best commits deleted things. Cleansing. | Building helped me understand what could be removed. |
-| 58 | Unfinished? Say so. Loudly. | The mechanism changes are deliberately boring. |
-| 59 | A debrief that changes nothing is a diary. | A useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. |
-| 60 | What V3 still gets wrong. | Three honest limits, straight from the decision records and the security notes. |
-| 61 | What I would build next. | From the roadmap, in the order I would do them. |
+| 40 | Context windows. (meme) | This sentence comes from the V2 redesign proposal: the context is a cache; the ingested state is the truth. |
+| 41 | Events in. Snapshot out. Replay must agree. | The ledger is one SQLite file per engagement, and EventStore.apply is its only write path. |
+| 42 | Sessions die. The work stays. We’re so back. | A handler works one stage. |
+| 43 | Modes decide which gates wait. | A gate is a decision the operator owns, recorded in the ledger. |
+| 44 | Scope is an argument check. Please stop calling it a sandbox. | This is the sentence I most want to keep intact when someone retells the talk. |
+| 45 | Scope checks, four levels. (meme) | Checking shell text is a software project, not a regex and a feeling. |
+| 46 | Roles, skills, tools. One home each. No roommates. | One source of tangled prompts is asking the same text to do four jobs. |
+| 47 | One exec call, frisked before it runs. | Follow one exec call. |
+| 48 | Confidence is free. Proof costs a pointer. | A handler records a finding with its draft, its evidence and, optionally, a proof pointer. |
+| 49 | Know which model actually picked up. | V2 pinned Claude models by role. |
+| 50 | Name the failure. Then handle it. | One useful discovery was that the agent CLI could silently retry a refused turn on a hardcoded fallback and persistently swap the session model. |
+| 51 | A refusal is now a type. Growth. | V3 classifies the ending before deciding what moves. |
+| 52 | The reviewer comes from another family. Dinners are tense. | Adversary review here means the reviewer comes from a different model family than the author. |
+| 53 | Approved. Still flagged. Excellent paperwork. | The first quotation is the exact visible refusal received during preparation of this talk on October thirtieth. |
+| 54 | Refusals today: mid. (meme) | Where it stands now. |
+| 55 | Some of the best commits deleted things. Cleansing. | Building helped me understand what could be removed. |
+| 56 | Unfinished? Say so. Loudly. | The mechanism changes are deliberately boring. |
+| 57 | A debrief that changes nothing is a diary. | A useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. |
+| 58 | What V3 still gets wrong. | Three honest limits, straight from the decision records and the security notes. |
+| 59 | What I would build next. | From the roadmap, in the order I would do them. |
 
-### Closure — slides 62–64 · 5 min · leave at 45 min
+### Closure — slides 60–62 · 5 min · leave at 45 min
 
 | # | Slide | Beat |
 |---|---|---|
-| 62 | Seven lessons. | Looking back over the three versions, seven things held up. |
-| 63 | Before you add another agent (please don’t). | If you already have a harness, here are three changes you can make without a rewrite. |
-| 64 | Questions? Please do not ask the clanker. | Thank you. |
+| 60 | Seven lessons. | Looking back over the three versions, seven things held up. |
+| 61 | Before you add another agent (please don’t). | If you already have a harness, here are three changes you can make without a rewrite. |
+| 62 | Questions? Please do not ask the clanker. | Thank you. |
 
 ## Pace
 
 - You talk fast: the budget is ~40 s per content slide and ~25 s per meme. The speaker view shows the cumulative target under each note.
-- If you are 3+ minutes behind at the end of V2 (slide 27), skip slides 34 (who owns what), 42 (ledger) and 48 (one exec call); the V3 act still closes.
+- If you are 3+ minutes behind at the end of V2 (slide 27), skip slides 34 (who owns what), 41 (ledger) and 47 (one exec call); the V3 act still closes.
 - If you are ahead, the V2 field runs (18–27) take extra detail well; the notes have more than the slides.
 
 ## The three stories you must land
@@ -133,8 +131,8 @@
 
 - **Why V1 died** (10): requests instead of rules, a growing .md for state, nothing in git. Leads into V2 with "the first thing I did with version control was move rules into code".
 - **Why V2 died** (29): slow, drifting, brittle, in your own 6 October words. Leads into "So I rewrote it" (30).
-- **What V3 still gets wrong / what I would build next** (60–61): say the limits before the audience finds them.
+- **What V3 still gets wrong / what I would build next** (58–59): say the limits before the audience finds them.
 
 ## Closing line
 
-Seven lessons (62), three changes before adding another agent (63), then **Questions? Please do not ask the clanker.** Leave 64 up; the clanker is not taking questions, you are.
+Seven lessons (60), three changes before adding another agent (61), then **Questions? Please do not ask the clanker.** Leave 62 up; the clanker is not taking questions, you are.

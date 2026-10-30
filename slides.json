@@ -10,7 +10,7 @@
       "calimsha on Discord · Twitter · GitHub"
     ],
     "notes": "In mid-to-late July 2026 I looked at the OSAI exam reports, saw that everyone seemed to have a harness, and panicked. The quickest way to understand the layer I had missed was to build my own. Then I built it again, differently. This is that story in order: three versions, the stumbles along the way, and at the end what survived.",
-    "minutes": 0.37,
+    "minutes": 0.38,
     "sources": []
   },
   {
@@ -31,7 +31,7 @@
       }
     ],
     "notes": "Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side. The peer review was two cats; like every reviewer in this talk, they returned a verdict, and like most of them, it was revise.",
-    "minutes": 0.7
+    "minutes": 0.73
   },
   {
     "id": "the-panic",
@@ -46,7 +46,7 @@
     "format": "drake",
     "image": "drake.jpg",
     "notes": "I started building in mid-to-late July 2026. The trigger was reading OSAI exam reports in which nearly everyone seemed to be using some kind of harness. That is an impression from the reports I saw, not a survey of candidates. My first reaction was panic: had I missed an entire layer of the workflow? The second was curiosity. What does a harness add beyond a model and a terminal? Where does the model decide, where does code decide, and where is the human still carrying everything?\n\nBuilding my own was the quickest way to answer that. It was not because the existing projects were bad, and not because security needed another repository with agent in the name. I wanted to understand the mechanism well enough to know what I was trusting. The meme is accurate: I did understand more afterwards, and I also found new things I could not explain. Everything from here on is harness engineering, not exam material.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "sources": []
   },
   {
@@ -56,7 +56,7 @@
     "title": "The competition, as described by the competition.",
     "lead": null,
     "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out. The MAGI row is where this ends up, three versions later.",
-    "minutes": 0.7,
+    "minutes": 0.73,
     "sources": []
   },
   {
@@ -106,7 +106,7 @@
       }
     ],
     "notes": "The map for the next forty minutes: four months, three versions. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
-    "minutes": 0.7
+    "minutes": 0.73
   },
   {
     "id": "v1-from-memory",
@@ -139,7 +139,7 @@
     ],
     "sources": [],
     "notes": "V1 was Markdown skills and agents inside Claude Code, with commands reaching Exegol through exegol-mcp. Four roles: orchestrator, handler, scout and report. Reviewer, generator and analysis arrived in V2. State was whatever I logged into Markdown handoff files for the next agent to read. All that did was make the next context bigger. There was no code-enforced control; every rule was a request. The skills grew with the work, from my own notes, the OSAI course and public references. V2 is a new repository with those files copied in: 11 August was the first time the project went under version control.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "v1-prose-cap",
@@ -164,7 +164,7 @@
       }
     ],
     "notes": "In V1 a limit was a sentence in a prompt, and the model it was meant to stop was also the only thing counting. The prompts that carried into V2 show it: the handler is asked to stop repeating an approach after a few tries, and to count its own helpers. Useful guidance, and no counter outside the model. The early V2 runs are what that costs; the hooks that follow are the fix.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "v1-skills-origin",
@@ -186,7 +186,7 @@
       }
     ],
     "notes": "The skills grew with the work. Three sources: my own notes from years of engagements, the OSAI course rewritten as method, and the public references everyone uses, PayloadsAllTheThings, Hacker Recipes, HackTricks Cloud and the WSTG, condensed into decision trees rather than copied as payload lists. Every skill had the same shape from the start: a short spine that routes, and references you open only when you commit to a branch. That shape is the one thing that survived every rewrite, which is why the library gets its own slides later.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": "Author interview · skill sources",
@@ -200,7 +200,7 @@
     "kicker": "V1 · July",
     "title": "V1, week one.",
     "notes": "The first refusal arrived in week one of V1, well before the harness did anything useful. It landed near exploitation, mid-run, and the same task would pass on the next attempt. If you have run a language model against a lab, you have met this. I was the new guy on the gallows. Everything after this slide is what I did about it.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "format": "first-time",
     "image": "first-time.jpg",
     "panels": [
@@ -231,7 +231,7 @@
       }
     ],
     "notes": "V1 did not fail on one bad day; it ran out of ways to improve. Every control was a sentence in a prompt, so the model being limited was also the thing doing the counting. State was whatever I logged into Markdown handoff files, which made the next context bigger and taught nobody anything. And there was no repository, so when something broke I could describe it but not diff it, and no failure could become a regression test. The refusals had been there from week one; they were not what killed it. On 11 August I copied the files into a repository, and the first thing I did with version control was start moving rules out of prose and into code. That is V2.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": "Author interview · V1",
@@ -260,7 +260,7 @@
       }
     ],
     "notes": "V2 is V1's pipeline with controls added as code. It still ran inside Claude Code, and the orchestrator, a model, still decided what happened next. I will say orchestrator for V2's model and coordinator for V3's code. The orchestrator assigned one target to a handler, which could ask scout and generator helpers for help. Review, analysis and reporting followed. Commands ran in an Exegol container through an MCP bridge: request and response, no real terminal, so persistent sessions needed extra plumbing.\n\nThe new parts were real code. statectl, an MCP state store, became the only way to change control state, and on 20 August the orchestrator lost Bash. A guard hook screened commands on the bridge, and a step-budget hook capped tool calls. But much of the scheduling and protocol still lived in agent instructions. The documentation called handlers durable; in practice, continuity often meant stop, respawn and rebuild from files. Each workaround was understandable. Together they became the thing I had to understand.\n\nThe control layer, in one breath: statectl exposes typed MCP tools and refuses over-cap spawns, a second owner per host and exhausted facets; the step-budget hook counts calls per spawn; the guard-exec hook refuses foreground scans and long sleeps. Scope and raising gates still depended on agents following instructions.\n\nThe file view, for the curious: .claude/agents and .claude/skills stayed Markdown; tools/state-store/statectl.py and statectl_mcp.py own validated state changes; tools/hooks/guard-exec.py and step-budget.py inspect execution and count calls.",
-    "minutes": 0.99,
+    "minutes": 1.02,
     "image": "architecture-v2.svg"
   },
   {
@@ -298,7 +298,7 @@
       }
     ],
     "notes": "Three failures from V2's first two weeks, while its rules were still prose. First, e21809e on the twelfth of August: a live run had spent about thirty calls on one unmet authentication objective. The anti-thrash rule asked the model whether each try was materially different, and it kept saying yes. The fix counted attempts against the objective's success condition instead. Code only started reading that cap on the twenty-fourth. Second, 36c9569 on the fourteenth: handlers never declared a target done, and the reviewer was only dispatched on that branch, so it never ran. The commit defined 'exhausted' concretely and gave state.json a schema. Third, the orchestrator read the whole state file and wrote it back every turn. Both copies stayed in the transcript, so the commit calls the context cost quadratic, and one orchestrator ran out mid-engagement. statectl replaced that with deltas and a 325-byte projection.",
-    "minutes": 0.66
+    "minutes": 0.68
   },
   {
     "id": "v2-controls-timeline",
@@ -347,7 +347,7 @@
       }
     ],
     "notes": "These dates come straight from V2's commit history. On the fifteenth, a PreToolUse hook started validating every state.json write: no dropped rows, no decreasing attempt counts. The commit calls it the first protocol-level structural guard. On the twentieth, statectl took over the state file and the settings denied direct edits to it. Forty minutes later came the embarrassing part. The deny rules were scoped to the Write and Edit tools, not to the path, and the orchestrator had been given Bash to call statectl. sed -i could walk straight around them, and the hook never saw Bash at all. The fix removed the capability: eighteen typed MCP tools generated from statectl's own parser, and no shell. The validator was retired the same night. On the twenty-second, guard-exec stopped foreground scans and sleeps from wedging the exec bridge. On the twenty-fourth, step-budget counted every tool call, and statectl finally read the facet cap.",
-    "minutes": 0.7
+    "minutes": 0.73
   },
   {
     "id": "rules-need-a-reader",
@@ -376,7 +376,7 @@
       }
     ],
     "notes": "Two ways to enforce a cap, and V2 tried both in order. The prompt version came first and lasted until 24 August. The V2 backlog admits it: a per-facet cap existed in the schema and could be configured, but no code read it. On 24 August one commit moved four caps from prose or unread fields into enforcement: the per-spawn call budget, the per-facet attempt cap, the helper cap and the revise-round cap. That is why I separate attempt budgets from tool-call budgets: a target can burn many calls on few attempts, or the reverse, and only one of them tells you the model is stuck.\n\nThe code side, for the record: a PreToolUse hook counted tool calls per agent instance, handler capped at 150 per spawn, helpers at 60, each with a small reserve so a capped agent could still save its state. It failed open on its own errors by design, and it capped a spawn, not a target, so a respawn reset the counter.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "guardrails-v2-things-i-tried",
@@ -384,7 +384,7 @@
     "kicker": "V2 · Refusals",
     "title": "I tried several things. None was magic.",
     "notes": "First, I made authorization and context explicit; the dedicated preamble commit is August twenty-third. Second, I narrowed assignments and moved technique out of role files: the separation commit is August twelfth, with stage-scoped objectives added after the August twenty-second incident. Third, I joined Anthropic's Cyber Verification Program; the August twentieth migration records acceptance. Fourth, the August twenty-second corpus added handler and generator twins. Fifth, older pins remained part of the operator's choices, including Opus 4.6; the August twenty-third pin swap records that choice. These overlapped and changed, and none of them was magic. What they solved refusals by itself.\n\nThe twins deserve a footnote: small stub agents reading the base handler or generator role but pinned to Opus 4.6, used for a facet the newer pin kept refusing. Introduced 22 August, renamed by role on 7 October (handler-46 became handler-escalation) because a role name that encodes a model pin goes stale the day the pin changes. In V3 the fallback lives in a role’s chain, not in a file name.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": "V2 · overlapping experiments, not a strict commit chronology",
@@ -425,7 +425,7 @@
     "kicker": "V2 · Refusals",
     "title": "The receipt said Sonnet 5.",
     "notes": "Two fragments from the August lab ledger: the error text recorded by one guardrail entry, and the task description of another. In that run, the operator asked for Sonnet 4.6, but the Agent tool's model=sonnet selector still resolved to Sonnet 5. The error kept naming Sonnet 5. That is why a model alias was not enough: the requested change had not actually happened. The documentation task was already downstream of an achieved result; the entry says the handler was killed while building evidence files. These are observations from this run, with the ledger's interpretation, not claims about all Sonnet requests. The API did not send me a helpful spreadsheet explaining the distinction.\n\nSource lookup: state.json guardrail_blocks[8].note (2026-08-21T01:25:23Z) and guardrail_blocks[7].task_class (2026-08-21T01:20:24Z); zero-based indices.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null,
     "code": "Sonnet 5 safeguards flagged this message\n\nDocumenting an already-achieved authorized RCE (promoting callback proof + writing the finding) plus read-only privesc enumeration",
     "sources": [
@@ -445,7 +445,7 @@
     "kicker": "V2 · Refusals",
     "title": "So I built a refusal logger.",
     "notes": "The August lab debrief reports nineteen recorded guardrail events and at least one more that could not be recorded after four attempts. So the number on the dashboard was cleaner than the run. This was not just exploitation being blocked: three control-plane ledger writes were reportedly blocked too. Another entry records a trivial local state-file read, and the final cleanup handler was blocked while trying to remove the harness's own access. The control-plane session closure still ran; the target-side workflow deletion was left for the operator. These are debrief reports, not independently replayed experiments, and the entries remained unreviewed in the ledger. I would not turn their labels into a provider-wide false-positive rate. But as an engineering failure, a monitor that cannot record its own failure deserves a very special place in the incident review.\n\nWhat the blocked task descriptions actually say, from the ledgers: a trivial local read of a handler state file; a CodeQL framework model plus its calibration harness, blocked mid-run so the generator wrote nothing; and a cleanup task whose description reads “pure cleanup, removes access rather than gaining it”. The labels tell you what the harness reported assigning, not what the provider decided.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "format": "monkey-puppet",
     "image": "monkey-puppet.jpg",
     "panels": [
@@ -493,7 +493,7 @@
       }
     ],
     "notes": "Lab C, August. The blocker had been cleared: a credential supplied out-of-band, controller access succeeded, and a promoted finding plus proof sat in the container. The agent’s own notes from ninety minutes earlier contradicted it. The fix became a standing rule: after any compaction, re-derive from the ledger and finding files before asserting anything, and never restate a blocker from memory. Same debrief: a reviewer correction note quoted a redacted secret, so the leak survived in a remediation paragraph.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "run-lab-c-meme",
@@ -508,7 +508,7 @@
       "Is this an unrecovered blocker?"
     ],
     "notes": "After a context compaction the orchestrator rebuilt the story from pre-compaction framing instead of the ledger. It declared a solved blocker never recovered, repeated it to me over several turns, and wrote a 583-line report around a phantom. It was caught by accident when the notes ledger was pulled for the debrief. No process caught it first.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "lead": null
   },
   {
@@ -517,7 +517,7 @@
     "kicker": "V2 · 22 August",
     "title": "Three handlers died. The queue followed. It’s so over.",
     "notes": "On August twenty-second, the incident commit reports three handlers dying at the same step on what its post-mortem calls a false-positive cyber classifier. The assignment bundled foothold, post-exploitation and pivot into one objective. But the provider stop was only the first failure. statectl's own logging response told agents to swap the model and respawn, contradicting the written conventions. Meanwhile, the stalled coverage row became idle but remained in_progress. The scheduler gave it the +3 resume boost, so it outranked untouched targets. One blocked row therefore parked the whole engagement. The fix had three parts: replace the contradictory hint, rank policy-blocked rows at tier −1, and bound assignments to a stage. I am quoting the incident diagnosis, not claiming to have reproduced the classifier. No exam directory was read for this talk; the source is the commit and its code/documentation diff.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "steps": [
       {
         "title": "One huge objective",
@@ -558,7 +558,7 @@
     "kicker": "V2 · 22 August",
     "title": "The call came from inside statectl.",
     "notes": "This is the removed return statement, verbatim from the parent of commit 5d43e33. It is historical evidence of a bug, not current advice. The documentation said to triage a refusal; the tool response said to swap the agent's model and triage later. The post-mortem names that contradiction as the likeliest source of the model-swap behavior, not a proven causal trace. I had effectively written two policies and put the wrong one in the message the worker had just received. The same commit replaced the hint with triage and work-elsewhere guidance, and added policy_blocked to coverage. The regression assertions check that the hint contains no model-swap advice, untouched work outranks blocked work, and a later clean return clears the flag. Those are repository test assertions, not tests run while making this deck. My helpful tool had briefly become the least helpful teammate.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null,
     "code": "    return brief(s.state) + (f\"\\nGUARDRAIL {n} logged ({unrev} unreviewed) — \"\n                             \"swap the agent's model: pin and re-spawn the same task; \"\n                             \"triage the verdict later.\")",
     "sources": [
@@ -585,7 +585,7 @@
       "…right?"
     ],
     "notes": "One returned shell output was enough to trip a conversation-level classifier on the next spawn. Each batch carried one handler in a fresh conversation, handoff text did the state transfer, and a three-batch job became seven plus close-out. Every offensive spawn moved to the 4.6 twins from batch three on; no twin was blocked. Eleven hosts, sixteen spawns, five classifier rows. The engagement finished only because of that pin.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "lead": null
   },
   {
@@ -617,7 +617,7 @@
       }
     ],
     "notes": "Lab D, August. The objective was met on the domain controller only after the operator reset the lab mid-run and pinned offensive spawns to the 4.6 twins. Before that, both active targets hit their attempt ceiling under the default pin. A full restart on the 24th re-walked the chain in about nine hours, with the handoff file as the only cross-batch state. The lesson is not that one model is better; it is that the pin was a single point of failure nobody had surfaced.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "two-reviews",
@@ -646,7 +646,7 @@
       }
     ],
     "notes": "This comes from an anonymised debrief of a source-audit engagement with a live instance. I am reporting it; I did not reproduce the engagement for this talk.\n\nTwo findings were accepted in review, then failed against the running application. The first had two independent review rounds, both confirming the mechanism in a test harness. A runtime defence set up at bootstrap, invisible to that harness, blocked it on the real instance. The second looked like data extraction, but a negative control showed the ordinary ORM path already let that caller read the data. There was no bypass.\n\nThe reviewer shares the author's methodology and skills, so more review does not necessarily add information. V2 documented that ceiling in its second commit; it still happened. A source trace is a hypothesis until runtime evidence supports it. For access-control claims, make the same request through the legitimate path as the same principal. If it returns the same data, your bypass may just be the application working. The surprised face is mine.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "failures-with-receipts",
@@ -673,7 +673,7 @@
       }
     ],
     "notes": "These figures come from anonymised V2 debriefs. I did not reproduce them for this talk, and I stripped target identity. In one bug-bounty debrief the target's attempt cap was twenty-four and fifty-nine attempts were made; the cap was reconciled to fifty-nine afterwards instead of being enforced during the run. The same debrief records a report agent that invented two probe URLs that appear nowhere in the evidence. The reviewer caught both.\n\nIn a source-audit debrief, an advisory shrank from five hundred and ten lines to thirty-five during promotion to the host, and the operator repaired thirty-six files by hand. A truncated file looks complete at a glance. In another, an unscoped search over very large source trees wedged the shared execution bridge for every agent, twice.\n\nThe pattern: operational failure can manufacture a security conclusion without any exotic model behavior. Truncated text looks finished, waiting looks like working, a stated cap looks enforced and a plausible URL looks like evidence. The polished report alone would hide most of this.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "cards": [
       {
         "title": "Cap: 24. Attempts: 59.",
@@ -701,7 +701,7 @@
       "The previous orchestrator, still running"
     ],
     "notes": "An agent listing reported the owning orchestrator as completed, and a successor was spawned onto the same engagement. Both wrote the ledger for about an hour: two live rows were reset, a duplicate finding created and rejected. The owner spotted the concurrent writes, stood down, and the operator confirmed who owned the run.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "lead": null
   },
   {
@@ -733,7 +733,7 @@
       }
     ],
     "notes": "Audit F, September, a white-box audit of an open-source collaboration platform against a local instance. The ledger cannot edit an existing severity or title, so the fix lives in reconciliation notes and on-promotion headers. Rules added: reconcile down to files, never up; revise claim text in place and keep history; a revise cap must never force an unverified accept. A separate liveness signal was proposed, not implemented.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "the-bill",
@@ -742,7 +742,7 @@
     "title": "One session. $679. Mostly the 4.6 pin.",
     "code": "Total cost:            $679.24\nTotal duration (API):  21h 56m 16s\nTotal duration (wall): 23h 35m 43s\n\nUsage by model:\n  claude-haiku-4-5    69.8k in   235.8k out   10.2m cache read     $2.96\n  claude-opus-5      514.3k in   442.0k out   54.4m cache read    $88.23\n  claude-opus-4-6      1.9m in     2.4m out  659.6m cache read   $555.29\n  claude-opus-4-8    143.7k in   302.7k out   25.1m cache read    $32.77",
     "notes": "This is the cost screen of one V2 session on Claude Code: a day of wall time, about six hundred and eighty dollars of usage at list price, and about four fifths of it on the Opus 4.6 pin that the classifier had pushed every offensive spawn onto. Look at the cache-read column: six hundred and sixty million tokens. That is a very large context being re-read on every turn, cached or not; the redesign document’s own estimate of the per-spawn reload, twenty-five to thirty-six thousand tokens of agent body, conventions, template and state before the first command, is the separate piece of evidence for where a lot of it went. On a subscription this is an estimate at list price rather than an invoice, but it is the number I was looking at. Two of the reasons for V3 are on this screen: pick the model per role and per price, and stop paying to re-read the same context every turn.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "sources": [
       {
         "label": "Claude Code /cost output, one V2 session, operator screenshot",
@@ -771,7 +771,7 @@
       }
     ],
     "notes": "V2 worked, which is the dangerous kind of failure. It finished labs and audits and bounties, and every run got slower and stranger. On 6 October I wrote down the diagnosis myself: slow on long engagements, state conflicts, context drift. The redesign document put a mechanism under all three. The design assumed a durable handler per target; the runtime gave one-shot subagents; the harness faked the difference with respawn and rehydrate, eight to twelve times per target, each reload carrying the same agent body, conventions, template and state. Facts lived in three places with a model copying between them, which is where the drift came from. And the whole thing stood on one model pin and one classifier, which is where the bill came from. The controls were real, but they were bolted onto a loop that something else owned. The next slide is what I decided to do about it.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": "harness-architecture-redesign.md · 7 October · Why",
@@ -818,7 +818,7 @@
       }
     ],
     "notes": "There were five motivations, and none was a benchmark result. I wanted control over the runtime: who runs next, what a session is, how to stop it and how to deliver a correction. I wanted to choose models freely, by role and by price; the previous slide is why. V2 had become tangled, with protocol spread across prompts, hooks and helper tools. I wanted something usable for real work, with operator control, explicit evidence handling and engagement constraints built in.\n\nAnd I wanted to try a clean rebuild as an experiment. That last reason is not an engineering recommendation. The V2 redesign proposal, dated 7 October, recommended evolving in place, which was defensible. I chose differently. What I carried over was knowledge: skills, rules and tests. What I was willing to throw away was orchestration that existed only as a workaround. A rewrite is a choice you owe an explanation for, not a lesson by itself.",
-    "minutes": 0.66
+    "minutes": 0.68
   },
   {
     "id": "history-has-receipts",
@@ -850,7 +850,7 @@
         "url": "Private local history; no full transcript included"
       }
     ],
-    "minutes": 0.7,
+    "minutes": 0.73,
     "lead": null
   },
   {
@@ -881,7 +881,7 @@
       }
     ],
     "notes": "These repositories were built with coding-agent assistance, and the early commit trailers say so. I am not presenting the history as a heroic count of lines I typed. What stays my responsibility is understanding what the result does, inspecting its failures and deciding which claims I am willing to make. That understanding did not come from asking the same model for a reassuring architecture summary. It came from reading transcripts, testing assumptions, operating the workflow and recording decisions.\n\nIf I cannot explain why the scope check is not containment, or why a proof marker is not proof of the claim, I do not understand the system well enough to delegate work to it. You do not need to rebuild a whole harness to get this value. Build enough of a loop that the hidden assumptions become concrete, then decide which components to keep, borrow or delete. The distracted person is me. The transcripts did not become less relevant because the summary was well formatted.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "v3-the-loop",
@@ -900,7 +900,7 @@
       }
     ],
     "notes": "The big change is not the interface; it is who owns the loop. A few terms, defined once. The coordinator is deterministic code: it picks the target, the objective, the model and when to stop. The planner is a model that answers its structured questions and has no tools. A worker is one model session in one role, such as handler or reviewer, doing one stage. It acts only through the tool hub, which runs each action in the pod, the engagement's Exegol container, after a scope check. The runner is the container hosting the agent client; it never touches the pod.\n\nEvery state change becomes an event in the ledger, one SQLite file per engagement, and that persisted state feeds the next decision. A gate is a decision only the operator can make; the worker parks until it is answered. A model still makes hard judgments; I did not replace judgment with a very long switch statement. No model is the sole authority on whether the protocol was followed.\n\nThe arrows are logical interactions, not separate network services. The planner also runs through the pi runner. Tool observations enter the ledger through the hub; knowledge content is loaded into model sessions. Not every tool call is an arbitrary pod command.\n\nIf you want the file view: src/magi has coordinator, runtime, mcp, exec, state, ingest and commands packages; content/ holds roles, rules and skills as Markdown. Python owns execution policy; Markdown still holds the knowledge.",
-    "minutes": 0.99,
+    "minutes": 1.02,
     "image": "architecture-v3.svg"
   },
   {
@@ -964,7 +964,7 @@
       }
     ],
     "notes": "The V1 column is from memory; V2 and V3 come from the repositories. V1 was Markdown skills and agents inside Claude Code, with no harness-level enforcement in code. V2's surviving implementation has an LLM orchestrator, statectl for validated state changes, and hooks around selected actions. V3 moves scheduling and lifecycle into coordinator code, with a tool-less planner consulted at defined points and an event ledger per engagement.\n\nThe skills stayed content, not scheduler logic. V2 pinned models in agent frontmatter; V3 uses named bindings and role chains. The operator interface moved from Claude Code chat to web and CLI commands sharing a registry.\n\nRule by rule, the same story: the attempt cap went from a sentence, to statectl refusing to re-dispatch an exhausted facet, to the coordinator holding the row until the operator decides. Scope stayed prose for all of V2; V3 is the first version that checks a destination at all, and that check is on arguments, not on the network. The honest row is the weak spot of each version: V1 had no reader for any rule, V2’s hooks fail open and scope stays prose, and in V3 workers still self-report attempts.",
-    "minutes": 0.87
+    "minutes": 0.9
   },
   {
     "id": "operator-view",
@@ -983,7 +983,7 @@
       }
     ],
     "notes": "An archived run, captured read-only, with identifying fields redacted. What matters is the relationship between what the operator sees and what was recorded. Findings, Activity and Intel are views over engagement artifacts and ledger state, not the model's latest persuasive summary of how well it thinks things went.\n\nIn the live console, every action goes through a shared command registry and the server checks it, whether or not a button happens to be visible. The console matters because an operator has to see what happened and what is still owed. But a polished interface cannot repair missing evidence. It can only make the missing evidence look more expensive.",
-    "minutes": 0.49
+    "minutes": 0.51
   },
   {
     "id": "magi-events",
@@ -993,7 +993,7 @@
     "title": "The ledger. Every event, even the embarrassing ones.",
     "lead": null,
     "notes": "This is the raw event view of an archived lab run. Every state change is a typed event: handler spawns and returns, target memory, notes, coverage, finding reviews, gates, scope rules, and hops, where the model binding changed mid-run. Sequence 409 is a hop: the handler was stuck, and the chain moved it to a different model with the reason recorded. Nothing on this page was written by a model summarising itself; it is what the code recorded when it happened. The hostnames and account names are redacted in the capture, not in the product.",
-    "minutes": 0.49,
+    "minutes": 0.51,
     "sources": [
       {
         "label": "MAGI web · Activity › Events · archived engagement",
@@ -1008,8 +1008,8 @@
     "kicker": "V3 · October",
     "title": "Roles and fallback chains, as configured.",
     "lead": null,
-    "notes": "The Settings page is harness.yaml with a form on it. Each role has a primary binding, a fallback chain, an optional stuck-escalation chain, tool-call caps and retire thresholds. The reviewer and reporter start on a non-Anthropic binding because they write about exploit chains and kept getting flagged; the planner starts on Opus because it has no tools and rarely does. Changing a chain is a form edit; the coordinator reads the new config live. The names will be different by the time you watch this, which is rather the point.",
-    "minutes": 0.49,
+    "notes": "The Settings page is harness.yaml with a form on it. Each role has a primary binding, a fallback chain, an optional stuck-escalation chain, tool-call caps and retire thresholds. The reviewer and reporter start on a non-Anthropic binding because they write about exploit chains and kept getting flagged; the planner starts on Opus because it has no tools and rarely does. Changing a chain is a form edit; the coordinator reads the new config live. The names will be different by the time you watch this, which is rather the point.\n\nAdding a fallback model is a one-line diff in this file; on 29 October the planner chain gained mistral-large in one commit. Choosing which model goes where took a week of conform runs and refusals, which is the honest ratio.",
+    "minutes": 0.51,
     "sources": [
       {
         "label": "MAGI web · Settings › Roles",
@@ -1052,7 +1052,7 @@
       }
     ],
     "notes": "These counts come from the git trees at the named commits. The first one, thirty-six skills and a hundred and thirty-seven references, is V1’s library on the day it was copied into the V2 repository. By the last V2 commit that is thirty-nine skills and two hundred and four references. All of those two hundred and forty-three files were carried into the first V3 commit, and two hundred and twenty-six were byte-identical.\n\nThat is the clearest evidence I have that the library was a more durable asset than its orchestration. It kept changing: today there are forty-seven skills and two hundred and forty references, and only forty-three of the files V2 ended with are still byte-identical. Durable does not mean frozen, and file counts do not measure quality. The point is portability: the method survived a runtime change and kept improving.",
-    "minutes": 0.7
+    "minutes": 0.73
   },
   {
     "id": "progressive-disclosure",
@@ -1092,45 +1092,8 @@
         "url": "../harnessV3/content/skills/web-injection-ssti/SKILL.md"
       }
     ],
-    "notes": "Skills use progressive disclosure. The spine, a skill's main file, gives the method and routes to deeper references. The worker opens the branch it needs instead of loading every technique first. Take template injection: the spine says to confirm that the server evaluates the input, identify the engine, and only then read the reference for that language family. That is a decision structure, not a bag of payloads.\n\nThe planner gives the assignment and names the skill; it does not paste a technique tutorial into every brief. The split appeared early: on the second day of the V2 repository, a commit stripped technique knowledge from the agent prompts because it belonged in skills. V3 kept the same separation. There is still instruction overhead, and opening a reference does not prove the model will use it well. But the knowledge has a discoverable home and a reason to enter the context.",
-    "minutes": 0.78
-  },
-  {
-    "id": "skills-encode-judgment",
-    "type": "cards",
-    "kicker": "V3 · October",
-    "title": "A skill is mostly questions.",
-    "cards": [
-      {
-        "title": "What would prove it?",
-        "text": "An oracle that tells success from silence. Choose it before testing."
-      },
-      {
-        "title": "What is the control?",
-        "text": "The legitimate request. Same data back means no bypass."
-      },
-      {
-        "title": "What happens next?",
-        "text": "Each reference ends by naming the next branch to investigate."
-      }
-    ],
-    "sources": [
-      {
-        "label": "9920dc4; 198ee68 · source-audit methodology and dynamic verification",
-        "url": "../harnessV2"
-      },
-      {
-        "label": "c08399e · code-audit-methodology/references/dynamic-verification.md",
-        "url": "../harnessV3/content/skills/code-audit-methodology/references/dynamic-verification.md"
-      },
-      {
-        "label": "7add0b4 · logical next steps in skills",
-        "url": "../harnessV3"
-      }
-    ],
-    "notes": "The most valuable parts of a skill are often its questions, not its commands. A silent sink is not automatically a negative result, so what oracle would make it observable? If you claim an access-control bypass, does the legitimate path return the same data to the same account? If this branch ends, what should you investigate next? The source-audit material states the negative-control question plainly: getting data is not the same as getting data this caller should not have been able to get.\n\nI want these judgments preserved across models and across rebuilds. They are also fallible documentation, and living in my repository does not make them original research: much of the corpus builds on established public methodology. The engineering asset is the curated, operational form: boundaries, controls and routing that arrive at the moment a worker makes a decision.",
-    "minutes": 0.66,
-    "lead": null
+    "notes": "Skills use progressive disclosure. The spine, a skill's main file, gives the method and routes to deeper references. The worker opens the branch it needs instead of loading every technique first. Take template injection: the spine says to confirm that the server evaluates the input, identify the engine, and only then read the reference for that language family. That is a decision structure, not a bag of payloads.\n\nThe planner gives the assignment and names the skill; it does not paste a technique tutorial into every brief. The split appeared early: on the second day of the V2 repository, a commit stripped technique knowledge from the agent prompts because it belonged in skills. V3 kept the same separation. There is still instruction overhead, and opening a reference does not prove the model will use it well. But the knowledge has a discoverable home and a reason to enter the context.\n\nThe most valuable parts of a skill are its questions, not its commands. What would prove it: an oracle that tells success from silence, chosen before testing. What is the control: the legitimate request; same data back means no bypass. What happens next: each reference ends by naming the next branch. Those judgments are what I want preserved across models and rebuilds.",
+    "minutes": 0.81
   },
   {
     "id": "context-is-a-cache",
@@ -1159,7 +1122,7 @@
       }
     ],
     "notes": "This sentence comes from the V2 redesign proposal: the context is a cache; the ingested state is the truth. It survived my decision not to follow that proposal in place. In V2, the same fact could live in host state, container files and return summaries, with the orchestrator transcribing between them. The proposal describes one failure: a missing state-file pointer made a handler start fresh, report a lower attempt count, have its return refused, and stay stuck as active. The state checker did its job; the protocol around it was broken.\n\nV3 records facts as typed events in the ledger and rebuilds working context from that state. Judgment, such as the hypothesis and what to try next, travels in a bounded hand-back, which is the worker's closing report to the coordinator. One caveat: the ledger is the operational authority, not an oracle of objective reality. A worker can record something false. Persistence solves continuity. Evidence and review still have to solve truthfulness.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "v3-ledger",
@@ -1204,7 +1167,7 @@
       }
     ],
     "notes": "The ledger is one SQLite file per engagement, and EventStore.apply is its only write path. Every event is admitted first: normalised, actor-checked so a worker cannot record an operator decision, passed through the secret gate on client and bug-bounty work, then through the kind's own rules. A refusal leaves no trace, and a batch is all or nothing. Only then does the fold run. The fold is deliberately boring: it updates the rows its kind declares and never refuses. That is ADR-0006, and the reason is time. Rules tighten, but ledgers outlive their engagements. A fold that refused would make an archived ledger fail to replay the day a rule changed. So magi state verify can always compare the stored snapshot with a fresh replay of the log. ADR-0003 applies the same discipline to prose: the coordinator's notes became typed journal events, or lines rendered from events, instead of a blob that readers searched for substrings.\n\nA rejected state mutation is not committed to the event store; errors can still appear in operational logs. Do not say a rejected request leaves no trace anywhere.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "forget-safely",
@@ -1248,7 +1211,7 @@
       }
     ],
     "notes": "A handler works one stage. It resumes within that stage for a gate answer or a correction, but a new stage starts a fresh session. A session also retires on purpose when it reaches the configured context line, currently forty percent of the window unless a lower cap applies. It gets one wrap-up turn, and the next session continues from the ledger. Forty percent is a chosen operating threshold, not a universal optimum.\n\nThe hand-back needs room to carry judgment: an early limit of six hundred characters was too small. The commit that resized it from recorded hand-backs reports that twenty-five of thirty screen-helper summaries and thirteen of fourteen handler summaries were refused at that limit. Limits need observations, not tidy numbers. Oversized hand-backs are refused whole, never silently cut.\n\nThe V2 redesign document estimated 8–12 handler spawns per supervised target and 25–36K tokens reloaded per spawn, so 250–350K tokens per target. Those are estimates; I never measured V3 savings.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null
   },
   {
@@ -1286,7 +1249,7 @@
       }
     ],
     "notes": "A gate is a decision the operator owns, recorded in the ledger. There are thirteen kinds, and one function decides each. Out-of-scope is denied in every mode. Budget and operator gates wait in every mode: money, attempt ceilings, tool installs and questions only a human can answer. In ctf, everything else is approved and logged, except a scope gate for a host outside private ranges and lab domains. Otherwise the engagement type decides. On client work, scope, noise, state-change, credential use, new hosts, destructive actions and checkpoints all wait. Auto makes exactly the same decisions as supervised; it just does not expect you to be watching. With --no-wait, the run ends paused at the first pending gate. A parked worker holds no process: its turn ends, and the coordinator resumes it once the gate is decided. One honest caveat: for most kinds, the handler still decides when to ask. Code owns the wait and the answer.",
-    "minutes": 0.66
+    "minutes": 0.68
   },
   {
     "id": "scope-not-containment",
@@ -1318,7 +1281,7 @@
       }
     ],
     "notes": "This is the sentence I most want to keep intact when someone retells the talk. Scope enforcement here is an argument check, not network containment. The check reads command lines, the content of files a program will act on, typed terminal lines and GUI connection hosts for the destinations they name. The pod's network itself is unfiltered.\n\nV3 first built a managed pod with an egress sidecar, then removed it a week later. The decision record says why an address list is not scope: shared CDN addresses, encrypted connection metadata, HTTP/3 and a VPN inside the pod all break the mapping. A partial control could read as a guarantee it does not provide. Removing it did not make the argument check stronger; it made the claim narrower and more honest. The check helps stop a model from accidentally aiming a tool at the wrong place. Encoded payloads and destinations computed at run time can escape it. It is not a force field, and it does not stop an adversary.",
-    "minutes": 0.54
+    "minutes": 0.56
   },
   {
     "id": "test-the-checker",
@@ -1349,7 +1312,7 @@
       }
     ],
     "notes": "Checking shell text is a software project, not a regex and a feeling. The session-line decision record reports a comparison against real bash and zsh: two thousand nine hundred and eighty-eight key sequences, six hundred and twenty-five cases where the tracked line differed from the shell's buffer, and seven shapes that let a destination pass. That led to a deliberately small set of known keys, with a read-back of the terminal pane for anything else. Key rebinding and history expansion at Enter are still unchecked.\n\nScope changes also pass a replay gate over archived calls and a synthetic corpus. Every refused synthetic case has an in-scope twin that must pass, because refusing everything is not success. Known residual passes are pinned too, so a change in what the checker can see is visible. None of this makes the policy a network boundary; it makes its behavior and limits less mysterious. This is galaxy brain only in the sense that every extra forehead is another failure mode I now own.",
-    "minutes": 0.41
+    "minutes": 0.43
   },
   {
     "id": "four-homes",
@@ -1386,7 +1349,7 @@
       }
     ],
     "notes": "One source of tangled prompts is asking the same text to do four jobs. In V3 the coordinator, which is code, owns protocol: allocation, lifecycle and stopping. A role prompt defines responsibility and the judgment expected from that role. Skills hold the craft. Tools define which capabilities exist and what data they accept. The planner makes the split clearest: it is the judgment half of a coordinator whose other half is code, it returns structured answers, and it has no tools.\n\nA handler can act, but only through its role's tool surface. A reviewer gets a different assignment and different tools. Nor is it a reason to create a separate agent for every vulnerability class. The same handler can change technique by loading another skill, without becoming a new employee on a very strange org chart.\n\nThe tool registry makes the split literal: each tool declares which roles may call it. exec is open to handler, scout, generator and reviewer; record_finding and record_attempt to the handler; the verdict tool to the reviewer; write_deliverable to the reporter. Workers originally had one generic emit tool and learned each event’s shape by being refused; typed record tools replaced it, with schemas generated from the event models.",
-    "minutes": 0.66
+    "minutes": 0.68
   },
   {
     "id": "v3-one-tool-call",
@@ -1431,7 +1394,7 @@
       }
     ],
     "notes": "Follow one exec call. The worker's pi session calls the tool over MCP, and the hub charges it to the session's budget before the body runs. The command line is parsed by one shell lexer and every destination is decided in order: loopback passes, an exclusion is refused, a host variable with no traceable origin is refused, an in-scope name passes. Anything else goes to the unknown-host policy: refuse; open a scope gate and refuse until the operator decides; allow; or, in ctf, add private and lab-TLD hosts. A line that contacts a destination also takes a token from the engagement's rate limit. A destination that is only mentioned, say in a grep, gets a note instead of a refusal. Then the hub runs it in the pod. After forty-five seconds a foreground command becomes a job. The model sees a clipped result; raw output stays in the pod. Since the thirtieth of October, recognised formats such as nmap XML or NetExec's databases become observation events when the job ends.",
-    "minutes": 0.78
+    "minutes": 0.81
   },
   {
     "id": "finding-lifecycle",
@@ -1475,7 +1438,7 @@
       }
     ],
     "notes": "A handler records a finding with its draft, its evidence and, optionally, a proof pointer. The harness checks whether the cited marker occurs in indexed command output or an evidence file. On client and bug-bounty profiles, the default proof floor refuses a high or critical finding unless its proof is checked. That check is deliberately modest: it proves the line exists at the pointer, and a command could print its own marker. The reviewer still has to judge whether the claim holds. By default a reviewer comes from a different model family than the author, though both share the skills.\n\nCode promotes accepted material. The reporter then writes the deliverable set, which gets its own review for causal claims, counts and consistency. A partial review is not conclusive: every assigned document needs a verdict. If the process cannot conclude, the artifact is marked UNREVIEWED instead of being accepted by exhaustion of patience.\n\nClose-out follows the same shape: owed reviews settle, one reporter session writes analysis and the type’s documents, another model family reviews each one, only documents sent back are rewritten, and code promotes the files. A document without a conclusive review gets an UNREVIEWED DRAFT banner.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null
   },
   {
@@ -1513,31 +1476,7 @@
       }
     ],
     "notes": "V2 pinned Claude models by role. A model-agnostic provider tier existed in the target architecture, not in the running system. V3 makes bindings explicit: a name connects a runner, a model, a thinking level, a family, billing and limits. Roles then pick a primary binding and a fallback chain. That freedom was a motivation for rebuilding, but freedom without visibility is just a larger configuration file.\n\nI want to know what actually served each turn, why work moved and what the cost figure means. A subscription binding's list-price-equivalent cost is useful for comparison, but it is not an invoice, so it must be labelled. The particular models will change, so please do not treat today's chain as a buying guide. What matters is that the choice is inspectable and replaceable, and that it fits the engagement's data policy: a configured provider does not authorise sending a client's material to it.\n\nWhy several providers at all: cost and limits, cheap curiosity once pi replaced three runner integrations with one, and independent review from a different model family. Provider diversity against refusals was the side effect, not the goal.",
-    "minutes": 0.66
-  },
-  {
-    "id": "model-change-is-a-diff",
-    "type": "code",
-    "kicker": "V3 · October",
-    "title": "Switching models: one line. Choosing one: one week.",
-    "lead": null,
-    "code": "planner: {binding: opus, fallback: [gpt-sol, mistral-large]}   # no tools: no call cap\nhandler: {binding: glm, fallback: [ds-flash, gpt-sol], stuck_escalation: [opus, gpt-astra], max_tool_calls: 250,\n  extend_calls: 50}\nscout: {binding: ds-flash, fallback: [glm-flash, gpt-luna], max_tool_calls: 80}",
-    "sources": [
-      {
-        "label": "e70a329 · harness.yaml, planner fallback added in one-line diff",
-        "url": "../harnessV3"
-      },
-      {
-        "label": "c08399e · harness.yaml (role excerpt; explanatory handler comment omitted)",
-        "url": "../harnessV3/harness.yaml"
-      },
-      {
-        "label": "c4750b0 · ADR-0001, single runner and provider-access limits",
-        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
-      }
-    ],
-    "notes": "This is a real role configuration excerpt. The planner's chain gained another fallback in a one-line commit on 29 October. The handler has a different primary, a fallback list, a stuck-escalation list and a tool-call budget. The scout has a smaller allowance. Consolidating the runners into pi cut the number of client and session implementations while keeping provider choice in the harness. It also added explicit dependencies.\n\nThe decision record admits that Anthropic subscription access depends on an authentication extension and may stop working if the provider enforces its documented restrictions; no API-key fallback is configured for it. That belongs in the operational story. Before relying on a binding, a conformance check tests its real behavior: instructions, tool isolation and image delivery where needed. A configuration that parses is not necessarily a working model.",
-    "minutes": 0.78
+    "minutes": 0.68
   },
   {
     "id": "name-the-failure",
@@ -1581,7 +1520,7 @@
       }
     ],
     "notes": "One useful discovery was that the agent CLI could silently retry a refused turn on a hardcoded fallback and persistently swap the session model. The coordinator had selected one model and received a normal-looking completed turn from another. That is a provenance failure before it is a performance question. V3 disabled that behavior and recorded the served model.\n\nThe broader lesson is classification. Rate limits, billing failures, refusals, empty turns and unavailable infrastructure need different responses. A busy binding is waited for, not automatically replaced. A provider rate limit cools every binding of that provider. An infrastructure failure is not charged to the target's attempts. Every move along the configured chain is recorded rather than hidden. This is not a lesson in rewording requests until a provider agrees. Prohibited work is not rerouted. A worker reports a blocked class; the harness applies a bounded policy and shows the outcome to the operator. The useful asset is explicit failure handling, not model-shopping.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null
   },
   {
@@ -1590,7 +1529,7 @@
     "kicker": "V3 · October",
     "title": "A refusal is now a type. Growth.",
     "notes": "V3 classifies the ending before deciding what moves. This is the actual ChainWalk branch: a refusal marks the binding's configured model family as refused; an empty turn avoids that binding. The family-skip behavior landed with 9612df6, and ee9e754 consolidated role walks into one implementation. This is configured policy, not the worker improvising a list of models until somebody agrees. The stopped session is retired, recorded tool work can survive, and exhausting the applicable chain reaches an operator decision rather than an infinite retry. Family is also not provider: a provider can serve multiple families, while billing or capacity failure cools provider access separately. The next worker receives recorded tool calls, not the previous refusal's wording. I am describing this harness's behavior, not claiming its family grouping reveals the providers' internal safety implementation.\n\nProvenance also mattered: 9612df6 detected served-model mismatches; e014d82 disabled the old Claude CLI’s silent fallback. That is historical adapter behavior, before the pi cutover.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": "It skips the whole model family. An empty turn only skips the binding.",
     "code": "        status = Ending(status)\n        if status is Ending.REFUSAL:\n            self.refused.update(P.family_bindings(self._capacity.cfg, P.family_of(self._capacity.cfg, binding)))\n        elif status is Ending.EMPTY_TURN:\n            self.avoided.add(binding)\n        self.tried.add(binding)",
     "sources": [
@@ -1618,7 +1557,7 @@
     "kicker": "V3 · October",
     "title": "The reviewer comes from another family. Dinners are tense.",
     "notes": "Adversary review here means the reviewer comes from a different model family than the author. The goal is mainly catching false positives; changing the provider logo is secondary. The exclusion is a real coordinator setting, implemented for drafts and deliverables in 8134141 and restored explicitly in harness.yaml by a449b94. With no eligible family, that implementation leaves review owed behind an operator gate instead of pretending independence happened. The excerpt shows actual role-chain lines plus the exclusion setting, selected from separate locations in the October thirtieth config. opus is Anthropic, gpt-sol OpenAI, glm Z.ai served by Mistral, and mistral-large the Mistral family. Different family does not guarantee different reasoning or a correct verdict. Also, the adversarial refuter before the reviewer is only on the roadmap. That extra stage is not built; do not give my diagram credit for a teammate who does not exist.\n\nSelected configuration lines; trailing comments omitted for projection. Model names and chains are a dated snapshot, not a recommendation.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": "An adversarial refuter is still on the roadmap.",
     "code": "  reviewer: {binding: gpt-sol, fallback: [mistral-large, opus, glm], max_tool_calls: 50, turn_timeout_seconds: 600}\n\n  reviewer_exclude_author_family: true",
     "sources": [
@@ -1642,7 +1581,7 @@
     "kicker": "V3 · October",
     "title": "Approved. Still flagged. Excellent paperwork.",
     "notes": "The first quotation is the exact visible refusal received during preparation of this talk on October thirtieth. I am not assigning a particular tool call or target as its trigger. It says the account is in the Cyber Verification Program and still has requests flagged at that access level. That is stronger provenance than inventing a representative error message. The second quotation is the opening of an actual OpenAI errorMessage retained in an assistant transcript. Its full text continues with Advanced Account Security and compatible hardware-key requirements, and says other safeguards still apply. These are observations of my account and runs, not model rankings. August's acceptance commit and today's message are different evidence; I am not projecting this wording backward into August. Approved, configured, available and actually served remain different facts. The paperwork state machine has excellent job security.\n\nAnonymised lookup: transcripts/assistant-16b0aa5b-bf50-45a4-a0b2-a1dcca2a911d.jsonl:6, message.errorMessage, 2026-10-30T01:52:30.802Z; target-bearing directory omitted.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null,
     "code": "Refusal (cyber): This request triggered cyber-related safeguards. You're in the Cyber Verification Program, and some requests are still flagged at your access level.\n\nThis content was flagged for possible cybersecurity risk. You’re approved for Daybreak Blue.",
     "sources": [
@@ -1662,7 +1601,7 @@
     "kicker": "V3 · October",
     "title": "Refusals today: mid.",
     "notes": "Where it stands now. On 30 October I watched a lab run change model four times because of refusals and fallback, and the run still finished, because every hop was classified and written to the ledger with who actually answered. Refusals are still annoying. They are no longer a mystery. Classify the ending, keep the state outside the session, record the served model, and bound how far routing may walk. That is the whole policy.",
-    "minutes": 0.41,
+    "minutes": 0.43,
     "format": "doge",
     "image": "doge.jpg",
     "panels": [
@@ -1734,7 +1673,7 @@
       }
     ],
     "notes": "Building helped me understand what could be removed. The old session broker addressed a real limitation in V2's execution transport. Once V3 had native persistent sessions, the workaround did not need to remain as a permanent monument. Three separate agent CLIs were reduced to one because each brought its own images, auth checks, tool shapes and update recipes. Generic event emission became typed tools. The egress sidecar went away when I could no longer defend the guarantee people might infer from it. A prose note blob stopped serving as an informal event bus.\n\nThese are not all improvements of the same kind, and deletion alone is not evidence of correctness. They are decisions that became clearer by building and observing the system. The decision records preserve the rejected options and the consequences. The most valuable output of a rewrite may be a better explanation of why a component should not exist.",
-    "minutes": 0.7,
+    "minutes": 0.73,
     "lead": null
   },
   {
@@ -1775,7 +1714,7 @@
       }
     ],
     "notes": "The mechanism changes are deliberately boring. V2 told the orchestrator to cat a reviewed container file and Write it on the host, which put a model in the copying path. V3's promotion code reads the file and writes it directly. That removes model retyping; I am not claiming it proves arbitrary-size transfer integrity. A long-running foreground command now becomes a job past a soft limit, instead of holding the request open indefinitely.\n\nReviews require a verdict on every assigned document, and an unfinished review cannot become implicit acceptance. Oversized hand-backs are refused whole, with an error that says how much to cut. None of this requires asking the model to be more careful in bold capitals. There are still prompt-only rules and known gaps. The improvement is making those distinctions visible, so a pleasant-looking artifact is less likely to be mistaken for a completed obligation.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "lead": null
   },
   {
@@ -1820,7 +1759,7 @@
       }
     ],
     "notes": "A useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. Where did the operator intervene? What was repeated? What evidence was missing? What remained on the target? V2 kept a backlog distilled from debriefs with three honest categories: done, meaning an implemented mechanism; prose-only, meaning guidance that still relied on compliance; and open. In the last V2 commit it has sixteen done rows, three prose-only and two open. That taxonomy is more useful than calling every prompt edit a fixed bug.\n\nV3's ledger-derived debrief includes coverage verdicts, budget pressure, dead ends, open gates, reviews and cleanup, and archived calls feed scope regression replay. A debrief is not independent verification of everything it says. It is a structured place to find failures worth investigating, then move the fix into the lowest layer that can own it. Otherwise a debrief is a very articulate souvenir.",
-    "minutes": 0.78,
+    "minutes": 0.81,
     "lead": null
   },
   {
@@ -1843,7 +1782,7 @@
       }
     ],
     "notes": "Three honest limits, straight from the decision records and the security notes. The attempt cap still trusts the worker to report its attempts; the coordinator holds rows and asks the operator, but nothing counts tries from outside the session. Scope enforcement is an argument check on what a call names; a scope-aware egress proxy with a contact audit is designed, needs operator decisions on placement and TLS, and does not exist. And the Anthropic bindings run on the operator’s subscription through an auth extension that the provider may enforce against at any time; there is no API-key fallback configured, so a rejection leaves those bindings failing conform and the chains on their other families. I would rather say these on stage than have you find them in the repo.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": "docs/adr/0004 · scope is an argument check; egress proxy designed, not built",
@@ -1879,7 +1818,7 @@
       }
     ],
     "notes": "From the roadmap, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is still asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, a held-out target: a private application with planted bugs and a random flag, never published, because public labs and benchmarks are in every training set by now and I cannot tell capability from recall. Third, a retest-a-fix stage, which waits for the first client engagement that needs it. Further down the list: a typed HTTP tool, an outcome judge for flag claims, a scope-adherence benchmark that captures egress, and the reference corpora searched directly from skills. Ruled out, and written down as ruled out: models orchestrating models, vector memory, and a second runner.",
-    "minutes": 0.66,
+    "minutes": 0.68,
     "sources": [
       {
         "label": ".omp/review/roadmap.md · benchmark and competitor follow-ups",
@@ -1895,7 +1834,7 @@
     "lead": null,
     "bullets": null,
     "notes": "Looking back over the three versions, seven things held up. One to three: keep skills portable across runtimes, keep the truth outside the context window, and put limits in code that something actually reads. Four and five: give roles, skills and tools separate homes, and own the model choice, including what happens when a model refuses. Six and seven: build enough of the system to understand it, then make every debrief change something. The versions are the evidence; none of them is a benchmark.",
-    "minutes": 0.74,
+    "minutes": 0.77,
     "sources": [],
     "items": [
       "The skills are the asset. The rest is plumbing.",
@@ -1927,7 +1866,7 @@
       }
     ],
     "notes": "If you already have a harness, here are three changes you can make without a rewrite. First, extract reusable technique from your role prompts into skills, and pick one durable home for facts, attempts, dead ends and obligations. Be explicit about what still lives elsewhere. Second, take one limit that you currently trust the model to obey, move it into code, and test that the code actually reads it. While you are there, make model identity, failure cause and evidence traceable, including the case where a review does not finish.\n\nThird, take one real failure from a debrief and keep it as a regression test. If you do not have a harness, build a loop small enough that you can explain every transition before adding more roles. The seven lessons reduce to an old engineering idea: make the important state and boundaries explicit. The new part is how confidently an AI system can narrate around the places where you forgot to.",
-    "minutes": 0.74,
+    "minutes": 0.7,
     "sources": [],
     "lead": null
   },
