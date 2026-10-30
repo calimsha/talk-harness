@@ -6,7 +6,6 @@ Present: python3 -m http.server 8765 --bind 127.0.0.1
 Open http://127.0.0.1:8765. Arrow keys navigate; S opens speaker notes;
 O opens overview; F toggles fullscreen; ? opens Reveal's keyboard help.
 The main deck also opens directly as index.html. Speaker view needs HTTP.
-Reference slides follow Q&A; the closing slide links to the appendix.
 Edit slides.json for content, comparison.json for the project comparison,
 and theme.css for layout. Rebuild after content changes.
 """
@@ -35,10 +34,7 @@ def steps(values, kind):
 OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1]}
 
 slides = json.loads((ROOT / 'slides.json').read_text())
-main_count = sum(not slide.get('appendix') for slide in slides)
-appendix_count = len(slides) - main_count
-appendix_first = next((slide['id'] for slide in slides if slide.get('appendix')), None)
-appendix_index = 0
+main_count = len(slides)
 sections = []
 for index, slide in enumerate(slides,1):
     kind = slide['type']
@@ -52,8 +48,6 @@ for index, slide in enumerate(slides,1):
     elif kind in ('title','closing'):
         head = '<div class="brand"><img src="assets/calimsec.svg" alt="Calimsec logo">calimsec</div>' + head
         body = '<div class="contact"><strong>calimsha</strong><span>Discord · Twitter · GitHub</span><a href="https://calimsec.com">calimsec.com</a></div>'
-        if kind == 'closing' and appendix_first:
-            body += f'<a class="appendix-link" href="#/{esc(appendix_first)}">Technical appendix →</a>'
     elif kind == 'cards':
         body += cards(slide.get('cards', []))
     elif kind in ('timeline','diagram'):
@@ -87,29 +81,17 @@ for index, slide in enumerate(slides,1):
     elif kind == 'network':
         body = f'<figure class="architecture"><img src="assets/{esc(slide["image"])}" alt="{esc(slide.get("diagram_alt", slide["title"]))}"></figure>' + body
     elif kind == 'screenshot':
-        body = '<figure class="ui-capture"><img src="assets/magi-console.png" alt="Actual MAGI archived Findings view with identifying fields redacted"><figcaption>Archived run · read-only view · identifying fields redacted in the captured image</figcaption></figure>' + body
+        body = '<figure class="ui-capture"><img src="assets/magi-console.png" alt="Actual MAGI archived Findings view with identifying fields redacted"></figure>' + body
     sources = slide.get('sources', [])
-    source_labels = []
-    for source in sources[:2]:
-        label = source['label']
-        source_labels.append(label if len(label) <= 72 else label[:69].rstrip() + '…')
-    foot = ' · '.join(esc(label) for label in source_labels)
     notes = ''.join(f'<p>{esc(p)}</p>' for p in slide.get('notes','').split('\n\n'))
     if sources:
-        notes += '<h3>Sources / provenance</h3><ul>' + ''.join(f'<li>{esc(s["label"])} — {esc(s.get("url",""))}</li>' for s in sources) + '</ul>'
+        notes += '<h3>Sources</h3><ul>' + ''.join(f'<li>{esc(s["label"])} — {esc(s.get("url",""))}</li>' for s in sources) + '</ul>'
     notes += f'<p>Suggested time: {slide["minutes"]:g} min. Cumulative: {sum(s["minutes"] for s in slides[:index]):g} min.</p>'
-    if slide.get('appendix'):
-        appendix_index += 1
-        number = f'A{appendix_index:02} / {appendix_count:02}'
-        foot = f'<a href="#/questions">← Back to Q&amp;A</a> · ' + foot
-    else:
-        number = f'{index:02} / {main_count:02}'
-    classes = f'slide-{kind}' + (' appendix' if slide.get('appendix') else '')
-    sections.append(f'<section id="{esc(slide["id"])}" class="{classes}" aria-label="{esc(slide["title"])}"><div class="slide-body">{head}{lead}{body}</div><footer><span>{foot}</span><span>{number}</span></footer><aside class="notes">{notes}</aside></section>')
+    sections.append(f'<section id="{esc(slide["id"])}" class="slide-{kind}" aria-label="{esc(slide["title"])}"><div class="slide-body">{head}{lead}{body}</div><footer><span></span><span>{index:02} / {main_count:02}</span></footer><aside class="notes">{notes}</aside></section>')
 
 output = '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I panicked. Then I built a pentest harness. — calimsha</title>
+<title>So Long, and Thanks for All the Refusals — calimsha</title>
 <meta name="description" content="A 45-minute talk on building an AI pentest harness: skills, state, runtime ownership and lessons from real runs.">
 <link rel="icon" href="assets/calimsec.svg">
 <link rel="stylesheet" href="vendor/reveal.js/dist/reset.css">
@@ -121,4 +103,4 @@ output = '''<!doctype html>
 <script>Reveal.initialize({width:1600,height:900,margin:0.035,hash:true,controls:true,progress:true,center:false,transition:'fade',transitionSpeed:'fast',backgroundTransition:'none',slideNumber:false,showNotes:false,disableLayout:false,plugins:[RevealNotes]});</script>
 </body></html>'''
 (ROOT / 'index.html').write_text(output)
-print(f'Built {main_count} main slides + {appendix_count} reference slides; {sum(s["minutes"] for s in slides):g} minutes including Q&A.')
+print(f'Built {main_count} slides; {sum(s["minutes"] for s in slides):g} minutes including Q&A.')

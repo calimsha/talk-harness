@@ -153,8 +153,6 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .reveal blockquote{margin:0;padding:27px 34px;border-left:4px solid var(--mint);background:var(--surface);font-style:normal}
 .reveal blockquote p{font-size:38px;line-height:1.25;letter-spacing:-.025em}
 .reveal blockquote cite{display:block;margin-top:18px;color:var(--muted);font-family:'Geist Mono',monospace;font-size:20px;font-style:normal}
-.appendix-link{align-self:flex-start;font-family:'Geist Mono',monospace;font-size:22px;margin-top:2px}
-.reveal .appendix h2{font-size:62px}
 .reveal table.grid{table-layout:fixed;font-size:25px;line-height:1.22}
 .reveal table.grid th,.reveal table.grid td{padding:12px 14px}
 .reveal table.grid td:first-child{min-width:0}
@@ -162,3 +160,8 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .reveal .slide-table h2{font-size:65px}
 .reveal footer>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .reveal .slide-code .lead{font-size:30px}
+.meme-image{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;max-height:740px;box-sizing:border-box;justify-content:center}
+.meme-image img,.meme-image .stack img{max-height:540px}
+.meme-image .stack{max-height:540px}
+.meme-image figcaption{padding:12px 10px 4px;font-size:23px;line-height:1.3}
+.ui-capture img{max-height:470px}
