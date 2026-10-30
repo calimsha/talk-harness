@@ -910,7 +910,7 @@
       ],
       [
         "How is the model chosen?",
-        "Pinned per agent in frontmatter",
+        "Claude Code",
         "Pinned per agent in frontmatter",
         "Role binding, then fallback chain"
       ],
