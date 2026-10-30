@@ -334,28 +334,8 @@
         "url": "../harnessV2/.claude/harness/harness-backlog.md"
       }
     ],
-    "notes": "Two ways to enforce a cap, and V2 tried both in order. The prompt version came first and lasted until 24 August. The V2 backlog admits it: a per-facet cap existed in the schema and could be configured, but no code read it. On 24 August one commit moved four caps from prose or unread fields into enforcement: the per-spawn call budget, the per-facet attempt cap, the helper cap and the revise-round cap. That is why I separate attempt budgets from tool-call budgets: a target can burn many calls on few attempts, or the reverse, and only one of them tells you the model is stuck.",
+    "notes": "Two ways to enforce a cap, and V2 tried both in order. The prompt version came first and lasted until 24 August. The V2 backlog admits it: a per-facet cap existed in the schema and could be configured, but no code read it. On 24 August one commit moved four caps from prose or unread fields into enforcement: the per-spawn call budget, the per-facet attempt cap, the helper cap and the revise-round cap. That is why I separate attempt budgets from tool-call budgets: a target can burn many calls on few attempts, or the reverse, and only one of them tells you the model is stuck.\n\nThe code side, for the record: a PreToolUse hook counted tool calls per agent instance, handler capped at 150 per spawn, helpers at 60, each with a small reserve so a capped agent could still save its state. It failed open on its own errors by design, and it capped a spawn, not a target, so a respawn reset the counter.",
     "minutes": 0.42
-  },
-  {
-    "id": "a-real-backstop",
-    "type": "code",
-    "kicker": "V2 · August",
-    "title": "A hook that actually counts.",
-    "lead": "V2’s step budget. Numbers, at last.",
-    "code": "\"orchestrator\": { \"cap\": null, \"reserve\": 0 },\n\"handler\":      { \"cap\": 150,  \"reserve\": 6 },\n\"scout\":        { \"cap\": 60,   \"reserve\": 0 },\n\"generator\":    { \"cap\": 60,   \"reserve\": 2 },\n\"reviewer\":     { \"cap\": 60,   \"reserve\": 3 },\n\"analysis\":     { \"cap\": 60,   \"reserve\": 3 },\n\"report\":       { \"cap\": 60,   \"reserve\": 3 },",
-    "sources": [
-      {
-        "label": "675561a · tools/hooks/step-budget.py; .claude/settings.json",
-        "url": "../harnessV2"
-      },
-      {
-        "label": "6e22db3 · tools/hooks/step-budget.json (excerpt)",
-        "url": "../harnessV2/tools/hooks/step-budget.json"
-      }
-    ],
-    "notes": "This is the actual V2 cap configuration, not pseudocode for an API I wish existed. A PreToolUse hook counted tool calls per agent instance and type, and allowed a small reserve so a capped handler could still save its state.\n\nThe mechanism had limits. It failed open on parse and filesystem errors, because a broken hook in front of every tool call could otherwise block the whole tree. It never emitted a positive permission decision, since that could bypass the normal deny list. And it capped each spawn, not each target: a respawn reset the counter, so attempt state had to survive elsewhere. The tests pinned the runtime payload shape, because losing the agent identifier would silently turn counting off. So this was useful enforcement, not an invulnerable sandbox. Owning V3's loop later let the coordinator manage how a turn ends directly, instead of relying on an external CLI hook to preserve those assumptions.",
-    "minutes": 0.79
   },
   {
     "id": "guardrails-v2-things-i-tried",
@@ -727,6 +707,21 @@
     "minutes": 0.79
   },
   {
+    "id": "the-bill",
+    "type": "code",
+    "kicker": "V2 · one session",
+    "title": "One session. $679. Mostly the 4.6 pin.",
+    "code": "Total cost:            $679.24\nTotal duration (API):  21h 56m 16s\nTotal duration (wall): 23h 35m 43s\n\nUsage by model:\n  claude-haiku-4-5    69.8k in   235.8k out   10.2m cache read     $2.96\n  claude-opus-5      514.3k in   442.0k out   54.4m cache read    $88.23\n  claude-opus-4-6      1.9m in     2.4m out  659.6m cache read   $555.29\n  claude-opus-4-8    143.7k in   302.7k out   25.1m cache read    $32.77",
+    "notes": "This is the cost screen of one V2 session on Claude Code: a day of wall time, about six hundred and eighty dollars of usage at list price, and about four fifths of it on the Opus 4.6 pin that the classifier had pushed every offensive spawn onto. Look at the cache-read column: six hundred and sixty million tokens. That is the orchestrator and the handlers re-reading the same handoff files and the same state, turn after turn. On a subscription this is an estimate at list price rather than an invoice, but it is the number I was looking at. Two of the reasons for V3 are on this screen: pick the model per role and per price, and stop paying to re-read the same context every turn.",
+    "minutes": 0.79,
+    "sources": [
+      {
+        "label": "Claude Code /cost output, one V2 session, operator screenshot",
+        "url": ""
+      }
+    ]
+  },
+  {
     "id": "why-v3",
     "type": "cards",
     "kicker": "7 October",
@@ -735,7 +730,7 @@
     "cards": [
       {
         "title": "Own the runtime and models",
-        "text": "Decide who runs next, how sessions stop and which model does each job."
+        "text": "Decide who runs next, how sessions stop, which model does each job, and what it costs."
       },
       {
         "title": "Untangle the protocol",
@@ -760,7 +755,7 @@
         "url": "../harnessV3"
       }
     ],
-    "notes": "There were five motivations, and none was a benchmark result. I wanted control over the runtime: who runs next, what a session is, how to stop it and how to deliver a correction. I wanted to choose models freely. V2 had become tangled, with protocol spread across prompts, hooks and helper tools. I wanted something usable for real work, with operator control, explicit evidence handling and engagement constraints built in.\n\nAnd I wanted to try a clean rebuild as an experiment. That last reason is not an engineering recommendation. The V2 redesign proposal, dated 7 October, recommended evolving in place, which was defensible. I chose differently. What I carried over was knowledge: skills, rules and tests. What I was willing to throw away was orchestration that existed only as a workaround. A rewrite is a choice you owe an explanation for, not a lesson by itself.",
+    "notes": "There were five motivations, and none was a benchmark result. I wanted control over the runtime: who runs next, what a session is, how to stop it and how to deliver a correction. I wanted to choose models freely, by role and by price; the previous slide is why. V2 had become tangled, with protocol spread across prompts, hooks and helper tools. I wanted something usable for real work, with operator control, explicit evidence handling and engagement constraints built in.\n\nAnd I wanted to try a clean rebuild as an experiment. That last reason is not an engineering recommendation. The V2 redesign proposal, dated 7 October, recommended evolving in place, which was defensible. I chose differently. What I carried over was knowledge: skills, rules and tests. What I was willing to throw away was orchestration that existed only as a workaround. A rewrite is a choice you owe an explanation for, not a lesson by itself.",
     "minutes": 0.66
   },
   {
