@@ -65,7 +65,12 @@ for index, slide in enumerate(slides,1):
         head = lead = ''
     elif kind in ('title','closing'):
         head = '<div class="brand"><img src="assets/calimsec.svg" alt="Calimsec logo">calimsec</div>' + head
-        body = '<div class="contact"><strong>calimsha</strong><span>Discord · Twitter · GitHub</span><a href="https://calimsec.com">calimsec.com</a></div>'
+        body = ('<div class="contact">'
+                '<span class="handle"><img src="assets/icons/discord.svg" alt="Discord">calimsha</span>'
+                '<span class="handle"><img src="assets/icons/x.svg" alt="Twitter / X">calimsha</span>'
+                '<span class="handle"><img src="assets/icons/github.svg" alt="GitHub">calimsha</span>'
+                '<a class="handle" href="https://calimsec.com"><img src="assets/calimsec.svg" alt="Calimsec">calimsec.com</a>'
+                '</div>')
     elif kind == 'cards':
         body += cards(slide.get('cards', []))
     elif kind in ('timeline','diagram'):

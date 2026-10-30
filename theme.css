@@ -268,3 +268,7 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 /* Memes: fill the allotted height even when the source is small */
 .meme-wide .stack img{height:530px;width:auto;max-width:1420px;object-fit:contain}
 .meme-tall .stack img{height:740px;width:auto;max-width:900px;object-fit:contain}
+.contact{gap:16px 44px;margin-top:26px}
+.contact .handle{display:inline-flex;align-items:center;gap:12px;color:var(--fg);font-size:25px}
+.contact .handle img{width:30px;height:30px;margin:0;opacity:.92}
+.contact a.handle{color:var(--accent)}
