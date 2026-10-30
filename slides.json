@@ -1810,14 +1810,14 @@
       },
       {
         "title": "Real egress containment",
-        "text": "An immutable VM sandbox around the pod, so scope stops being an argument check."
+        "text": "An immutable VM sandbox with enforced network egress, beneath the scope check."
       },
       {
         "title": "A runner of my own",
         "text": "Stop depending on pi. The client is small; owning it removes the last borrowed layer."
       }
     ],
-    "notes": "Three things, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, real egress containment: the pod inside an immutable VM sandbox with the network actually controlled, so the scope check becomes a second layer instead of the only one. That is the guarantee I deleted the sidecar for not providing; the proper version needs its own design pass and decisions on TLS. Third, a runner of my own. pi is a minimal client and it was the right call for October, but it is still a borrowed layer with its own release pace and auth extension; the loop, the tools and the knowledge are already mine, and the client is the smallest part left. Further down the list: a held-out target nobody has seen, retest-a-fix, a typed HTTP tool. Ruled out, and written down as ruled out: models orchestrating models, vector memory.",
+    "notes": "Three things, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, real egress containment: the pod inside an immutable VM sandbox whose network egress is actually enforced, added beneath the scope check, not instead of it. The argument check keeps deciding what a call may name; the sandbox makes sure nothing else leaves. That is the guarantee I deleted the sidecar for not providing; the proper version needs its own design pass and decisions on TLS. Third, a runner of my own. pi is a minimal client and it was the right call for October, but it is still a borrowed layer with its own release pace and auth extension; the loop, the tools and the knowledge are already mine, and the client is the smallest part left. Further down the list: a held-out target nobody has seen, retest-a-fix, a typed HTTP tool. Ruled out, and written down as ruled out: models orchestrating models, vector memory.",
     "minutes": 0.68,
     "sources": [
       {
