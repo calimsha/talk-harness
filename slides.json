@@ -50,6 +50,16 @@
     "sources": []
   },
   {
+    "id": "other-harnesses",
+    "type": "comparison",
+    "kicker": "July · what everyone else had",
+    "title": "The harnesses everyone else had.",
+    "lead": null,
+    "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out. The MAGI row is where this ends up, three versions later.",
+    "minutes": 0.71,
+    "sources": []
+  },
+  {
     "id": "the-two-builds",
     "type": "timeline",
     "kicker": "Three versions",
@@ -1891,16 +1901,6 @@
     "minutes": 0.59,
     "sources": [],
     "lead": null
-  },
-  {
-    "id": "other-harnesses",
-    "type": "comparison",
-    "kicker": "Elsewhere",
-    "title": "Who owns the loop?",
-    "lead": null,
-    "notes": "This table comes from each project's own README, checked on 30 October. It is not a hands-on evaluation. I would compare them on the questions that came out of this talk. Who owns scheduling and stopping? What persists outside the context? Which controls are enforced by code, and which are instructions to an agent? How are models and failures exposed? Can an operator trace a finding back to evidence, and what happens when a review cannot finish?\n\nFeature lists are not enough to answer those, and a missing documented guarantee is not proof that an implementation lacks it. Read the sources and separate the stated architecture from behavior demonstrated by a test or run. A side-by-side table is a map for investigation, not a league table. The useful result is knowing what to borrow and which assumptions you would inherit.",
-    "minutes": 0.71,
-    "sources": []
   },
   {
     "id": "questions",

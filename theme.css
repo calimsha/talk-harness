@@ -194,3 +194,14 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .ov-distracted-boyfriend-1{left:4%;top:8%}.ov-distracted-boyfriend-2{left:33%;top:3%}.ov-distracted-boyfriend-3{right:3%;top:8%}
 .ov-distracted-boyfriend-2{left:44%;top:14%}
 .ov-two-buttons-1{left:7%;top:9%;width:34%}
+/* Meme captions: Anton (OFL) with a painted stroke, no shadow stacking */
+@font-face{font-family:Anton;src:url('assets/fonts/Anton-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+.cap,.ov-anakin-padme-1,.ov-anakin-padme-2,.ov-anakin-padme-3,.ov-is-this-a-pigeon-1,.ov-is-this-a-pigeon-2,.ov-is-this-a-pigeon-3,.ov-two-buttons-1,.ov-two-buttons-2,.ov-distracted-boyfriend-1,.ov-distracted-boyfriend-2,.ov-distracted-boyfriend-3{font-family:Anton,Impact,'Arial Black',sans-serif;font-weight:400;letter-spacing:.02em;text-shadow:none;-webkit-text-stroke:6px #000;paint-order:stroke fill;-webkit-font-smoothing:antialiased}
+.cap{font-size:36px;line-height:1.05}
+.ov-is-this-a-pigeon-3{font-size:34px}
+.ov-anakin-padme-1,.ov-anakin-padme-2,.ov-anakin-padme-3{font-size:25px;-webkit-text-stroke:5px #000}
+.ov-is-this-a-pigeon-1,.ov-is-this-a-pigeon-2{font-size:26px;-webkit-text-stroke:5px #000}
+.ov-two-buttons-1,.ov-two-buttons-2{font-size:21px;-webkit-text-stroke:4px #000}
+.ov-distracted-boyfriend-1,.ov-distracted-boyfriend-2,.ov-distracted-boyfriend-3{font-size:25px;-webkit-text-stroke:5px #000}
+.ov-two-buttons-1{top:6%;width:33%;left:8%}
+.ov-two-buttons-2{top:3%;left:53%;width:38%}
