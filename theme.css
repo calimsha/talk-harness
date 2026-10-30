@@ -272,3 +272,5 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .contact .handle{display:inline-flex;align-items:center;gap:12px;color:var(--fg);font-size:25px}
 .contact .handle img{width:30px;height:30px;margin:0;opacity:.92}
 .contact a.handle{color:var(--accent)}
+.contact .handle img+img{margin-left:-2px}
+.contact .handle strong{margin-left:6px;font-weight:600}
