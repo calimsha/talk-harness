@@ -18,7 +18,7 @@
     "type": "about",
     "kicker": "calimsha",
     "title": "Why I’m qualified to be wrong about this",
-    "lead": "I break into things for a living. I read transcripts, not papers.",
+    "lead": "I break into things for a living and read a lot of transcripts.",
     "bullets": [
       "OSCP · OSWE · OSEP · OSAI+",
       "Opinions about context windows, no peer review.",
@@ -473,7 +473,7 @@
     "format": "change-my-mind",
     "image": "change-my-mind.jpg",
     "panels": [
-      "A role name is not a model pin",
+      "Name the role after the job",
       ""
     ],
     "sources": [
@@ -755,7 +755,7 @@
     "id": "why-v3",
     "type": "cards",
     "kicker": "7 October",
-    "title": "The rewrite was a choice, not a necessity.",
+    "title": "I chose to rewrite.",
     "lead": null,
     "cards": [
       {
@@ -1081,7 +1081,7 @@
     "id": "progressive-disclosure",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "Skills load in layers, not all at once.",
+    "title": "Skills load in layers.",
     "lead": null,
     "steps": [
       {
@@ -1130,7 +1130,7 @@
       },
       {
         "title": "What is the control?",
-        "text": "The legitimate request. If it returns the same data, there is no bypass."
+        "text": "The legitimate request. Same data back means no bypass."
       },
       {
         "title": "What happens next?",
@@ -1253,7 +1253,7 @@
       },
       {
         "title": "Continue fresh",
-        "text": "A new session rebuilds from the ledger, not a guessed summary."
+        "text": "A new session rebuilds itself from the ledger."
       }
     ],
     "sources": [
@@ -1279,7 +1279,7 @@
     "type": "cards",
     "kicker": "V3 · October",
     "title": "Modes decide which gates wait.",
-    "lead": "Out-of-scope is always denied.",
+    "lead": "Out of scope never passes.",
     "cards": [
       {
         "title": "supervised",
@@ -1315,10 +1315,10 @@
     "id": "scope-not-containment",
     "type": "statement",
     "kicker": "V3 · October",
-    "title": "Scope is an argument check, not containment.",
-    "lead": "Nothing filters the pod's network. Each call is checked for the destinations it names.",
+    "title": "Scope is an argument check.",
+    "lead": "Every call gets checked for the destinations it names. The pod’s network stays open.",
     "bullets": [
-      "It catches model mistakes, not adversaries.",
+      "It catches a model’s mistakes. An adversary walks through it.",
       "Encoded or computed destinations can escape the check.",
       "I built an egress sidecar, then deleted it."
     ],
@@ -1415,7 +1415,7 @@
     "id": "typed-capabilities",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "Capabilities are declared, not implied.",
+    "title": "Capabilities are declared.",
     "lead": null,
     "code": "_tool(\"exec\", \"handler scout generator reviewer\", shaping=\"job_output\"),\n_tool(\"session_open\", \"handler\", order=\"session\"),\n_tool(\"record_finding\", \"handler\", budget_free=True),\n_tool(\"record_attempt\", \"handler\"),\n_tool(\"verdict\", \"reviewer\", shaping=\"whole\", budget_free=True, stall_exempt=True),\n_tool(\"write_deliverable\", \"reporter\", shaping=\"whole\", budget_free=True, stall_exempt=True),",
     "sources": [
@@ -1480,7 +1480,7 @@
     "id": "finding-lifecycle",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "A confident paragraph is not evidence.",
+    "title": "A paragraph needs a proof.",
     "steps": [
       {
         "title": "Handler",
@@ -1525,8 +1525,8 @@
     "id": "own-model-choice",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Know which model actually answered.",
-    "lead": "A binding is one model on one runner, with its billing and limits.",
+    "title": "Know which model answered.",
+    "lead": "A binding: one model on one runner, with its billing and limits.",
     "cards": [
       {
         "title": "Pick by role",
@@ -1538,7 +1538,7 @@
       },
       {
         "title": "Label the accounting",
-        "text": "A list-price estimate for a subscription is not an invoice."
+        "text": "Subscription usage gets a list-price estimate. Say so on the report."
       }
     ],
     "sources": [
@@ -1631,10 +1631,10 @@
     "id": "guardrails-chainwalk-knows-which-no",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "A refusal finally became a typed ending.",
+    "title": "A refusal became a typed ending.",
     "notes": "V3 classifies the ending before deciding what moves. This is the actual ChainWalk branch: a refusal marks the binding's configured model family as refused; an empty turn avoids that binding. The family-skip behavior landed with 9612df6, and ee9e754 consolidated role walks into one implementation. This is configured policy, not the worker improvising a list of models until somebody agrees. The stopped session is retired, recorded tool work can survive, and exhausting the applicable chain reaches an operator decision rather than an infinite retry. Family is also not provider: a provider can serve multiple families, while billing or capacity failure cools provider access separately. The next worker receives recorded tool calls, not the previous refusal's wording. I am describing this harness's behavior, not claiming its family grouping reveals the providers' internal safety implementation.\n\nProvenance also mattered: 9612df6 detected served-model mismatches; e014d82 disabled the old Claude CLI’s silent fallback. That is historical adapter behavior, before the pi cutover.",
     "minutes": 0.79,
-    "lead": "A refusal skips the model family. An empty turn skips the binding.",
+    "lead": "It skips the whole model family. An empty turn only skips the binding.",
     "code": "        status = Ending(status)\n        if status is Ending.REFUSAL:\n            self.refused.update(P.family_bindings(self._capacity.cfg, P.family_of(self._capacity.cfg, binding)))\n        elif status is Ending.EMPTY_TURN:\n            self.avoided.add(binding)\n        self.tried.add(binding)",
     "sources": [
       {
@@ -1659,10 +1659,10 @@
     "id": "guardrails-reviewer-not-the-authors-cousin",
     "type": "code",
     "kicker": "V3 · October",
-    "title": "Independent review, not a family reunion.",
+    "title": "The reviewer comes from another family.",
     "notes": "Adversary review here means the reviewer comes from a different model family than the author. The goal is mainly catching false positives; changing the provider logo is secondary. The exclusion is a real coordinator setting, implemented for drafts and deliverables in 8134141 and restored explicitly in harness.yaml by a449b94. With no eligible family, that implementation leaves review owed behind an operator gate instead of pretending independence happened. The excerpt shows actual role-chain lines plus the exclusion setting, selected from separate locations in the October thirtieth config. opus is Anthropic, gpt-sol OpenAI, glm Z.ai served by Mistral, and mistral-large the Mistral family. Different family does not guarantee different reasoning or a correct verdict. Also, the adversarial refuter before the reviewer is only on the roadmap. That extra stage is not built; do not give my diagram credit for a teammate who does not exist.\n\nSelected configuration lines; trailing comments omitted for projection. Model names and chains are a dated snapshot, not a recommendation.",
     "minutes": 0.79,
-    "lead": "Different-family review exists. An adversarial refuter does not.",
+    "lead": "An adversarial refuter is still on the roadmap.",
     "code": "  reviewer: {binding: gpt-sol, fallback: [mistral-large, opus, glm], max_tool_calls: 50, turn_timeout_seconds: 600}\n\n  reviewer_exclude_author_family: true",
     "sources": [
       {
@@ -1781,7 +1781,7 @@
     "id": "make-incompleteness-loud",
     "type": "cards",
     "kicker": "V3 · October",
-    "title": "Unfinished work must be marked unfinished.",
+    "title": "Say when work is unfinished.",
     "cards": [
       {
         "title": "Do the boring part in code",
@@ -1822,7 +1822,7 @@
     "id": "debrief-loop",
     "type": "diagram",
     "kicker": "V3 · October",
-    "title": "The debrief is an input, not a souvenir.",
+    "title": "A debrief has to change something.",
     "steps": [
       {
         "title": "Run",
@@ -1830,7 +1830,7 @@
       },
       {
         "title": "Debrief",
-        "text": "Ask what failed in the pipeline, not only on the target."
+        "text": "Ask what failed in the pipeline as well as on the target."
       },
       {
         "title": "Triage",
@@ -1875,12 +1875,12 @@
     "sources": [],
     "items": [
       "Skills are the asset. Keep them portable.",
-      "Context is a cache. The ledger is the truth.",
+      "The ledger holds the truth. Context only caches it.",
       "A limit nobody reads is a wish.",
-      "Roles, skills and tools: separate homes.",
-      "Know which model actually answered.",
+      "Roles, skills and tools live in separate homes.",
+      "Know which model answered.",
       "Build it to understand it.",
-      "A debrief must change something."
+      "A debrief has to change something."
     ]
   },
   {
