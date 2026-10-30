@@ -111,7 +111,7 @@
 
 | # | Slide | Beat |
 |---|---|---|
-| 60 | Seven lessons. | Seven lessons, each one paid for by a slide you have already seen. |
+| 60 | Seven lessons, three rewrites, one ego. | Seven lessons, each one paid for by a slide you have already seen. |
 | 61 | Before you add another agent (please don’t). | If you already have a harness, here are three changes you can make without a rewrite. |
 | 62 | Questions? Please do not ask the clanker. | Thank you. |
 

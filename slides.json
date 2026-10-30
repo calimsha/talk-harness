@@ -1842,20 +1842,20 @@
     "id": "seven-lessons",
     "type": "numbered",
     "kicker": "In hindsight",
-    "title": "Seven lessons.",
+    "title": "Seven lessons, three rewrites, one ego.",
     "lead": null,
     "bullets": null,
-    "notes": "Seven lessons, each one paid for by a slide you have already seen. One: the library is what survived every rewrite, from V1’s Markdown to V3 almost byte for byte; everything around it was plumbing. Two: after compaction the orchestrator rebuilt the story from memory and wrote 583 lines around a cleared blocker; the ledger is the truth, context is a cache of it. Three: a cap of twenty-four allowed fifty-nine attempts because nothing read the cap; a limit is only real when code enforces it. Four: V2 was tangled because prompts, hooks and tools were asked to do each other’s jobs; coordinator code owns the protocol, prompts the responsibility, skills the craft, tools the capability. Five: refusals arrived on day one of V1 and they are still here; the difference now is that each one is classified, routed along a chain, and logged with the model that actually answered, and the bill tells you what the routing cost. Six: I built V1 to understand harnesses, V2 to understand controls, and only then knew enough to throw the loop away and rewrite it. Seven: V2 had a backlog with done, prose-only and open columns, and V3 has replay tests for debrief failures; a debrief that does not change the system is a diary.",
+    "notes": "Seven lessons, each one paid for by a slide you have already seen, and each one I learned by doing the opposite first. One: the library is what survived every rewrite; the plumbing around it I have now replaced twice. Two: after compaction the orchestrator wrote 583 lines around a cleared blocker; the ledger holds the truth, the context window holds whatever it remembers feeling. Three: a cap of twenty-four allowed fifty-nine attempts because nothing read the cap; I wrote a lot of caps like that. Four: V2 asked prompts, hooks and tools to do each other’s jobs; in V3 coordinator code owns the protocol, prompts the responsibility, skills the craft, tools the capability. Five: refusals arrived on day one of V1 and are still here; the difference is that each one is now classified, routed along a chain and logged with the model that actually answered. Six: I built V1 to understand harnesses, V2 to understand controls, and only then knew enough to throw the loop away; I am not promising there is no V4. Seven: V2 had a backlog with done, prose-only and open columns, and V3 has replay tests for debrief failures; before that, my debriefs were very well-written diaries.",
     "minutes": 0.77,
     "sources": [],
     "items": [
-      "The skills are the asset. The rest is plumbing.",
-      "The ledger holds the truth. Context only caches it.",
-      "A limit nobody reads is a wish.",
-      "Roles, skills and tools each get one home.",
-      "Refusals are an input. Classify them, route them, log who answered.",
-      "Build it to understand it. Rewrite it once you do.",
-      "A debrief that changes nothing is a diary."
+      "The skills are the asset. The rest is plumbing I keep replacing.",
+      "The ledger holds the truth. My context window holds vibes.",
+      "A limit nobody reads is a wish. I made 24 of them.",
+      "Roles, skills and tools each get one home. Prompts are not a studio flat.",
+      "Refusals are an input. I have a lot of input.",
+      "Build it to understand it. Rewrite it once you do. Repeat, apparently.",
+      "A debrief that changes nothing is a diary. I kept a diary for a month."
     ]
   },
   {
