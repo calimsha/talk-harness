@@ -11,6 +11,7 @@ and theme.css for layout. Rebuild after content changes.
 """
 import html
 import json
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +30,23 @@ def cards(values):
 
 def steps(values, kind):
     return f'<ol class="{kind}">' + ''.join(f'<li><span class="step-index">{i:02}</span><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></li>' for i,v in enumerate(values,1)) + '</ol>'
+
+
+def image_aspect(path):
+    """Width/height of a JPEG or PNG without Pillow (tall memes get a side layout)."""
+    data = path.read_bytes()
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        w, h = struct.unpack('>II', data[16:24]); return w / h
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF: i += 1; continue
+        marker = data[i+1]; i += 2
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7: continue
+        size = struct.unpack('>H', data[i:i+2])[0]
+        if marker in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack('>HH', data[i+3:i+7]); return w / h
+        i += size
+    return 1.0
 
 # Panel index shown at each overlay position on the template (positions live in theme.css)
 OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4], 'change-my-mind': [0]}
@@ -65,7 +83,8 @@ for index, slide in enumerate(slides,1):
             spans = ''.join(f'<span class="ov ov-{stem}-{n}">{esc(panels[i])}</span>' for n, i in enumerate(OVERLAY_ORDER[stem], 1) if i < len(panels))
         else:
             spans = ''.join(f'<span class="cap cap-{stem}-{n}">{esc(p)}</span>' for n, p in enumerate(panels, 1) if p)
-        body = f'<figure class="meme-image"><div class="stack"><img src="assets/memes/{esc(slide["image"])}" alt="{esc(slide["title"])}">{spans}</div></figure>'
+        shape = 'wide' if image_aspect(ROOT / 'assets' / 'memes' / slide['image']) >= 1.2 else 'tall'
+        body = f'<figure class="meme-image meme-{shape}"><div class="stack"><img src="assets/memes/{esc(slide["image"])}" alt="{esc(slide["title"])}">{spans}</div></figure>'
     elif kind == 'comparison':
         comparison = json.loads((ROOT / 'comparison.json').read_text())
         rows = comparison['rows']

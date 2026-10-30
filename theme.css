@@ -238,3 +238,22 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .reveal .slides>section:not(.slide-meme):not(.slide-title):not(.slide-closing):not(.slide-about) h1,.reveal .slides>section:not(.slide-meme):not(.slide-title):not(.slide-closing):not(.slide-about) h2{height:150px;min-height:0;overflow:visible}
 .reveal ol.timeline,.reveal ol.diagram{margin-top:0}
 .reveal .slide-statement .lead{margin-top:0;font-size:35px}
+/* Meme slides: title row on the shared grid, then the meme as large as the body allows, centred */
+.slide-meme .slide-body:has(.meme-image){display:flex;flex-direction:column;align-items:stretch;gap:22px}
+.slide-meme .slide-body:has(.meme-image) h2{max-width:1400px}
+.meme-image{align-self:center;grid-row:auto;max-height:none;padding:12px}
+.meme-image .stack,.meme-image .stack img,.meme-image img{max-height:530px;max-width:1420px}
+.cap{font-size:40px}
+.ov-anakin-padme-1,.ov-anakin-padme-2,.ov-anakin-padme-3{font-size:24px}
+.ov-is-this-a-pigeon-1,.ov-is-this-a-pigeon-2{font-size:26px}.ov-is-this-a-pigeon-3{font-size:36px}
+.ov-distracted-boyfriend-1,.ov-distracted-boyfriend-2,.ov-distracted-boyfriend-3{font-size:28px}
+.ov-doge-1,.ov-doge-2,.ov-doge-3,.ov-doge-4{font-size:32px}.ov-doge-5{font-size:40px}
+.ov-drake-1,.ov-drake-2{font-size:26px}
+.ov-galaxy-brain-1,.ov-galaxy-brain-2,.ov-galaxy-brain-3,.ov-galaxy-brain-4{font-size:22px}
+
+/* Tall memes: title on the left, image on the right using the full body height */
+.slide-meme .slide-body:has(.meme-tall){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;row-gap:22px;column-gap:48px;align-items:start}
+.slide-meme .slide-body:has(.meme-tall) .kicker{grid-column:1;grid-row:1}
+.slide-meme .slide-body:has(.meme-tall) h2{grid-column:1;grid-row:2}
+.meme-tall{grid-column:2;grid-row:1/span 3;align-self:start;justify-self:end}
+.meme-tall .stack,.meme-tall .stack img,.meme-tall img{max-height:740px}
