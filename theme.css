@@ -261,3 +261,10 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .ov-first-time-1,.ov-first-time-2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:none;background:none;padding:0;font-size:26px;line-height:1.08;width:46%;height:auto;text-align:center;justify-content:center}
 .ov-first-time-1{left:52%;top:4%}
 .ov-first-time-2{left:3%;top:54%}
+
+/* Screenshots: as tall as the body allows, centred, no frame around empty space */
+.ui-capture{display:flex;justify-content:center;background:none;border:none;border-radius:0;overflow:visible}
+.ui-capture img{height:560px;width:auto;max-width:1444px;max-height:none;object-fit:contain;border:1px solid var(--border);border-radius:6px}
+/* Memes: fill the allotted height even when the source is small */
+.meme-wide .stack img{height:530px;width:auto;max-width:1420px;object-fit:contain}
+.meme-tall .stack img{height:740px;width:auto;max-width:900px;object-fit:contain}

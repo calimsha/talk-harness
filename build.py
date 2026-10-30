@@ -96,7 +96,7 @@ for index, slide in enumerate(slides,1):
     elif kind == 'network':
         body = f'<figure class="architecture"><img src="assets/{esc(slide["image"])}" alt="{esc(slide.get("diagram_alt", slide["title"]))}"></figure>' + body
     elif kind == 'screenshot':
-        body = '<figure class="ui-capture"><img src="assets/magi-console.png" alt="Actual MAGI archived Findings view with identifying fields redacted"></figure>' + body
+        body = f'<figure class="ui-capture"><img src="assets/{esc(slide.get("image", "magi-console.png"))}" alt="{esc(slide.get("alt", "MAGI console, identifying fields redacted"))}"></figure>' + body
     sources = slide.get('sources', [])
     notes = ''.join(f'<p>{esc(p)}</p>' for p in slide.get('notes','').split('\n\n'))
     if sources:

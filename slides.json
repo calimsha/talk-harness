@@ -171,16 +171,13 @@
     "type": "meme",
     "kicker": "V1 · July",
     "title": "V1, week one.",
-    "notes": "The first version was markdown skills and agents inside Claude Code, started in mid-to-late July. Refusals were there from day one. They tended to arrive near exploitation, which is an inconvenient place for a pentest assistant to discover a scheduling conflict. Sometimes the agent stopped before starting; sometimes it died halfway through work. And the same task did not always get the same outcome. That made this an operational problem immediately, not a surprise discovered after the rewrite. I am not assigning July a refusal percentage or inventing a model comparison. The artifact I can still supply from that period is the operator's extremely developed sigh.",
+    "notes": "The first refusal arrived in week one of V1, well before the harness did anything useful. It landed near exploitation, mid-run, and the same task would pass on the next attempt. If you have run a language model against a lab, you have met this. I was the new guy on the gallows. Everything after this slide is what I did about it.",
     "minutes": 0.42,
-    "format": "doge",
-    "image": "doge.jpg",
+    "format": "first-time",
+    "image": "first-time.jpg",
     "panels": [
-      "such refusal",
-      "very july",
-      "no harness yet",
-      "much markdown",
-      "wow"
+      "Everyone who tried this before me",
+      "Me, day one, first refusal"
     ],
     "sources": [],
     "lead": null
@@ -365,7 +362,7 @@
     "type": "cards",
     "kicker": "V2 · Refusals",
     "title": "I tried several things. None was magic.",
-    "notes": "First, I made authorization and context explicit; the dedicated preamble commit is August twenty-third. Second, I narrowed assignments and moved technique out of role files: the separation commit is August twelfth, with stage-scoped objectives added after the August twenty-second incident. Third, I joined Anthropic's Cyber Verification Program; the August twentieth migration records acceptance. Fourth, the August twenty-second corpus added handler and generator twins. Fifth, older pins remained part of the operator's choices, including Opus 4.6; the August twenty-third pin swap records that choice. These overlapped and changed. This is a history of what I tried, not a recipe, a recommendation to evade safeguards, or evidence that any one change solved refusals by itself.",
+    "notes": "First, I made authorization and context explicit; the dedicated preamble commit is August twenty-third. Second, I narrowed assignments and moved technique out of role files: the separation commit is August twelfth, with stage-scoped objectives added after the August twenty-second incident. Third, I joined Anthropic's Cyber Verification Program; the August twentieth migration records acceptance. Fourth, the August twenty-second corpus added handler and generator twins. Fifth, older pins remained part of the operator's choices, including Opus 4.6; the August twenty-third pin swap records that choice. These overlapped and changed. This is a history of what I tried, not a recipe, a recommendation to evade safeguards, or evidence that any one change solved refusals by itself.\n\nThe twins deserve a footnote: small stub agents reading the base handler or generator role but pinned to Opus 4.6, used for a facet the newer pin kept refusing. Introduced 22 August, renamed by role on 7 October (handler-46 became handler-escalation) because a role name that encodes a model pin goes stale the day the pin changes. In V3 the fallback lives in a role’s chain, not in a file name.",
     "minutes": 0.66,
     "sources": [
       {
@@ -462,31 +459,6 @@
       {
         "label": "state.json · guardrail entries 4, 16 and 19",
         "url": "../harnessV2-live/labs/challenge-lab-5/state.json"
-      }
-    ],
-    "lead": null
-  },
-  {
-    "id": "guardrails-twins-needed-their-own-lore",
-    "type": "meme",
-    "kicker": "V2 · Refusals",
-    "title": "Meet the twins.",
-    "notes": "The twins: small stub agents that read the base handler or generator role but ran on the older Opus 4.6 pin, used for a facet the newer pin kept refusing. The older pin had seen it all before. They were introduced on 22 August and renamed by role on 7 October, handler-46 becoming handler-escalation, because a role name that encodes a model pin goes stale the day the pin changes. That renaming is the small lesson; the bigger one is that in V2 the fallback lived in a file name, and in V3 it lives in a role’s chain.",
-    "minutes": 0.42,
-    "format": "first-time",
-    "image": "first-time.jpg",
-    "panels": [
-      "handler-46, the Opus 4.6 twin",
-      "A new model pin, refused at the first exploit step"
-    ],
-    "sources": [
-      {
-        "label": "5c116ff → 6b71751 · twins introduced, then renamed",
-        "url": "../harnessV2"
-      },
-      {
-        "label": "9534253; e8a87c5; d136fcb · pins and rationale changed",
-        "url": "../harnessV2"
       }
     ],
     "lead": null
@@ -870,25 +842,9 @@
         "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
       }
     ],
-    "notes": "The big change is not the interface; it is who owns the loop. A few terms, defined once. The coordinator is deterministic code: it picks the target, the objective, the model and when to stop. The planner is a model that answers its structured questions and has no tools. A worker is one model session in one role, such as handler or reviewer, doing one stage. It acts only through the tool hub, which runs each action in the pod, the engagement's Exegol container, after a scope check. The runner is the container hosting the agent client; it never touches the pod.\n\nEvery state change becomes an event in the ledger, one SQLite file per engagement, and that persisted state feeds the next decision. A gate is a decision only the operator can make; the worker parks until it is answered. A model still makes hard judgments; I did not replace judgment with a very long switch statement. No model is the sole authority on whether the protocol was followed.\n\nThe arrows are logical interactions, not separate network services. The planner also runs through the pi runner. Tool observations enter the ledger through the hub; knowledge content is loaded into model sessions. Not every tool call is an arbitrary pod command.",
+    "notes": "The big change is not the interface; it is who owns the loop. A few terms, defined once. The coordinator is deterministic code: it picks the target, the objective, the model and when to stop. The planner is a model that answers its structured questions and has no tools. A worker is one model session in one role, such as handler or reviewer, doing one stage. It acts only through the tool hub, which runs each action in the pod, the engagement's Exegol container, after a scope check. The runner is the container hosting the agent client; it never touches the pod.\n\nEvery state change becomes an event in the ledger, one SQLite file per engagement, and that persisted state feeds the next decision. A gate is a decision only the operator can make; the worker parks until it is answered. A model still makes hard judgments; I did not replace judgment with a very long switch statement. No model is the sole authority on whether the protocol was followed.\n\nThe arrows are logical interactions, not separate network services. The planner also runs through the pi runner. Tool observations enter the ledger through the hub; knowledge content is loaded into model sessions. Not every tool call is an arbitrary pod command.\n\nIf you want the file view: src/magi has coordinator, runtime, mcp, exec, state, ingest and commands packages; content/ holds roles, rules and skills as Markdown. Python owns execution policy; Markdown still holds the knowledge.",
     "minutes": 1.0,
     "image": "architecture-v3.svg"
-  },
-  {
-    "id": "v3-files",
-    "type": "code",
-    "kicker": "V3 · October",
-    "title": "The loop is a package now.",
-    "lead": null,
-    "code": "src/magi/\n  coordinator/            # scheduling, stages, gates, chains\n  runtime/                # pi sessions and worker lifecycle\n  mcp/                    # worker tool contracts\n  exec/                   # command execution and scope checks\n  state/                  # events, admission, fold, replay\n  ingest/                 # parsed tool observations\n  commands/               # actions shared by web and CLI\ncontent/\n  roles/                  # responsibility\n  rules/                  # shared worker instructions\n  skills/                 # methodology and references",
-    "notes": "This is the concrete architectural difference in V3. The coordinator is no longer a Markdown agent being asked to obey a protocol; scheduling and stage transitions live in Python modules. The model runtime is another package, and the tools are another boundary. The content library is deliberately not absorbed into Python. Roles, shared instructions and technical references remain editable content. That makes the rewrite less dramatic than it first sounds: I moved ownership of the loop, not every piece of knowledge. The module tree is selected and omits front ends and other packages.",
-    "sources": [
-      {
-        "label": "MAGI · src/magi/ and content/ · selected paths",
-        "url": "../harnessV3"
-      }
-    ],
-    "minutes": 0.79
   },
   {
     "id": "three-versions",
@@ -1029,7 +985,7 @@
     "type": "screenshot",
     "kicker": "V3 · October",
     "title": "The console. Redacted, like a good report.",
-    "lead": "much console. very redacted. wow.",
+    "lead": null,
     "sources": [
       {
         "label": "Sanitised archived operator view",
@@ -1042,6 +998,38 @@
     ],
     "notes": "This is an archived run, captured read-only, with identifying fields redacted. It is not a live console and not a run I am starting on stage. What matters is the relationship between what the operator sees and what was recorded. Findings, Activity and Intel are views over engagement artifacts and ledger state, not the model's latest persuasive summary of how well it thinks things went.\n\nIn the live console, every action goes through a shared command registry and the server checks it, whether or not a button happens to be visible. The console matters because an operator has to see what happened and what is still owed. But a polished interface cannot repair missing evidence. It can only make the missing evidence look more expensive.",
     "minutes": 0.5
+  },
+  {
+    "id": "magi-events",
+    "type": "screenshot",
+    "image": "magi-events.png",
+    "kicker": "V3 · October",
+    "title": "The ledger. Every event, even the embarrassing ones.",
+    "lead": null,
+    "notes": "This is the raw event view of an archived lab run. Every state change is a typed event: handler spawns and returns, target memory, notes, coverage, finding reviews, gates, scope rules, and hops, where the model binding changed mid-run. Sequence 409 is a hop: the handler was stuck, and the chain moved it to a different model with the reason recorded. Nothing on this page was written by a model summarising itself; it is what the code recorded when it happened. The hostnames and account names are redacted in the capture, not in the product.",
+    "minutes": 0.5,
+    "sources": [
+      {
+        "label": "MAGI web · Activity › Events · archived engagement",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "id": "magi-roles",
+    "type": "screenshot",
+    "image": "magi-roles.png",
+    "kicker": "V3 · October",
+    "title": "Roles and fallback chains, as configured.",
+    "lead": null,
+    "notes": "The Settings page is harness.yaml with a form on it. Each role has a primary binding, a fallback chain, an optional stuck-escalation chain, tool-call caps and retire thresholds. The reviewer and reporter start on a non-Anthropic binding because they write about exploit chains and kept getting flagged; the planner starts on Opus because it has no tools and rarely does. Changing a chain is a form edit; the coordinator reads the new config live. The names will be different by the time you watch this, which is rather the point.",
+    "minutes": 0.5,
+    "sources": [
+      {
+        "label": "MAGI web · Settings › Roles",
+        "url": ""
+      }
+    ]
   },
   {
     "id": "skills-survived",
@@ -1709,11 +1697,14 @@
     "title": "Refusals today: mid.",
     "notes": "Where it stands now. On 30 October I watched a lab run change model four times because of refusals and fallback, and the run still finished, because every hop was classified and written to the ledger with who actually answered. Refusals are still annoying. They are no longer a mystery. Classify the ending, keep the state outside the session, record the served model, and bound how far routing may walk. That is the whole policy.",
     "minutes": 0.42,
-    "format": "they-dont-know",
-    "image": "they-dont-know.jpg",
+    "format": "doge",
+    "image": "doge.jpg",
     "panels": [
-      "They don’t know the models changed",
-      "four times during this run"
+      "such refusal",
+      "many fallback",
+      "four models",
+      "still finished",
+      "wow"
     ],
     "sources": [
       {
@@ -1874,7 +1865,7 @@
     "lead": null,
     "bullets": null,
     "notes": "Looking back over the three versions, seven things held up. One to three: keep skills portable across runtimes, keep the truth outside the context window, and put limits in code that something actually reads. Four and five: give roles, skills and tools separate homes, and own the model choice, including what happens when a model refuses. Six and seven: build enough of the system to understand it, then make every debrief change something. The versions are the evidence; none of them is a benchmark.",
-    "minutes": 0.54,
+    "minutes": 0.75,
     "sources": [],
     "items": [
       "The skills are the asset. The rest is plumbing.",
