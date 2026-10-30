@@ -274,3 +274,5 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .contact a.handle{color:var(--accent)}
 .contact .handle img+img{margin-left:-2px}
 .contact .handle strong{margin-left:6px;font-weight:600}
+.reveal .lead{white-space:pre-line}
+.reveal .slide-about .lead{white-space:pre-line}

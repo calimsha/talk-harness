@@ -18,11 +18,11 @@
     "type": "about",
     "kicker": "calimsha",
     "title": "Why I’m qualified to be wrong about this",
-    "lead": "Hacker by day, catboy weeb by night. I break things for a living.",
+    "lead": "Hacker by day, catboy weeb by night.\nI break things for a living and get refused by clankers for “free”.",
     "bullets": [
-      "OSCP · OSWE · OSEP · OSAI+",
       "Highkey opinionated about context windows. Zero ML credentials.",
-      "Peer review: two cats. Verdict: revise. Reason: lunch."
+      "Peer review: two cats. Verdict: revise. Reason: lunch.",
+      "OSCP · OSWE · OSEP · OSAI+"
     ],
     "sources": [
       {
