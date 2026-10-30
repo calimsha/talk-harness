@@ -3,10 +3,10 @@
 
 1. Serve the deck:  python3 -m http.server 8765 --bind 127.0.0.1   (in this directory; python3 build.py first)
 2. Capture every slide into WORKDIR/shots/NN.jpg (NN = 01..62), 1600x900 CSS px at devicePixelRatio 2 (3200x1800 JPEG),
-   with Reveal's controls, progress bar and transition off:
+   with Reveal's controls, progress bar and transitions off:
    Reveal.configure({controls:false, progress:false, transition:'none', backgroundTransition:'none', hash:false});
-   then Reveal.slide(i, 0, -1) and a screenshot per slide, in the managed Chromium (a Tern picture-in-picture
-   cannot set the viewport or print PDFs).
+   then Reveal.slide(i, 0, 99) (99 = every click reveal shown: slides 2, 5, 34 and 60 build up on clicks) and a
+   screenshot per slide, in the managed Chromium (a Tern picture-in-picture cannot set the viewport or print PDFs).
 3. python3 export.py WORKDIR           (needs Pillow; writes talk.html, notes.html and small/ into WORKDIR)
 4. Serve WORKDIR over HTTP and print each page with preferCSSPageSize: talk.html -> talk.pdf (1152x648 pt, one
    capture per page), notes.html -> talk-with-notes.pdf (A4 landscape: slide left, notes and sources right).

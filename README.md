@@ -39,3 +39,5 @@ Rebuild with `python3 build.py` after every content change; `index.html` is comm
 
 - Some source links are relative paths (`../harnessV2`, `../harnessV3`) to sibling repositories that are not part of this repo.
 - The comparison slide records repository self-descriptions as of 2026-10-30, not a hands-on evaluation. Recheck before presenting.
+- Click reveals: slide 2 (one terminal command per click, from the `terminal` list in `slides.json`) and slides 5, 34 and 60 (`"reveal": true` on a `timeline`, `table` or `numbered` slide: first item on arrival, then one step, column or lesson per click). The PPTX and PDFs show everything at once.
+- Transitions: every slide after the first fades in, the same in the HTML deck (Reveal `fade`, set in `build.py`) and in `talk.pptx` (`export_pptx.py`). The PDFs are static.

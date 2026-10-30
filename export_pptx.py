@@ -274,7 +274,12 @@ def build(s):
         s['_body_y'] = chrome(sl, s['_i'], s.get('kicker'), s['title'], title_size=70, title_w=SLIDE_W - 2 * PAD_L - pw - 72)
         picture(sl, ROOT / 'assets' / 'portrait.webp.png', SLIDE_W - PAD_L - pw, KICKER_Y, pw, ph)
         y = lead_block(sl, s, width=SLIDE_W - 2 * PAD_L - pw - 72, size=31)
-        bullets(sl, s.get('bullets', []), y, width=SLIDE_W - 2 * PAD_L - pw - 72, size=28)
+        y = bullets(sl, s.get('bullets', []), y, width=SLIDE_W - 2 * PAD_L - pw - 72, size=28)
+        if s.get('terminal'):
+            w = SLIDE_W - 2 * PAD_L - pw - 72; size = 24; rows = [l for g in s['terminal'] for l in g.split('\n')]; h = len(rows) * size * 1.55 + 44
+            rect(sl, PAD_L, y, w, h, fill=SURFACE, line=BORDER); rect(sl, PAD_L, y, 4, h, fill=MINT)
+            paras = [[('$ ', {'color': MINT}), (r[2:], {})] if r.startswith('$ ') else [('$', {'color': MINT})] if r == '$' else r for r in rows]
+            text(sl, PAD_L + 30, y + 22, w - 60, h - 44, paras, size=size, font=MONO, line_spacing=1.15, wrap=False)
     elif kind == 'meme':
         meme_slide(sl, s)
     elif kind == 'network':
@@ -314,9 +319,16 @@ def build(s):
     notes = [p for p in s.get('notes', '').split('\n\n') if p]
     if s.get('sources'): notes += ['Sources: ' + '; '.join(f"{x['label']}" + (f" ({x['url']})" if x.get('url') else '') for x in s['sources'])]
     sl.notes_slide.notes_text_frame.text = '\n\n'.join(notes)
+# Same as the HTML deck: every slide after the first fades in.
+FADE = '<p:transition spd="med"><p:fade/></p:transition>'
+
+def add_transition(sl):
+    # schema order inside p:sld: cSld, clrMapOvr, transition, timing; python-pptx slides have no timing, so append
+    sl._element.append(etree.fromstring(FADE.replace('<p:transition', '<p:transition xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"', 1)))
 
 for i, s in enumerate(slides, 1):
     s['_i'] = i; build(s)
+    if i > 1: add_transition(prs.slides[i - 1])
 prs.core_properties.title = 'So Long, and Thanks for All the Refusals'; prs.core_properties.author = 'calimsha'
 out = ROOT / 'talk.pptx'; prs.save(out)
 print('wrote', out, len(prs.slides), 'slides', round(out.stat().st_size / 1e6, 1), 'MB')

@@ -56,12 +56,17 @@ body{background:var(--bg)}
 .reveal pre{width:100%;margin:0;padding:30px 34px;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--mint);border-radius:5px;box-shadow:none;font-family:'Geist Mono',monospace;font-size:25px;line-height:1.45;white-space:pre-wrap}
 .reveal pre code{font-family:inherit;padding:0;max-height:none;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--fg)}
 .slide-code li{font-size:28px}
+.reveal pre.terminal{font-size:26px;padding:24px 32px;white-space:pre}
+.reveal pre.terminal code{white-space:pre;overflow-wrap:normal}
+.terminal .ps{color:var(--mint);margin-right:.8ch}
+.terminal .cursor{color:var(--muted);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .reveal table{width:100%;border-collapse:collapse;font-size:29px;margin:0;line-height:1.25}
 .reveal table th,.reveal table td{padding:17px 20px;border-bottom:1px solid var(--border);vertical-align:top}
 .reveal table th{font-family:'Geist Mono',monospace;font-weight:500;font-size:21px;color:var(--mint);text-transform:uppercase;letter-spacing:.04em}
 .reveal table td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
 .reveal table td:not(:first-child){color:var(--muted)}
-.reveal table tbody tr:last-child td{color:var(--mint);border-bottom:none}
+.reveal table tbody tr:last-child td{border-bottom:none}
 .reveal .caption{color:var(--muted);font-size:23px}
 .ui-capture{margin:0;border:1px solid var(--border);background:var(--surface);border-radius:6px;overflow:hidden}
 .ui-capture img{width:100%;display:block;margin:0;max-height:495px;object-fit:contain}

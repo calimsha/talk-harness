@@ -16,13 +16,15 @@
   {
     "id": "about-calimsha",
     "type": "about",
-    "kicker": "calimsha",
+    "kicker": "",
     "title": "Why I’m qualified to be wrong about this",
-    "lead": "Hacker by day, catboy weeb by night.\nI break things for a living and get refused by clankers for “free”.",
-    "bullets": [
-      "Highkey opinionated about context windows. Zero ML credentials.",
-      "Peer review: two cats. Verdict: revise. Reason: lunch.",
-      "OSCP · OSWE · OSEP · OSAI+"
+    "lead": null,
+    "terminal": [
+      "$ whoami\ncalimsha",
+      "$ id\nuid=1337(calimsha) groups=OSCP,OSWE,OSEP,OSAI+",
+      "$ cat /etc/job\nhacker by day, catboy weeb by night\nbreaks things for a living, gets refused\nby clankers for “free”",
+      "$ grep -ri \"ML credentials\" ~\n0 matches",
+      "$ cat peer_review.txt\n2 cats. verdict: revise. reason: lunch.\n$"
     ],
     "sources": [
       {
@@ -30,7 +32,7 @@
         "url": "https://calimsec.com/about"
       }
     ],
-    "notes": "Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side. The peer review was two cats; like every reviewer in this talk, they returned a verdict, and like most of them, it was revise.",
+    "notes": "Click through the terminal, one command per click: id, the job, the missing ML credentials, the peer review. Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side. The peer review was two cats; like every reviewer in this talk, they returned a verdict, and like most of them, it was revise.",
     "minutes": 0.73
   },
   {
@@ -55,7 +57,7 @@
     "kicker": "July · what everyone else had",
     "title": "The competition, as described by the competition.",
     "lead": null,
-    "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out. The MAGI row is where this ends up, three versions later.",
+    "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex; Shannon fixes it in advance as a pipeline of stages, from recon through exploitation to a report. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out.",
     "minutes": 0.73,
     "sources": []
   },
@@ -105,8 +107,9 @@
         "url": "../harnessV3"
       }
     ],
-    "notes": "The map for the next forty minutes: four months, three versions. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
-    "minutes": 0.73
+    "notes": "One version per click. The map for the next forty minutes: four months, three versions. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
+    "minutes": 0.73,
+    "reveal": true
   },
   {
     "id": "v1-from-memory",
@@ -963,8 +966,9 @@
         "url": "../harnessV3/docs/architecture.md"
       }
     ],
-    "notes": "The V1 column is from memory; V2 and V3 come from the repositories. V1 was Markdown skills and agents inside Claude Code, with no harness-level enforcement in code. V2's surviving implementation has an LLM orchestrator, statectl for validated state changes, and hooks around selected actions. V3 moves scheduling and lifecycle into coordinator code, with a tool-less planner consulted at defined points and an event ledger per engagement.\n\nThe skills stayed content, not scheduler logic. V2 pinned models in agent frontmatter; V3 uses named bindings and role chains. The operator interface moved from Claude Code chat to web and CLI commands sharing a registry.\n\nRule by rule, the same story: the attempt cap went from a sentence, to statectl refusing to re-dispatch an exhausted facet, to the coordinator holding the row until the operator decides. Scope stayed prose for all of V2; V3 is the first version that checks a destination at all, and that check is on arguments, not on the network. The honest row is the weak spot of each version: V1 had no reader for any rule, V2’s hooks fail open and scope stays prose, and in V3 workers still self-report attempts.",
-    "minutes": 0.9
+    "notes": "One version per click: V1, V2, V3. The V1 column is from memory; V2 and V3 come from the repositories. V1 was Markdown skills and agents inside Claude Code, with no harness-level enforcement in code. V2's surviving implementation has an LLM orchestrator, statectl for validated state changes, and hooks around selected actions. V3 moves scheduling and lifecycle into coordinator code, with a tool-less planner consulted at defined points and an event ledger per engagement.\n\nThe skills stayed content, not scheduler logic. V2 pinned models in agent frontmatter; V3 uses named bindings and role chains. The operator interface moved from Claude Code chat to web and CLI commands sharing a registry.\n\nRule by rule, the same story: the attempt cap went from a sentence, to statectl refusing to re-dispatch an exhausted facet, to the coordinator holding the row until the operator decides. Scope stayed prose for all of V2; V3 is the first version that checks a destination at all, and that check is on arguments, not on the network. The honest row is the weak spot of each version: V1 had no reader for any rule, V2’s hooks fail open and scope stays prose, and in V3 workers still self-report attempts.",
+    "minutes": 0.9,
+    "reveal": true
   },
   {
     "id": "operator-view",
@@ -1845,7 +1849,7 @@
     "title": "Seven lessons. Zero regrets. Some regrets.",
     "lead": null,
     "bullets": null,
-    "notes": "Seven lessons, each one paid for by a slide you have already seen, and each one I learned by doing the opposite first. One: the library is what survived every rewrite; the plumbing around it I have now replaced twice. Two: after compaction the orchestrator wrote 583 lines around a cleared blocker; the ledger holds the truth, the context window holds whatever it remembers feeling. Three: a cap of twenty-four allowed fifty-nine attempts because nothing read the cap; I wrote a lot of caps like that. Four: V2 asked prompts, hooks and tools to do each other’s jobs; in V3 coordinator code owns the protocol, prompts the responsibility, skills the craft, tools the capability. Five: refusals arrived on day one of V1 and are still here; the difference is that each one is now classified, routed along a chain and logged with the model that actually answered. Six: I built V1 to understand harnesses, V2 to understand controls, and only then knew enough to throw the loop away; I am not promising there is no V4. Seven: V2 had a backlog with done, prose-only and open columns, and V3 has replay tests for debrief failures; before that, my debriefs were very well-written diaries.",
+    "notes": "One lesson per click. Seven lessons, each one paid for by a slide you have already seen, and each one I learned by doing the opposite first. One: the library is what survived every rewrite; the plumbing around it I have now replaced twice. Two: after compaction the orchestrator wrote 583 lines around a cleared blocker; the ledger holds the truth, the context window holds whatever it remembers feeling. Three: a cap of twenty-four allowed fifty-nine attempts because nothing read the cap; I wrote a lot of caps like that. Four: V2 asked prompts, hooks and tools to do each other’s jobs; in V3 coordinator code owns the protocol, prompts the responsibility, skills the craft, tools the capability. Five: refusals arrived on day one of V1 and are still here; the difference is that each one is now classified, routed along a chain and logged with the model that actually answered. Six: I built V1 to understand harnesses, V2 to understand controls, and only then knew enough to throw the loop away; I am not promising there is no V4. Seven: V2 had a backlog with done, prose-only and open columns, and V3 has replay tests for debrief failures; before that, my debriefs were very well-written diaries.",
     "minutes": 0.77,
     "sources": [],
     "items": [
@@ -1856,7 +1860,8 @@
       "Refusals are input. Plenty of input.",
       "Build it, understand it, delete it.",
       "If the debrief changes nothing, it was a blog post."
-    ]
+    ],
+    "reveal": true
   },
   {
     "id": "monday-morning",

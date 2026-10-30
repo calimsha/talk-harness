@@ -28,8 +28,12 @@ def listing(values):
 def cards(values):
     return '<div class="cards">' + ''.join(f'<article><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></article>' for v in values) + '</div>'
 
-def steps(values, kind):
-    return f'<ol class="{kind}">' + ''.join(f'<li><span class="step-index">{i:02}</span><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></li>' for i,v in enumerate(values,1)) + '</ol>'
+def frag(i, reveal):
+    # With "reveal" the first item is on screen on arrival and each later one appears on a click.
+    return ' class="fragment"' if reveal and i > 1 else ''
+
+def steps(values, kind, reveal=False):
+    return f'<ol class="{kind}">' + ''.join(f'<li{frag(i, reveal)}><span class="step-index">{i:02}</span><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></li>' for i,v in enumerate(values,1)) + '</ol>'
 
 
 def image_aspect(path):
@@ -61,6 +65,13 @@ for index, slide in enumerate(slides,1):
     lead = paragraph(slide.get('lead'), 'lead')
     body = listing(slide.get('bullets'))
     if kind == 'about':
+        if slide.get('terminal'):
+            def term_line(l):
+                if l == '$': return '<span class="ps">$</span><span class="cursor">█</span>'
+                return f'<span class="ps">$</span>{esc(l[2:])}' if l.startswith('$ ') else esc(l)
+            groups = ['\n'.join(term_line(l) for l in g.split('\n')) for g in slide['terminal']]
+            # first command is on screen on arrival; each later one appears on a click
+            body += '<pre class="terminal"><code>' + groups[0] + ''.join(f'\n<span class="fragment">{g}</span>' for g in groups[1:]) + '</code></pre>'
         body = f'<div class="about-copy">{head}{lead}{body}</div><figure class="portrait"><img src="assets/portrait.webp" alt="Portrait supplied by calimsha, wearing cat ears"></figure>'
         head = lead = ''
     elif kind in ('title','closing'):
@@ -72,11 +83,11 @@ for index, slide in enumerate(slides,1):
     elif kind == 'cards':
         body += cards(slide.get('cards', []))
     elif kind in ('timeline','diagram'):
-        body += steps(slide.get('steps', []), kind)
+        body += steps(slide.get('steps', []), kind, slide.get('reveal'))
     elif kind == 'code':
         body = f'<pre><code>{esc(slide.get("code", ""))}</code></pre>' + body
     elif kind == 'numbered':
-        body = '<ol class="numbered">' + ''.join(f'<li><span class="n">{i:02}</span><span>{esc(t)}</span></li>' for i, t in enumerate(slide.get('items', []), 1)) + '</ol>'
+        body = '<ol class="numbered">' + ''.join(f'<li{frag(i, slide.get("reveal"))}><span class="n">{i:02}</span><span>{esc(t)}</span></li>' for i, t in enumerate(slide.get('items', []), 1)) + '</ol>'
     elif kind == 'quote':
         body = '<div class="quotes">' + ''.join(f'<blockquote><p>“{esc(q["text"])}”</p><cite>{esc(q["by"])}</cite></blockquote>' for q in slide.get('quotes', [])) + '</div>' + body
     elif kind == 'meme':
@@ -95,7 +106,9 @@ for index, slide in enumerate(slides,1):
         body = '<table><thead><tr><th>Project</th><th>Layer</th><th>Who owns the loop?</th></tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in row) + '</tr>' for row in rows) + '</tbody></table>' + paragraph('Their README, their words. I ran none of them.', 'caption')
     elif kind == 'table':
         cols = slide.get('columns', [])
-        body = '<table class="grid"><thead><tr>' + ''.join(f'<th>{esc(c)}</th>' for c in cols) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{esc(c)}</td>' for c in row) + '</tr>' for row in slide.get('rows', [])) + '</tbody></table>' + body
+        # "reveal": the first column is the row label, the next one is on screen on arrival, each later column appears on a click
+        cell = lambda tag, j, c: f'<{tag}' + (f' class="fragment" data-fragment-index="{j - 1}"' if slide.get('reveal') and j > 1 else '') + f'>{esc(c)}</{tag}>'
+        body = '<table class="grid"><thead><tr>' + ''.join(cell('th', j, c) for j, c in enumerate(cols)) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(cell('td', j, c) for j, c in enumerate(row)) + '</tr>' for row in slide.get('rows', [])) + '</tbody></table>' + body
     elif kind == 'network':
         body = f'<figure class="architecture"><img src="assets/{esc(slide["image"])}" alt="{esc(slide.get("diagram_alt", slide["title"]))}"></figure>' + body
     elif kind == 'screenshot':
