@@ -31,7 +31,7 @@ def steps(values, kind):
     return f'<ol class="{kind}">' + ''.join(f'<li><span class="step-index">{i:02}</span><h3>{esc(v["title"])}</h3><p>{esc(v["text"])}</p></li>' for i,v in enumerate(values,1)) + '</ol>'
 
 # Panel index shown at each overlay position on the template (positions live in theme.css)
-OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1]}
+OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1]}
 
 slides = json.loads((ROOT / 'slides.json').read_text())
 main_count = len(slides)
@@ -58,18 +58,12 @@ for index, slide in enumerate(slides,1):
         body = '<div class="quotes">' + ''.join(f'<blockquote><p>“{esc(q["text"])}”</p><cite>{esc(q["by"])}</cite></blockquote>' for q in slide.get('quotes', [])) + '</div>' + body
     elif kind == 'meme':
         panels = slide.get('panels', [])
-        fmt = esc(slide.get('format', 'drake'))
-        if slide.get('image'):
-            stem = Path(slide['image']).stem
-            if stem in OVERLAY_ORDER:
-                order = OVERLAY_ORDER[stem]
-                spans = ''.join(f'<span class="ov ov-{stem}-{n}">{esc(panels[i])}</span>' for n, i in enumerate(order, 1) if i < len(panels))
-                body = f'<figure class="meme-image"><div class="stack"><img src="assets/memes/{esc(slide["image"])}" alt="{esc(slide["title"])}">{spans}</div></figure>'
-            else:
-                top, bottom = (panels + ['', ''])[:2]
-                body = f'<figure class="meme-image"><img src="assets/memes/{esc(slide["image"])}" alt="{esc(slide["title"])}"><figcaption><span>{esc(top)}</span><span>{esc(bottom)}</span></figcaption></figure>'
+        stem = Path(slide['image']).stem
+        if stem in OVERLAY_ORDER:
+            spans = ''.join(f'<span class="ov ov-{stem}-{n}">{esc(panels[i])}</span>' for n, i in enumerate(OVERLAY_ORDER[stem], 1) if i < len(panels))
         else:
-            body = f'<div class="meme meme-{fmt}">' + ''.join(f'<div class="panel panel-{i}"><span>{esc(p)}</span></div>' for i, p in enumerate(panels, 1)) + '</div>'
+            spans = ''.join(f'<span class="cap cap-{stem}-{n}">{esc(p)}</span>' for n, p in enumerate(panels, 1) if p)
+        body = f'<figure class="meme-image"><div class="stack"><img src="assets/memes/{esc(slide["image"])}" alt="{esc(slide["title"])}">{spans}</div></figure>'
     elif kind == 'comparison':
         comparison = json.loads((ROOT / 'comparison.json').read_text())
         rows = comparison['rows']
