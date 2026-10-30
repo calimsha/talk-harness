@@ -221,3 +221,20 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .ov-doge-4{left:58%;top:62%;color:#5ad9ff}
 .ov-doge-5{left:40%;top:86%;color:#ff8a5a;font-size:36px}
 .ov-change-my-mind-1{left:47%;top:58%;width:36%;height:auto;justify-content:center;text-align:center;font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;font-size:24px;line-height:1.05;color:#161616;text-transform:uppercase;background:none;padding:0;text-shadow:none;-webkit-text-stroke:0;transform:rotate(-6deg) skewX(-4deg)}
+/* Fixed layout: kicker, title and body start at the same place on every slide */
+.slide-body{justify-content:flex-start;gap:22px}
+.slide-title .slide-body,.slide-closing .slide-body{justify-content:center}
+.reveal h2,.slide-meme h2,.slide-table h2,.slide-numbered h2,.slide-about h2,.reveal .slide-code h2,.reveal .slide-table h2{font-size:70px;min-height:150px;max-width:1400px}
+.slide-statement h1{font-size:70px;min-height:150px}
+.slide-meme .slide-body:has(.meme-image){align-items:start}
+.meme-image{align-self:start;grid-row:1/span 3}
+.slide-about .slide-body{align-items:start}
+.about-copy{gap:22px}
+.portrait{align-self:start;height:720px}
+.slide-meme .slide-body:has(.meme-image){grid-template-rows:auto auto 1fr;align-content:start}
+.reveal table.grid{font-size:24px;line-height:1.2}
+.reveal table.grid th,.reveal table.grid td{padding:10px 14px}
+.slide-meme .slide-body:has(.meme-image){row-gap:22px;column-gap:56px}
+.reveal .slides>section:not(.slide-meme):not(.slide-title):not(.slide-closing):not(.slide-about) h1,.reveal .slides>section:not(.slide-meme):not(.slide-title):not(.slide-closing):not(.slide-about) h2{height:150px;min-height:0;overflow:visible}
+.reveal ol.timeline,.reveal ol.diagram{margin-top:0}
+.reveal .slide-statement .lead{margin-top:0;font-size:35px}
