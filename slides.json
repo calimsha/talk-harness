@@ -1865,18 +1865,23 @@
   },
   {
     "id": "seven-lessons",
-    "type": "statement",
+    "type": "numbered",
     "kicker": "In hindsight",
-    "title": "Seven lessons, in hindsight.",
+    "title": "Seven lessons.",
     "lead": null,
-    "bullets": [
-      "1–3: Keep skills portable, truth persistent and limits in code.",
-      "4–5: Separate roles, skills and tools; own the model choice.",
-      "6–7: Build to understand; make debriefs change the system."
-    ],
+    "bullets": null,
     "notes": "Looking back over the three versions, seven things held up. One to three: keep skills portable across runtimes, keep the truth outside the context window, and put limits in code that something actually reads. Four and five: give roles, skills and tools separate homes, and own the model choice, including what happens when a model refuses. Six and seven: build enough of the system to understand it, then make every debrief change something. The versions are the evidence; none of them is a benchmark.",
     "minutes": 0.54,
-    "sources": []
+    "sources": [],
+    "items": [
+      "Skills are the asset. Keep them portable.",
+      "Context is a cache. The ledger is the truth.",
+      "A limit nobody reads is a wish.",
+      "Roles, skills and tools: separate homes.",
+      "Know which model actually answered.",
+      "Build it to understand it.",
+      "A debrief must change something."
+    ]
   },
   {
     "id": "monday-morning",

@@ -54,6 +54,8 @@ for index, slide in enumerate(slides,1):
         body += steps(slide.get('steps', []), kind)
     elif kind == 'code':
         body = f'<pre><code>{esc(slide.get("code", ""))}</code></pre>' + body
+    elif kind == 'numbered':
+        body = '<ol class="numbered">' + ''.join(f'<li><span class="n">{i:02}</span><span>{esc(t)}</span></li>' for i, t in enumerate(slide.get('items', []), 1)) + '</ol>'
     elif kind == 'quote':
         body = '<div class="quotes">' + ''.join(f'<blockquote><p>“{esc(q["text"])}”</p><cite>{esc(q["by"])}</cite></blockquote>' for q in slide.get('quotes', [])) + '</div>' + body
     elif kind == 'meme':
