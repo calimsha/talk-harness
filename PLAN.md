@@ -48,7 +48,7 @@
 |---|---|---|
 | 15 | I tried several things. None was magic. | First, I made authorization and context explicit; the dedicated preamble commit is August twenty-third. |
 | 16 | The receipt said Sonnet 5. | Two fragments from the August lab ledger: the error text recorded by one guardrail entry, and the task description of another. |
-| 17 | So I built a refusal logger. (meme) | The August lab debrief reports nineteen recorded guardrail events and at least one more that could not be recorded after four attempts. |
+| 17 | The monitor could not record its own failure. (meme) | The August lab debrief reports nineteen recorded guardrail events and at least one more that could not be recorded after four attempts. |
 
 ### V2 · Field runs, in date order — slides 18–27 · 6 min · leave at 17 min
 
@@ -73,7 +73,7 @@
 | 29 | Why V2 died. | V2 worked, which is the dangerous kind of failure. |
 | 30 | So I rewrote it. On purpose. Main character energy. | There were five motivations, and none was a benchmark result. |
 | 31 | The logs kept the receipts. | Two of my own messages from the sessions where V3 was built. |
-| 32 | How I actually understood V2. Lowkey painful. (meme) | These repositories were built with coding-agent assistance, and the early commit trailers say so. |
+| 32 | How I actually understood V2. Painfully. (meme) | These repositories were built with coding-agent assistance, and the early commit trailers say so. |
 
 ### V3 · October: MAGI — slides 33–59 · 19 min · leave at 40 min
 
@@ -84,8 +84,8 @@
 | 35 | The console. Redacted, like a good report. | An archived run, captured read-only, with identifying fields redacted. |
 | 36 | The ledger. Every event, even the embarrassing ones. | This is the raw event view of an archived lab run. |
 | 37 | Roles and fallback chains, as configured. | The Settings page is harness.yaml with a form on it. |
-| 38 | The skills survived two rewrites. Unlike everything else. | These counts come from the git trees at the named commits. |
-| 39 | Skills load in layers. Tokenmaxxing is a skill issue. | Skills use progressive disclosure. |
+| 38 | The skill interface survived. The content kept changing. | These counts come from the git trees at the named commits. |
+| 39 | Skills load in layers. The internet does not fit in a prompt. | Skills use progressive disclosure. |
 | 40 | Context windows. (meme) | This sentence comes from the V2 redesign proposal: the context is a cache; the ingested state is the truth. |
 | 41 | Events in. Snapshot out. Replay must agree. | The ledger is one SQLite file per engagement, and EventStore.apply is its only write path. |
 | 42 | Sessions die. The work stays. We’re so back. | A handler works one stage. |
@@ -111,7 +111,7 @@
 
 | # | Slide | Beat |
 |---|---|---|
-| 60 | Seven lessons. Zero regrets. Some regrets. | Seven lessons, each one paid for by a slide you have already seen. |
+| 60 | Seven lessons. Zero regrets. Some regrets. | Seven lessons, each one paid for by a slide you have already seen, and each one I learned by doing the opposite first. |
 | 61 | Before you add another agent (please don’t). | If you already have a harness, here are three changes you can make without a rewrite. |
 | 62 | Questions? Please do not ask the clanker. | Thank you. |
 

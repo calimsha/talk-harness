@@ -103,7 +103,7 @@ for index, slide in enumerate(slides,1):
     sources = slide.get('sources', [])
     notes = ''.join(f'<p>{esc(p)}</p>' for p in slide.get('notes','').split('\n\n'))
     if sources:
-        notes += '<h3>Sources</h3><ul>' + ''.join(f'<li>{esc(s["label"])} — {esc(s.get("url",""))}</li>' for s in sources) + '</ul>'
+        notes += '<h3>Sources</h3><ul>' + ''.join(f'<li>{esc(s["label"])}' + (f' — {esc(s["url"])}' if s.get('url') else '') + '</li>' for s in sources) + '</ul>'
     notes += f'<p>Suggested time: {slide["minutes"]:g} min. Cumulative: {sum(s["minutes"] for s in slides[:index]):g} min.</p>'
     sections.append(f'<section id="{esc(slide["id"])}" class="slide-{kind}" aria-label="{esc(slide["title"])}"><div class="slide-body">{head}{lead}{body}</div><footer><span></span><span>{index:02} / {main_count:02}</span></footer><aside class="notes">{notes}</aside></section>')
 
