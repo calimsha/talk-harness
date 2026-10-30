@@ -105,7 +105,7 @@
 | 56 | Unfinished? Say so. Loudly. | The mechanism changes are deliberately boring. |
 | 57 | A debrief that changes nothing is a diary. | A useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. |
 | 58 | What V3 still gets wrong. | Three honest limits, straight from the decision records and the security notes. |
-| 59 | What I would build next. | From the roadmap, in the order I would do them. |
+| 59 | What I would build next. | Three things, in the order I would do them. |
 
 ### Closure — slides 60–62 · 5 min · leave at 45 min
 

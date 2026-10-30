@@ -1809,20 +1809,32 @@
         "text": "An adversarial pass that tries to kill the finding before anyone accepts it."
       },
       {
-        "title": "A target nobody has seen",
-        "text": "A private, planted-bug app with a random flag: the only uncontaminated measure of capability."
+        "title": "Real egress containment",
+        "text": "An immutable VM sandbox around the pod, so scope stops being an argument check."
       },
       {
-        "title": "Retest-a-fix",
-        "text": "A stage that re-runs a finding against a patched target, for the first client engagement."
+        "title": "A runner of my own",
+        "text": "Stop depending on pi. The client is small; owning it removes the last borrowed layer."
       }
     ],
-    "notes": "From the roadmap, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is still asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, a held-out target: a private application with planted bugs and a random flag, never published, because public labs and benchmarks are in every training set by now and I cannot tell capability from recall. Third, a retest-a-fix stage, which waits for the first client engagement that needs it. Further down the list: a typed HTTP tool, an outcome judge for flag claims, a scope-adherence benchmark that captures egress, and the reference corpora searched directly from skills. Ruled out, and written down as ruled out: models orchestrating models, vector memory, and a second runner.",
+    "notes": "Three things, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, real egress containment: the pod inside an immutable VM sandbox with the network actually controlled, so the scope check becomes a second layer instead of the only one. That is the guarantee I deleted the sidecar for not providing; the proper version needs its own design pass and decisions on TLS. Third, a runner of my own. pi is a minimal client and it was the right call for October, but it is still a borrowed layer with its own release pace and auth extension; the loop, the tools and the knowledge are already mine, and the client is the smallest part left. Further down the list: a held-out target nobody has seen, retest-a-fix, a typed HTTP tool. Ruled out, and written down as ruled out: models orchestrating models, vector memory.",
     "minutes": 0.68,
     "sources": [
       {
-        "label": ".omp/review/roadmap.md · benchmark and competitor follow-ups",
+        "label": ".omp/review/roadmap.md · follow-ups and ruled-out list",
         "url": "../harnessV3/.omp/review/roadmap.md"
+      },
+      {
+        "label": "docs/adr/0004 · egress proxy designed, not built",
+        "url": "../harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
+      },
+      {
+        "label": "docs/adr/0001 · pi as the single runner, its consequences",
+        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+      },
+      {
+        "label": "Author interview · next steps",
+        "url": ""
       }
     ]
   },
