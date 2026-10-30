@@ -1,0 +1,18 @@
+{
+  "rows": [
+    ["PentAGI", "Multi-agent platform", "Its own agent orchestration"],
+    ["HexStrike AI", "MCP / security-tool integration", "The connected AI client"],
+    ["CAI", "Agent-building framework", "Your application / framework setup"],
+    ["PentestGPT", "Pentest workflow", "Claude Code or Codex runtime"],
+    ["MAGI", "Engagement harness", "Python coordinator; pi runs model turns"]
+  ],
+  "sources": [
+    {"label": "PentAGI README", "url": "https://github.com/vxcontrol/pentagi"},
+    {"label": "HexStrike AI README", "url": "https://github.com/0x4m4/hexstrike-ai"},
+    {"label": "CAI README", "url": "https://github.com/aliasrobotics/cai"},
+    {"label": "PentestGPT README", "url": "https://github.com/GreyDGL/PentestGPT"},
+    {"label": "MAGI ADR-0001", "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"}
+  ],
+  "checked": "2026-10-30",
+  "limit": "Repository self-descriptions, not a hands-on evaluation, capability ranking or benchmark. Project architectures change; recheck before presenting."
+}

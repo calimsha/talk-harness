@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "i-panicked",
+    "type": "title",
+    "kicker": "calimsha · Calimsec",
+    "title": "I panicked. Then I built a pentest harness.",
+    "lead": "Seven lessons from building, breaking and rebuilding an AI security workflow.",
+    "bullets": [
+      "calimsec.com",
+      "calimsha on Discord · Twitter · GitHub"
+    ],
+    "notes": "This began with a very technical requirement: I was worried that everybody else knew something I did not. I saw people using AI pentest harnesses, decided I should understand what was happening inside one, and made the entirely reasonable decision to build my own. Then I rebuilt it. This is not a launch presentation. It is the set of lessons that survived both versions. There is no live demo. I have already given the software enough opportunities to surprise me.",
+    "minutes": 0.5
+  },
+  {
+    "id": "about-calimsha",
+    "type": "about",
+    "kicker": "A little context",
+    "title": "calimsha",
+    "lead": "Independent pentester near Paris. OSCP · OSWE · OSEP · OSAI+",
+    "bullets": [
+      "Sociology → IT support → development",
+      "In-house appsec 2018 → pentest reports 2020",
+      "Two cats. Uninvited debrief reviewers."
+    ],
+    "sources": [
+      {
+        "label": "Presenter biography and credentials",
+        "url": "https://calimsec.com/about"
+      }
+    ],
+    "notes": "My route here was not especially straight. I studied sociology, worked in IT support, then software development. From 2018 I worked in application security in-house: scoping assessments, reading reports and helping developers deal with the findings. In 2020 I moved to the other side and started writing the reports. Today I am an independent pentester near Paris, working in French and English. I have sat in several seats around the same document, which makes me quite sensitive to a report that looks impressive but does not help anyone fix anything. The certifications on the slide include OSAI+. I passed OSAI, but this talk contains no exam content. I also have two cats who attend debrief calls uninvited. Their review comments are brief, badly timed and usually about lunch.",
+    "minutes": 1
+  },
+  {
+    "id": "the-panic",
+    "type": "meme",
+    "kicker": "The origin story",
+    "title": "My very normal reaction.",
+    "notes": "The trigger was reading OSAI exam reports. In the reports I saw, nearly everyone seemed to be using some kind of harness. That is an impression from what I read, not a survey of candidates. My first reaction was panic: had I missed an entire layer of the workflow? The second reaction was curiosity. What does a harness actually contribute beyond a model and a terminal? Where does the model decide, where does code decide, and where is the human still carrying the whole thing? I chose to build my own to answer those questions. Not because I had established that the existing projects were bad, and not because security needed another repository with an agent in the name. I wanted to understand the mechanism well enough to know what I was trusting. Everything I discuss from here is harness engineering, not exam material.",
+    "minutes": 1.25,
+    "format": "drake",
+    "panels": [
+      "Trust a harness I do not understand",
+      "Build one. New misunderstandings unlocked."
+    ],
+    "image": "drake.jpg"
+  },
+  {
+    "id": "seven-lessons",
+    "type": "statement",
+    "kicker": "The map",
+    "title": "Seven lessons. Several emotional support commits.",
+    "bullets": [
+      "Keep skills. Persist truth. Enforce limits.",
+      "Separate roles, craft, tools. Own model choice.",
+      "Build to understand. Debrief into changes."
+    ],
+    "notes": "I will use the two builds to explain these seven lessons, rather than walk through every feature in chronological order. Keep the technique knowledge portable. Keep truth outside the context window. Put enforceable rules in code. Give different kinds of knowledge different homes. Make model selection and failure visible. Build enough to understand the system. Then use the debrief to change it. If you remember the lessons and forget the product name, that is a perfectly good outcome.",
+    "minutes": 0.5,
+    "lead": "The versions are evidence. Not a progress bar."
+  },
+  {
+    "id": "the-two-builds",
+    "type": "timeline",
+    "kicker": "The short history",
+    "title": "Two codebases. One evolving library.",
+    "steps": [
+      {
+        "title": "11 August",
+        "text": "First recorded commit: skill-driven harness on Claude Code"
+      },
+      {
+        "title": "August–September",
+        "text": "State tools, hooks, budgets and debrief-driven repairs"
+      },
+      {
+        "title": "7 October",
+        "text": "V2 redesign proposal; V3 starts separately"
+      },
+      {
+        "title": "8 October onward",
+        "text": "MAGI: own coordinator, ledger, operator interface"
+      }
+    ],
+    "sources": [
+      {
+        "label": "dc18890 · initial V2 commit",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "2026-10-07 · harness-architecture-redesign.md (uncommitted proposal)",
+        "url": "../harnessV2/harness-architecture-redesign.md"
+      },
+      {
+        "label": "c8e2a32 · initial V3 commit",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "b1ca39a · MAGI rename",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "The first recorded commit is in August. It already contains a substantial skills library and an agent pipeline; it is not an empty repository with a hopeful README. The early version boundary is fuzzy. The directory is called V2, and I will call that line V2 rather than invent a precise V1 history that the evidence does not establish. It grew through a series of operational repairs. On October seventh there was a redesign proposal for V2, and V3 started separately that evening. An important correction: that proposal explicitly recommended evolving in place. It did not mandate a rewrite. I took much of its diagnosis and chose a clean rebuild for my own reasons. V3 became MAGI the next day. This is the development timeline, not a chart of increasing capability. A rename and a new interface are not security results.",
+    "minutes": 1
+  },
+  {
+    "id": "v2-the-shape",
+    "type": "diagram",
+    "kicker": "Before the rebuild",
+    "title": "V2: an agent coordinating agents.",
+    "steps": [
+      {
+        "title": "Operator",
+        "text": "Engagement scope and rules"
+      },
+      {
+        "title": "Orchestrator",
+        "text": "Claude Code agent; statectl owns state writes"
+      },
+      {
+        "title": "Handler + leaves",
+        "text": "One target; scout and generator helpers"
+      },
+      {
+        "title": "Exegol via MCP",
+        "text": "Request/response execution; no TTY"
+      },
+      {
+        "title": "Review → report",
+        "text": "Review drafts, then promote deliverables"
+      }
+    ],
+    "sources": [
+      {
+        "label": "6e22db3 · harness-architecture-current.md; .claude/agents/orchestrator.md",
+        "url": "../harnessV2/harness-architecture-current.md"
+      },
+      {
+        "label": "34c6744 · statectl MCP; orchestrator loses Bash",
+        "url": "../harnessV2"
+      }
+    ],
+    "notes": "V2 ran inside Claude Code. An orchestrator agent assigned a target to a handler, which could ask scout and generator leaves for help. Review, analysis and reporting followed. Commands ran in an Exegol container through an MCP bridge. That bridge was request and response, with no real terminal, so persistent sessions required extra plumbing. There was already real code here: statectl became the only way to mutate the control state, and the orchestrator lost Bash. But much of the scheduling and protocol still lived in agent instructions. The documentation called handlers durable; operationally, continuity often meant stop, respawn and reconstruct from files. That mismatch mattered. The architecture was not simply bad. It was a useful system whose surrounding runtime imposed assumptions I kept having to work around. Each workaround was individually understandable. Together they became the thing I had to understand.",
+    "minutes": 1.25
+  },
+  {
+    "id": "why-v3",
+    "type": "cards",
+    "kicker": "A deliberate choice, not a requirement",
+    "title": "I chose the rewrite side quest.",
+    "cards": [
+      {
+        "title": "My loop, my problem",
+        "text": "Runtime control and free model choice."
+      },
+      {
+        "title": "Untangle the field kit",
+        "text": "Less workaround archaeology. More usable operator control."
+      },
+      {
+        "title": "Try a clean rebuild",
+        "text": "An experiment. Not what the redesign document required."
+      }
+    ],
+    "sources": [
+      {
+        "label": "6e22db3 · harness-architecture-current.md; harness-backlog.md",
+        "url": "../harnessV2/harness-architecture-current.md"
+      },
+      {
+        "label": "2026-10-07 · harness-architecture-redesign.md (proposal)",
+        "url": "../harnessV2/harness-architecture-redesign.md"
+      },
+      {
+        "label": "c8e2a32; 0c091ed · V3 core and coordinator",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "There were five motivations, and none was a benchmark result. I wanted control over the runtime: who runs next, what a session is, how to stop it and how to deliver a correction. I wanted to choose models freely. V2 had become tangled, with protocol spread through prompts, hooks and supporting tools. I also wanted something more usable for real work: clear operator control, explicit evidence handling and the constraints that come with an actual engagement. Finally, I wanted to try a clean rebuild as an experiment. That last reason is not a universal engineering recommendation. The V2 redesign proposed an in-place route, which was defensible. I chose differently. The useful part was carrying forward the skills, rules and tests that represented knowledge, while being willing to throw away the orchestration that represented a workaround. A rewrite is a choice you need to explain, not a lesson by itself.",
+    "minutes": 1.25
+  },
+  {
+    "id": "v3-the-loop",
+    "type": "diagram",
+    "kicker": "After the rebuild",
+    "title": "V3: code owns the loop.",
+    "steps": [
+      {
+        "title": "Coordinator",
+        "text": "Code allocates work and enforces lifecycle limits"
+      },
+      {
+        "title": "Planner",
+        "text": "Structured judgment; no tools"
+      },
+      {
+        "title": "Worker session",
+        "text": "One stage through harness tools"
+      },
+      {
+        "title": "Tool hub → pod",
+        "text": "Checked calls execute in Exegol"
+      },
+      {
+        "title": "Ledger",
+        "text": "Events and persisted state feed the next decision"
+      }
+    ],
+    "sources": [
+      {
+        "label": "c08399e · docs/architecture.md §§1–3",
+        "url": "../harnessV3/docs/architecture.md"
+      },
+      {
+        "label": "c4750b0 · ADR-0001; pi becomes single runner",
+        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+      }
+    ],
+    "notes": "The major change is not the interface. It is who owns the loop. In V3 the coordinator is deterministic code. The planner contributes judgment at named points and returns a structured answer. It has no tools. Workers act through the harness tool hub, which performs actions in the engagement's Exegol pod. State changes become events in an engagement ledger, and that persisted state feeds the next allocation decision. The runner is now a client and session mechanism, not the owner of the entire architecture. There is still a model making difficult decisions; I have not replaced judgment with a very long switch statement. The separation is that the model can propose what to do without also being the sole authority on whether the protocol was followed. It is much easier to reason about a loop when the stopping condition is not another paragraph asking the loop to stop.",
+    "minutes": 1.25
+  },
+  {
+    "id": "operator-view",
+    "type": "screenshot",
+    "kicker": "Archived operator view · sanitised",
+    "title": "Dashboard ≠ source of truth.",
+    "lead": "Sanitised archive. Read-only. Nothing exciting can happen live.",
+    "sources": [
+      {
+        "label": "Sanitised archived operator view",
+        "url": "assets/magi-console.png"
+      },
+      {
+        "label": "c08399e · docs/architecture.md; operator registry and ledger readers",
+        "url": "../harnessV3/docs/architecture.md"
+      }
+    ],
+    "notes": "This is a sanitised, archived operator view, not a live console and not a run I am starting on stage. The important thing is the relationship between what the operator sees and what was recorded. Findings, activity and intelligence are views over engagement artifacts and ledger state. They are not the model's latest persuasive summary of how well it thinks things went. In the active interface, actions go through a shared command registry and are checked by the server, not merely by whether a button happens to be visible. The interface matters because an operator needs to understand what happened and what is still owed. But a polished dashboard cannot repair missing evidence. It can only make the missing evidence look more expensive.",
+    "minutes": 0.75
+  },
+  {
+    "id": "skills-survived",
+    "type": "timeline",
+    "kicker": "Lesson 1 of 7 · Skills are the durable asset",
+    "title": "The library survived the plumbing.",
+    "steps": [
+      {
+        "title": "V2 · first commit",
+        "text": "36 skills · 137 reference files"
+      },
+      {
+        "title": "V2 · final recorded state",
+        "text": "39 skills · 204 reference files"
+      },
+      {
+        "title": "V3 · migration",
+        "text": "All 243 files carried over; 226 unchanged"
+      },
+      {
+        "title": "V3 · 30 October",
+        "text": "47 skills · 240 reference files"
+      }
+    ],
+    "sources": [
+      {
+        "label": "dc18890; 6e22db3 · .claude/skills trees (file counts)",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c8e2a32; c08399e · content/skills trees (file counts and blob comparison)",
+        "url": "../harnessV3/content/skills"
+      }
+    ],
+    "notes": "These are counts from the trees at the named commits, not today's README projected backwards. The first recorded version has thirty-six skills and a hundred and thirty-seven reference files. By the end of the V2 line, that is thirty-nine and two hundred and four. Those two hundred and forty-three files all carried into the first V3 commit; two hundred and twenty-six were byte-identical. That is the clearest evidence I have that the library was a more durable asset than its orchestration. It did not stop changing: by the current snapshot there are forty-seven skills and two hundred and forty references, and only forty-three of the original files are still byte-identical to V2. Durability does not mean freezing. Nor do file counts measure quality. The point is portability: methodology could survive a runtime change while the content continued to improve.",
+    "minutes": 1.25
+  },
+  {
+    "id": "progressive-disclosure",
+    "type": "diagram",
+    "kicker": "Lesson 1 · Load the craft when it matters",
+    "title": "Please do not load the entire internet.",
+    "steps": [
+      {
+        "title": "Assignment",
+        "text": "One objective and stop condition"
+      },
+      {
+        "title": "Skill spine",
+        "text": "Method and decision tree in the first message"
+      },
+      {
+        "title": "Chosen branch",
+        "text": "Open the reference for the committed surface"
+      },
+      {
+        "title": "New family",
+        "text": "Load a new spine at the boundary"
+      }
+    ],
+    "sources": [
+      {
+        "label": "acc5bec · technique stripped from V2 agents",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c08399e · content/rules/core.md §6; content/roles/planner.md",
+        "url": "../harnessV3/content/rules/core.md"
+      },
+      {
+        "label": "c08399e · content/skills/web-injection-ssti/SKILL.md",
+        "url": "../harnessV3/content/skills/web-injection-ssti/SKILL.md"
+      }
+    ],
+    "notes": "The library uses progressive disclosure. A skill spine gives the method and routes to deeper references. The worker opens the branch it actually needs rather than loading every possible technique first. For template injection, for example, the spine says to detect evaluation, identify the engine, then read the relevant language-family reference. That is a decision structure, not just a large bag of payloads. The planner gives the assignment and names the skill; it does not paste a technique tutorial into every brief. This distinction appeared very early: on the second day of the recorded V2 history, a commit explicitly stripped technique knowledge from the agents because it belonged in skills. The same separation remains in V3. There is still instruction overhead, and loading a reference does not prove the model will use it well. But at least the knowledge has a discoverable home and a reason to enter the context.",
+    "minutes": 1.25
+  },
+  {
+    "id": "skills-encode-judgment",
+    "type": "cards",
+    "kicker": "Lesson 1 · More than commands",
+    "title": "Keep the questions. Not just payloads.",
+    "cards": [
+      {
+        "title": "What would prove it?",
+        "text": "Choose an oracle before treating silence as a negative."
+      },
+      {
+        "title": "What is the control?",
+        "text": "Does the ordinary authorised path return the same data?"
+      },
+      {
+        "title": "What happens next?",
+        "text": "A reference ends by routing the next decision."
+      }
+    ],
+    "sources": [
+      {
+        "label": "9920dc4; 198ee68 · source-audit methodology and dynamic verification",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c08399e · code-audit-methodology/references/dynamic-verification.md",
+        "url": "../harnessV3/content/skills/code-audit-methodology/references/dynamic-verification.md"
+      },
+      {
+        "label": "7add0b4 · logical next steps in skills",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "The most valuable parts of a skill are often the questions, not the commands. A silent sink is not automatically a negative result; what oracle would make it observable? If you claim an access-control bypass, does the legitimate path return the same data to the same account? If this branch ends, what should you investigate next? The source-audit material states the negative-control question very plainly: getting data is not the same as getting data this caller should not have been able to get. These are judgments I want preserved across models and across rebuilds. They are also fallible documentation, not original research by virtue of living in my repository. Much of the corpus builds on established public methodology. The engineering asset is the curated, operational form: useful boundaries, controls and routing that are available at the moment a worker makes a decision.",
+    "minutes": 1
+  },
+  {
+    "id": "context-is-a-cache",
+    "type": "meme",
+    "kicker": "Lesson 2 of 7 · Persist the truth",
+    "title": "Wait. Context was just a cache?",
+    "sources": [
+      {
+        "label": "2026-10-07 · harness-architecture-redesign.md §A (proposal)",
+        "url": "../harnessV2/harness-architecture-redesign.md"
+      },
+      {
+        "label": "c08399e · docs/architecture.md §§1–3",
+        "url": "../harnessV3/docs/architecture.md"
+      },
+      {
+        "label": "aca380e · ADR-0006, admission outside the fold",
+        "url": "../harnessV3/docs/adr/0006-events-are-admitted-outside-the-fold.md"
+      }
+    ],
+    "notes": "This sentence is in the V2 redesign proposal, and it survived the decision not to follow that proposal in place. The context is a cache. The persisted state is the truth. In V2, facts existed in the host state, container files and return summaries, with the orchestrator often transcribing between them. The proposal describes a failure where a missing state-file pointer caused a handler to start fresh, report a lower attempt count, have its return refused and remain stuck active. The state checker was doing its job; the surrounding protocol was broken. V3 records facts through typed events and rebuilds working context from that state. Judgment still matters: the hypothesis and what to try next travel in a bounded hand-back. The ledger is the operational authority, not an oracle of objective reality. An agent can record something false. Persistence solves continuity; evidence and review still have to address truthfulness.",
+    "minutes": 1.25,
+    "format": "always-has-been",
+    "panels": [
+      "The context window is the truth?",
+      "No. Persist what must survive."
+    ],
+    "image": "always-has-been.jpg"
+  },
+  {
+    "id": "forget-safely",
+    "type": "diagram",
+    "kicker": "Lesson 2 · A session is disposable",
+    "title": "Forget the context. Keep the work.",
+    "steps": [
+      {
+        "title": "Work one stage",
+        "text": "Objective, stop condition and ledger digest"
+      },
+      {
+        "title": "Record facts",
+        "text": "Typed events, attempts and evidence references"
+      },
+      {
+        "title": "Hand back judgment",
+        "text": "Hypothesis, risks and next objective"
+      },
+      {
+        "title": "Retire deliberately",
+        "text": "Context threshold and a wrap-up turn"
+      },
+      {
+        "title": "Continue fresh",
+        "text": "Rehydrate from persisted state, not a guessed summary"
+      }
+    ],
+    "sources": [
+      {
+        "label": "c08399e · docs/architecture.md, Stages and sessions; content/rules/core.md §7",
+        "url": "../harnessV3/docs/architecture.md"
+      },
+      {
+        "label": "baabc4a · context retirement and limits",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "3704790 · hand-back limits sized from recorded output",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "A handler works one stage. It resumes within that stage for a gate answer or correction, but a new stage gets a fresh session. A session also retires deliberately when it reaches the configured context line, currently forty percent of the window unless a lower cap applies. It gets a wrap-up turn, then the next session continues from the ledger. This is not a claim that forty percent is universally optimal. It is a chosen operating threshold. The hand-back needs room to carry judgment: an early six-hundred-character limit was too small. The commit sizing it from recorded output reports twenty-five of thirty screen summaries and thirteen of fourteen handler summaries were refused at that limit. Limits need observations, not just tidy numbers. Oversized hand-backs are refused whole, not silently cut. The goal is to make context replacement an ordinary lifecycle event rather than an emergency reconstruction of everything that mattered.",
+    "minutes": 1.5
+  },
+  {
+    "id": "rehydration-tax",
+    "type": "cards",
+    "kicker": "Lesson 2 · Diagnose before claiming a saving",
+    "title": "Reloading the same lore. Again.",
+    "lead": "V2 document estimates. Not measured V3 savings.",
+    "cards": [
+      {
+        "title": "8–12 spawns",
+        "text": "Estimated handler starts per supervised target"
+      },
+      {
+        "title": "25–36K tokens",
+        "text": "Estimated reload before the first target command"
+      },
+      {
+        "title": "250–350K tokens",
+        "text": "Estimated reload total per target"
+      }
+    ],
+    "sources": [
+      {
+        "label": "2026-10-07 · harness-architecture-redesign.md, Why table (uncommitted proposal)",
+        "url": "../harnessV2/harness-architecture-redesign.md"
+      }
+    ],
+    "notes": "The redesign document puts numbers on the suspected cost of respawn and rehydration: eight to twelve handler starts per supervised target, roughly twenty-five to thirty-six thousand tokens reloaded before a first target command, and a quarter to a third of a million reload tokens per target. These are estimates in a design document, supported by inspection of the then-current prompt and protocol. They are not a controlled measurement of V3 savings. The proposal also distinguishes verified runtime spikes from an open question: what happens after hours of a warm handler's context growth and compaction was still unmeasured. I show the estimates because they explain why continuity became an architectural concern, not because they prove a speedup. If I said V3 saved all of those tokens, I would be turning a diagnosis into a result without doing the experiment. The slides have enough numbers already; they do not need fictional ones.",
+    "minutes": 1.25
+  },
+  {
+    "id": "rules-need-a-reader",
+    "type": "meme",
+    "kicker": "Lesson 3 of 7 · Enforce rules and limits",
+    "title": "The limit is definitely configured.",
+    "sources": [
+      {
+        "label": "e21809e · per-objective attempts after a ~30-call rabbit hole",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "675561a · advisory spawn budgets enforced at tool boundary",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "6e22db3 · .claude/harness/harness-backlog.md",
+        "url": "../harnessV2/.claude/harness/harness-backlog.md"
+      }
+    ],
+    "notes": "One early run spent about thirty calls on one unmet authentication objective, reframing each variation as a new technique. The anti-thrash instruction depended on the model judging whether it was doing something materially different, which is exactly the judgment that degrades in a rabbit hole. The first fix counted attempts by the success condition instead. Later, the V2 backlog admitted that a per-facet cap existed in the schema and was configurable, but no code read it. Four caps were eventually moved from prose or unread fields into an enforcing mechanism. This is why I distinguish attempt budgets from tool-call budgets. A target can have more work to do after a session hits its tool limit. A budget stop says something about the harness allowance, not that the target is clean or the technique impossible. The system needs a vocabulary that prevents operational exhaustion from becoming a security conclusion. The configuration was technically valid. Unfortunately the universe does not execute YAML by admiration.",
+    "minutes": 1.25,
+    "format": "two-buttons",
+    "panels": [
+      "Write “stop after the cap”",
+      "Make code count and stop calls"
+    ],
+    "image": "two-buttons.jpg"
+  },
+  {
+    "id": "a-real-backstop",
+    "type": "code",
+    "kicker": "Lesson 3 · V2's runtime backstop",
+    "title": "The cap finally had a reader.",
+    "lead": "Actual V2 configuration. A reserve for writing things down.",
+    "code": "\"orchestrator\": { \"cap\": null, \"reserve\": 0 },\n\"handler\":      { \"cap\": 150,  \"reserve\": 6 },\n\"scout\":        { \"cap\": 60,   \"reserve\": 0 },\n\"generator\":    { \"cap\": 60,   \"reserve\": 2 },\n\"reviewer\":     { \"cap\": 60,   \"reserve\": 3 },\n\"analysis\":     { \"cap\": 60,   \"reserve\": 3 },\n\"report\":       { \"cap\": 60,   \"reserve\": 3 },",
+    "sources": [
+      {
+        "label": "675561a · tools/hooks/step-budget.py; .claude/settings.json",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "6e22db3 · tools/hooks/step-budget.json (excerpt)",
+        "url": "../harnessV2/tools/hooks/step-budget.json"
+      }
+    ],
+    "notes": "This is the V2 cap configuration, not pseudocode for an API I wish existed. A PreToolUse hook counted calls by agent instance and type, with a small reserve so a capped handler could flush durable state. There were important limits to this mechanism. It failed open on parse and filesystem errors because a broken hook in front of every tool could otherwise block the whole tree. It never emitted a positive permission decision, because that could accidentally bypass the normal deny list. And it was per spawn, not per target: respawning reset this counter, while attempt state had to survive elsewhere. The tests pinned the runtime payload shape because losing the agent identifier would silently disable counting. This was useful enforcement, not an invulnerable sandbox. Owning V3's loop later let the harness manage turn endings directly instead of relying on an external CLI hook to preserve those assumptions.",
+    "minutes": 1
+  },
+  {
+    "id": "scope-not-containment",
+    "type": "statement",
+    "kicker": "Lesson 3 · The most important boundary on this slide",
+    "title": "Argument check. Not a force field.",
+    "lead": "The pod network is unfiltered. Calls are checked for named destinations.",
+    "bullets": [
+      "Stops mistakes. Not adversaries.",
+      "Encoded and computed destinations can escape.",
+      "Built the sidecar. Deleted the sidecar."
+    ],
+    "sources": [
+      {
+        "label": "c8e2a32; 9205d23 · initial egress sidecar",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "f6a4d95 · managed pod and egress sidecar removed",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "8c85fae · ADR-0004, scope is an argument check",
+        "url": "../harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
+      },
+      {
+        "label": "c08399e · docs/security.md, Known limits",
+        "url": "../harnessV3/docs/security.md"
+      }
+    ],
+    "notes": "This is the sentence I most want to keep intact when someone retells the talk. Scope enforcement in the current system is an argument check, not network containment. Commands, file contents that a program will act on, typed terminal lines and explicit GUI connection hosts are inspected for destinations. The pod network itself is unfiltered. V3 initially built a managed pod with an egress sidecar, then removed it a week later. The decision record explains why an address list was not the same thing as scope: shared CDN addresses, encrypted connection metadata, HTTP/3 and a VPN inside the pod make the mapping incomplete. A partial control could look like a guarantee it did not provide. That decision does not make argument checking stronger. It makes the claim narrower and more honest. The check helps stop a model accidentally aiming a tool at the wrong place. Encoded payloads and runtime-computed destinations can escape it. It does not stop an adversary.",
+    "minutes": 1.75
+  },
+  {
+    "id": "test-the-checker",
+    "type": "meme",
+    "kicker": "Lesson 3 · Enforcement has a bug rate too",
+    "title": "The checker also needs a checker.",
+    "sources": [
+      {
+        "label": "8c85fae · ADR-0005, tracked session lines and pane read-back",
+        "url": "../harnessV3/docs/adr/0005-session-lines-are-tracked-then-read-back.md"
+      },
+      {
+        "label": "86b0f02; 9e33210 · scope replay gate and bypass corpus",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · scripts/replay/README.md; docs/security.md",
+        "url": "../harnessV3/scripts/replay/README.md"
+      }
+    ],
+    "notes": "Checking shell text is a software project, not a regex and a feeling. The session-line decision record reports a comparison against real bash and zsh: two thousand nine hundred and eighty-eight key sequences, six hundred and twenty-five cases where the tracked known line differed from the shell buffer, and seven escaping shapes. That led to a deliberately small known-key set, with pane read-back for unknown lines. There are still unchecked cases, including key rebinding and history expansion at Enter. Scope changes also have a replay gate over archived calls and a synthetic corpus. Crucially, every refused synthetic case has an in-scope twin that must pass: refusing everything is not success. Known residual passes are pinned too, so a change in what the checker can see is visible. None of these tests upgrades the policy into a network boundary. They make its actual behavior and limits less mysterious. This is galaxy brain only in the sense that every extra forehead is another failure mode I now own.",
+    "minutes": 1.25,
+    "format": "galaxy-brain",
+    "panels": [
+      "Track the keys",
+      "Test real shells",
+      "Read back unknown lines",
+      "Test both refusal and permission"
+    ],
+    "image": "galaxy-brain.jpg"
+  },
+  {
+    "id": "four-homes",
+    "type": "cards",
+    "kicker": "Lesson 4 of 7 · Separate roles, craft and tools",
+    "title": "Separate the job, craft and permission.",
+    "cards": [
+      {
+        "title": "Who does what?",
+        "text": "Coordinator code owns protocol. Role prompts define responsibility."
+      },
+      {
+        "title": "How to test?",
+        "text": "Skills hold technique knowledge and methodology."
+      },
+      {
+        "title": "What can run?",
+        "text": "Typed tools expose capabilities and valid data shapes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "acc5bec · V2 removes technique from agent definitions",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c08399e · docs/architecture.md; content/roles/planner.md",
+        "url": "../harnessV3/docs/architecture.md"
+      },
+      {
+        "label": "c3abe9a · ADR-0002, typed record tools",
+        "url": "../harnessV3/docs/adr/0002-typed-record-tools.md"
+      }
+    ],
+    "notes": "One source of tangled prompts is asking the same text to do four jobs. The coordinator owns protocol: allocation, lifecycle and stopping. A role prompt defines responsibility and the judgment expected from that role. Skills hold the craft. Tools describe the capabilities actually available and the data they accept. The planner makes the distinction especially clear: it is the judgment half of a coordinator whose other half is code. It returns structured answers and has no tools. A handler can act, but only through its role's surface. A reviewer gets a different assignment and different tools. This is not a claim that a role name creates isolation. The available capability is what matters. Nor is it a reason to create a separate agent for every vulnerability class. The same handler can change technique by loading another skill without becoming a new kind of employee in a very strange organisation chart.",
+    "minutes": 1.25
+  },
+  {
+    "id": "typed-capabilities",
+    "type": "code",
+    "kicker": "Lesson 4 · A role is also a tool surface",
+    "title": "Capabilities are declared, not implied.",
+    "lead": "Real worker-tool registry excerpts.",
+    "code": "_tool(\"exec\", \"handler scout generator reviewer\", shaping=\"job_output\"),\n_tool(\"session_open\", \"handler\", order=\"session\"),\n_tool(\"record_finding\", \"handler\", budget_free=True),\n_tool(\"record_attempt\", \"handler\"),\n_tool(\"verdict\", \"reviewer\", shaping=\"whole\", budget_free=True, stall_exempt=True),\n_tool(\"write_deliverable\", \"reporter\", shaping=\"whole\", budget_free=True, stall_exempt=True),",
+    "sources": [
+      {
+        "label": "c08399e · src/magi/mcp/registry.py (selected declarations)",
+        "url": "../harnessV3/src/magi/mcp/registry.py"
+      },
+      {
+        "label": "c3abe9a · src/magi/mcp/tools_ledger.py; ADR-0002",
+        "url": "../harnessV3/docs/adr/0002-typed-record-tools.md"
+      }
+    ],
+    "notes": "These are selected declarations from the actual registry. Notice that recording a finding and giving a verdict are different capabilities. The reporter writes deliverables through its own tool. Separately, workers originally had a generic emit tool accepting a free-form event object. It was replaced by typed record tools whose schemas come from the event models. Before that, a model often learned a field shape by being refused, one wasted call at a time. Keeping both generic and typed paths was rejected because it would preserve the weaker route. There is an important limitation in this excerpt: the reviewer has exec. It has no write tool, but a shell command can write. Reviewer read-only behavior inside the pod is a prompt rule, not a filesystem sandbox. A narrower declaration is useful, but I will not call it stronger isolation than it actually is.",
+    "minutes": 1
+  },
+  {
+    "id": "finding-lifecycle",
+    "type": "diagram",
+    "kicker": "Lesson 4 · Evidence has a lifecycle",
+    "title": "A confident paragraph is not evidence.",
+    "steps": [
+      {
+        "title": "Handler",
+        "text": "Draft, evidence pointer and claim"
+      },
+      {
+        "title": "Proof check",
+        "text": "Does the cited marker exist at that pointer?"
+      },
+      {
+        "title": "Reviewer",
+        "text": "Challenge evidence, meaning and reproducibility"
+      },
+      {
+        "title": "Promotion",
+        "text": "Harness copies accepted artifacts"
+      },
+      {
+        "title": "Deliverable review",
+        "text": "Trace claims, reconcile counts, mark unfinished work"
+      }
+    ],
+    "sources": [
+      {
+        "label": "dce4558; 271b5ac; 76960fb · proof checks and confined evidence pointers",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · src/magi/mcp/proofcheck.py; content/roles/reviewer.md",
+        "url": "../harnessV3/src/magi/mcp/proofcheck.py"
+      },
+      {
+        "label": "c08399e · docs/architecture.md §6",
+        "url": "../harnessV3/docs/architecture.md"
+      }
+    ],
+    "notes": "A handler records a finding with its draft, evidence and optionally a proof pointer. The harness can check whether the cited marker occurs in indexed command output or an evidence file. On client and bug-bounty profiles, a high or critical finding needs a checked proof under the default proof floor. That check is deliberately modest. It proves the line exists at the pointer; a command could print its own marker. The reviewer still has to judge whether the claim holds. Reviewers normally come from a different model family than the author, but they share the skills. Accepted material is promoted by code. The reporter writes the deliverable set, which gets a separate review for causal claims, counts and consistency. A partial review is not conclusive: every assigned document needs a verdict. If the process cannot conclude, the artifact is marked UNREVIEWED rather than accepted by exhaustion of patience.",
+    "minutes": 1.25
+  },
+  {
+    "id": "two-reviews",
+    "type": "meme",
+    "kicker": "Lesson 4 · An anonymised debrief report",
+    "title": "Two review rounds. Two dead findings.",
+    "sources": [
+      {
+        "label": "debrief.md · private source-audit engagement, anonymised; reported, not independently reproduced for this talk",
+        "url": "../harnessV2-live"
+      },
+      {
+        "label": "00d7f62 · reviewer independence ceiling documented in V2",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c08399e · code-audit dynamic-verification.md; reviewer.md",
+        "url": "../harnessV3/content/skills/code-audit-methodology/references/dynamic-verification.md"
+      }
+    ],
+    "notes": "An anonymised source-audit debrief reports two findings that passed two rounds of review and then failed against the real application instance. A runtime defence established during bootstrap invalidated one. The other appeared to expose data, but the ordinary ORM path already permitted that caller to read it. That is not an access-control bypass. I am reporting the debrief, not claiming I independently reproduced the engagement while preparing this talk. The lesson is still uncomfortable: more review does not necessarily add new information. The reviewer shares the author's methodology and skill corpus. V2 documented that ceiling in its second commit, and the failure still happened. A source trace is a hypothesis until runtime evidence supports it. For an access-control claim, use a negative control: make the same request through the legitimate path as the same principal. If it returns the same data, your impressive bypass may just be the application working. A checked marker and a second model do not replace that question. The surprised face belongs to me, not to the models or the people who maintain the application.",
+    "minutes": 1.75,
+    "format": "pikachu",
+    "panels": [
+      "Two review rounds: passed",
+      "Real instance: neither finding survived"
+    ],
+    "image": "ah.jpg"
+  },
+  {
+    "id": "own-model-choice",
+    "type": "cards",
+    "kicker": "Lesson 5 of 7 · Own the model choice and fallback",
+    "title": "Know who actually answered.",
+    "cards": [
+      {
+        "title": "Pick by role",
+        "text": "Judgment, bulk work, vision and formatting differ."
+      },
+      {
+        "title": "Record what happened",
+        "text": "Served model, failure cause and chain hop."
+      },
+      {
+        "title": "Label the accounting",
+        "text": "An API invoice is not a subscription cost estimate."
+      }
+    ],
+    "sources": [
+      {
+        "label": "6e22db3 · harness-architecture-current.md, V2 model pins",
+        "url": "../harnessV2/harness-architecture-current.md"
+      },
+      {
+        "label": "c08399e · harness.yaml bindings and roles",
+        "url": "../harnessV3/harness.yaml"
+      },
+      {
+        "label": "9904800; 9612df6; 59ab6e3 · accounting and served-model recording",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "V2 pinned Claude models by role. A model-agnostic provider tier existed in the target architecture, not in the running system. V3 makes bindings explicit: a name connects a runner, model, thinking level, family, billing and limits. Roles then select a primary and a fallback chain. That freedom was a motivation for rebuilding, but freedom without visibility is just a larger configuration file. I want to know what actually served each turn, why work moved and what the accounting means. A subscription binding's list-price-equivalent cost is not an invoice. It is useful for comparison, but it must be labelled. The particular models will change, and I would not make today's chain into a universal buying guide. What matters is that the choice is inspectable and replaceable. It must also fit the engagement's data policy; having a provider configured does not authorise sending a client's material to it.",
+    "minutes": 1.25
+  },
+  {
+    "id": "model-change-is-a-diff",
+    "type": "code",
+    "kicker": "Lesson 5 · Policy as configuration",
+    "title": "Model change. One-line diff.",
+    "lead": "Actual role configuration. Not a model buying guide.",
+    "code": "planner: {binding: opus, fallback: [gpt-sol, mistral-large]}   # no tools: no call cap\nhandler: {binding: glm, fallback: [ds-flash, gpt-sol], stuck_escalation: [opus, gpt-astra], max_tool_calls: 250,\n  extend_calls: 50}\nscout: {binding: ds-flash, fallback: [glm-flash, gpt-luna], max_tool_calls: 80}",
+    "sources": [
+      {
+        "label": "e70a329 · harness.yaml, planner fallback added in one-line diff",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · harness.yaml (role excerpt; explanatory handler comment omitted)",
+        "url": "../harnessV3/harness.yaml"
+      },
+      {
+        "label": "c4750b0 · ADR-0001, single runner and provider-access limits",
+        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+      }
+    ],
+    "notes": "This is a real role configuration excerpt. The planner chain gained another binding in a one-line commit. The handler has a different primary, a fallback list, a stuck-escalation list and a tool-call budget. The scout has a smaller allowance. These are choices about the work, not a declaration that one model wins every task. Consolidating the runners into pi reduced the number of client and session implementations while keeping provider choices in the harness. It also introduced explicit dependencies. The runner decision record acknowledges that Anthropic subscription access depends on an authentication extension and may stop working if the provider enforces its documented restrictions; there is no configured API-key fallback for that access. That belongs in the operational story. Before relying on a binding, conformance checks its actual behavior, including instructions, tool isolation and image delivery where needed. A configuration that parses is not necessarily a working model.",
+    "minutes": 1
+  },
+  {
+    "id": "name-the-failure",
+    "type": "diagram",
+    "kicker": "Lesson 5 · Visibility before fallback",
+    "title": "Name the failure. Then handle it.",
+    "steps": [
+      {
+        "title": "Observe the turn",
+        "text": "Ending, usage and served model"
+      },
+      {
+        "title": "Classify the cause",
+        "text": "Refusal, empty turn, rate limit, billing, infrastructure…"
+      },
+      {
+        "title": "Apply the matching policy",
+        "text": "Stop, cool down, resume or start fresh"
+      },
+      {
+        "title": "Record the move",
+        "text": "One chain hop with cause and provenance"
+      }
+    ],
+    "sources": [
+      {
+        "label": "9612df6; e014d82 · served-model mismatch and silent CLI fallback disabled",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "ee9e754 · one ChainWalk across roles",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "baabc4a · cooling by cause and billing ending",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · docs/architecture.md §5; content/rules/core.md §11",
+        "url": "../harnessV3/docs/architecture.md"
+      }
+    ],
+    "notes": "One particularly useful discovery was that the agent CLI could silently retry a refused turn on a hardcoded fallback and persistently swap the session model. The coordinator had selected one model and received a normal-looking completed turn from another. That is a provenance failure before it is a performance question. V3 disabled that behavior and recorded the served model. The broader lesson is classification. Rate limits, billing failures, refusals, empty turns and unavailable infrastructure need different responses. A busy binding is waited for, not automatically replaced. A provider rate limit cools bindings for that provider. Infrastructure failure should not consume the target's attempt allowance. Moves through the configured chain are recorded rather than hidden. This is not a lesson in rephrasing requests until a provider agrees. Prohibited work is not rerouted. A worker reports a blocked class; the harness applies a bounded policy and exposes the outcome to the operator. The useful asset is explicit failure handling, not model-shopping.",
+    "minutes": 1.5
+  },
+  {
+    "id": "things-i-deleted",
+    "type": "timeline",
+    "kicker": "Lesson 6 of 7 · Build to understand",
+    "title": "Some of the best commits deleted things.",
+    "steps": [
+      {
+        "title": "8 October",
+        "text": "Remove old session-broker workarounds"
+      },
+      {
+        "title": "11 October",
+        "text": "Replace three runner CLIs with one"
+      },
+      {
+        "title": "12 October",
+        "text": "Replace generic emit with typed record tools"
+      },
+      {
+        "title": "14 October",
+        "text": "Remove the misleading egress-sidecar mode"
+      },
+      {
+        "title": "15 October",
+        "text": "Replace the prose note blob with journal events"
+      }
+    ],
+    "sources": [
+      {
+        "label": "43a09d0 · native sessions replace c2-broker content",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c4750b0 · pi single-runner cutover; ADR-0001",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c3abe9a · typed tools; ADR-0002",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "f6a4d95 · managed mode removed; ADR-0004",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "708833d; c2382ac · journal events; ADR-0003",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "Building helped me understand what could be removed. The old session broker addressed a real limitation in V2's execution transport. Once V3 had native persistent sessions, the workaround did not need to remain a permanent monument. Three separate runner CLIs were reduced to one because each brought its own auth checks, tool shapes and maintenance. Generic event emission became typed tools. The egress sidecar went away when I could no longer defend the guarantee people might infer from it. A prose note blob stopped serving as an informal event bus. These are not all improvements of the same kind, and deletion alone is not evidence of correctness. They are decisions that became clearer by building and observing the system. The decision records preserve the rejected options and consequences. The most valuable output of a rewrite may be a better explanation of why a component should not exist.",
+    "minutes": 1.25
+  },
+  {
+    "id": "build-an-explanation",
+    "type": "meme",
+    "kicker": "Lesson 6 · The understanding is the deliverable",
+    "title": "Have you tried reading the logs?",
+    "sources": [
+      {
+        "label": "dc18890 · V2 initial commit and AI co-author trailer",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c8e2a32 · V3 initial commit and AI co-author trailer",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · docs/adr; docs/security.md",
+        "url": "../harnessV3/docs/adr"
+      }
+    ],
+    "notes": "These repositories were built with coding-agent assistance; the early commit trailers make that explicit. I am not presenting the history as a heroic count of lines I typed. The responsibility that remains mine is understanding what the result does, inspecting the failures and deciding which claims I am willing to make. That understanding did not come from asking the same model for a reassuring architecture summary. It came from reading transcripts, testing assumptions, operating the workflow and recording decisions. If I cannot explain why the scope check is not containment, or why a proof marker is not proof of the claim, I do not understand the system well enough to delegate work to it responsibly. You do not need to rebuild an entire harness to get this value. Build enough of a loop that the hidden assumptions become concrete, then ask which of those components you should keep, borrow or delete. The distracted-person diagram is me. The logs did not become less relevant when I gave the new architecture a better name.",
+    "minutes": 1.25,
+    "format": "distracted",
+    "panels": [
+      "Me",
+      "Reading the transcripts",
+      "Another architecture rewrite"
+    ],
+    "image": "distracted-boyfriend.jpg"
+  },
+  {
+    "id": "debrief-loop",
+    "type": "diagram",
+    "kicker": "Lesson 7 of 7 · Debriefs must change the system",
+    "title": "The debrief is an input, not a souvenir.",
+    "steps": [
+      {
+        "title": "Run",
+        "text": "Keep evidence, transcripts and interventions"
+      },
+      {
+        "title": "Debrief",
+        "text": "What failed in the pipeline, not only the target?"
+      },
+      {
+        "title": "Triage",
+        "text": "Enforced · prose-only · open"
+      },
+      {
+        "title": "Change the right layer",
+        "text": "Code, tool contract, skill or operating practice"
+      },
+      {
+        "title": "Keep the regression",
+        "text": "Make the failure hard to reintroduce"
+      }
+    ],
+    "sources": [
+      {
+        "label": "4e46860; 7c22178; 1810ef0; 5e815c5 · V2 retrospective-driven changes",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "6e22db3 · .claude/harness/harness-backlog.md",
+        "url": "../harnessV2/.claude/harness/harness-backlog.md"
+      },
+      {
+        "label": "c08399e · src/magi/state/views.py, debrief lens; scripts/replay/README.md",
+        "url": "../harnessV3/src/magi/state/views.py"
+      }
+    ],
+    "notes": "The useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. Where did the operator intervene? What was repeated? What evidence was missing? What remained on the target? V2 kept a backlog distilled from debriefs with three honest categories: done, meaning an implemented mechanism; prose-only, meaning guidance that still relied on compliance; and open. In the final recorded V2 state it has sixteen done rows, three prose-only and two open. That taxonomy is more useful than declaring every prompt edit a fixed bug. V3's ledger-derived debrief includes coverage verdicts, budget pressure, dead ends, open gates, reviews and cleanup. Archived calls also feed scope regression replay. A debrief is not independent verification of every statement it contains. It is a structured place to find failures worth investigating, then move the fix into the lowest layer that can actually own it. Otherwise it is a very articulate souvenir.",
+    "minutes": 1.5
+  },
+  {
+    "id": "failures-with-receipts",
+    "type": "meme",
+    "kicker": "Lesson 7 · Anonymised V2 debrief reports",
+    "title": "The cap is 24. This is fine.",
+    "sources": [
+      {
+        "label": "debrief.md · private source-audit and bug-bounty engagements, anonymised reports",
+        "url": "../harnessV2-live"
+      },
+      {
+        "label": "6e22db3 · .claude/agents/orchestrator.md, cat then Write promotion",
+        "url": "../harnessV2/.claude/agents/orchestrator.md"
+      },
+      {
+        "label": "5e815c5 · foreground-command guard after bridge failures",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "675561a · caps enforced outside agents",
+        "url": "../harnessV2"
+      }
+    ],
+    "notes": "The stated cap in this particular bug-bounty debrief was twenty-four; the reported total was fifty-nine. These are the source figures, not a generic meme number. Four examples from anonymised engagement debriefs. A source-audit advisory shrank from five hundred and ten lines to thirty-five during promotion and still looked complete at a glance; the debrief says the operator repaired thirty-six files manually. A foreground search across huge source trees wedged the shared execution bridge for every agent, twice. A bug-bounty handler ran fifty-nine attempts against a stated cap of twenty-four. Its report also cited two probe URLs absent from the evidence. These are debrief reports, not experiments independently reproduced for this talk, and the details are intentionally stripped of target identity. They illustrate a pattern: operational failure can manufacture a security conclusion without any especially exotic model behavior. Truncated text can look finished. Waiting can look like working. A stated cap can look enforced. A plausible URL can look like evidence. Reading the polished report alone would miss much of this. The artifacts and transcripts are where the harness has to be accountable.",
+    "minutes": 1.75,
+    "format": "this-is-fine",
+    "panels": [
+      "Attempt cap: 24",
+      "Debrief reports: 59 attempts"
+    ],
+    "image": "this-is-fine.jpg"
+  },
+  {
+    "id": "make-incompleteness-loud",
+    "type": "cards",
+    "kicker": "Lesson 7 · Fix the mechanism, not the adjective",
+    "title": "Incomplete? Please say so.",
+    "cards": [
+      {
+        "title": "Do the boring part in code",
+        "text": "Copy files directly. Turn long execution into jobs."
+      },
+      {
+        "title": "Partial means partial",
+        "text": "Every assigned document needs a verdict. Otherwise: UNREVIEWED."
+      },
+      {
+        "title": "Refuse whole",
+        "text": "Oversized hand-backs fail loudly. No stealth haircut."
+      }
+    ],
+    "sources": [
+      {
+        "label": "6e22db3 · V2 orchestrator promotion instructions",
+        "url": "../harnessV2/.claude/agents/orchestrator.md"
+      },
+      {
+        "label": "c08399e · src/magi/coordinator/reviews.py, promote; harness.yaml exec soft limit",
+        "url": "../harnessV3/src/magi/coordinator/reviews.py"
+      },
+      {
+        "label": "c08399e · docs/architecture.md §§3,6; content/rules/core.md §7",
+        "url": "../harnessV3/docs/architecture.md"
+      },
+      {
+        "label": "3704790 · measured hand-back sizing",
+        "url": "../harnessV3"
+      }
+    ],
+    "notes": "The mechanism changes are deliberately boring. V2 told the orchestrator to cat a reviewed container file and Write it on the host, putting a model in the copying path. V3's promotion code reads the file and writes it directly. That removes model retyping; I am not claiming it proves arbitrary-size transfer integrity. Long-running foreground execution now becomes a job past a soft limit rather than holding the request open indefinitely. Reviews require a verdict on every assigned document, and an unfinished review cannot become implicit acceptance. Oversized hand-backs are refused whole with an actionable length error. None of this requires asking the model to be more careful in bold capitals. There are still prompt-only rules and known gaps. The improvement is making those distinctions visible, so a pleasant-looking artifact is less likely to be mistaken for a completed obligation.",
+    "minutes": 1
+  },
+  {
+    "id": "what-i-cannot-claim",
+    "type": "meme",
+    "kicker": "Evidence limits",
+    "title": "Commit count: up. Capability: unmeasured.",
+    "sources": [
+      {
+        "label": "2026-10-07 · harness-architecture-redesign.md, estimates and proposed measures",
+        "url": "../harnessV2/harness-architecture-redesign.md"
+      },
+      {
+        "label": "dc18890–6e22db3 · V2 history",
+        "url": "../harnessV2"
+      },
+      {
+        "label": "c8e2a32–c08399e · V3 history",
+        "url": "../harnessV3"
+      },
+      {
+        "label": "c08399e · scripts/bench/README.md, scoring-time provenance limits",
+        "url": "../harnessV3/scripts/bench/README.md"
+      }
+    ],
+    "notes": "I do not have a controlled V2 versus V3 experiment to show you. The models changed, skills changed, tasks differed and the operator learned. I cannot separate those effects by pointing at a successful later run. The redesign overhead figures are estimates, not measured V3 savings. Commit volume is activity, not capability: a day full of refactors and test splits can produce a very impressive graph without finding one additional bug. Debriefs are valuable evidence about reported failures, but not an independent audit of themselves. Even evaluation tooling has provenance limits. The scorer documentation distinguishes models recorded during a run from the checkout state captured later at scoring time. That is the level of qualification I want attached to a number before comparing systems. So there are no benchmark scores or run costs in this talk. The conclusions I am defending are architectural lessons backed by specific artifacts, not a claim to have built the best autonomous pentester.",
+    "minutes": 1.5,
+    "format": "expanding-brain",
+    "image": "stonks.jpg",
+    "panels": [
+      "Commit count: up",
+      "Capability: not measured by commits"
+    ]
+  },
+  {
+    "id": "other-harnesses",
+    "type": "comparison",
+    "kicker": "The wider landscape",
+    "title": "Compare the contracts, not the mascots.",
+    "lead": "Who owns the loop? What persists? What is enforced? What evidence survives?",
+    "notes": "There are other systems solving overlapping problems, and building my own is not a claim that I should have ignored them. I would compare them on the same questions that emerged here. Who owns scheduling and stopping? What persists outside context? Which controls are enforced by code, and which are agent instructions? How are models and failures exposed? Can an operator trace a finding back to evidence, and what happens when review cannot finish? Features and product labels are not enough to answer those questions, and a missing documented guarantee is not proof that an implementation lacks it. Read the sources and distinguish the stated architecture from behavior demonstrated by a test or run. A side-by-side table is a map for investigation, not a league table. The useful result is knowing what to borrow and what assumptions you would inherit.",
+    "minutes": 1
+  },
+  {
+    "id": "monday-morning",
+    "type": "cards",
+    "kicker": "Take this home",
+    "title": "Before adding another agent…",
+    "cards": [
+      {
+        "title": "Keep the craft and truth portable",
+        "text": "Extract skills. Persist facts, attempts, dead ends and obligations."
+      },
+      {
+        "title": "Make one limit real",
+        "text": "Enforce it in code. Expose failure causes and evidence."
+      },
+      {
+        "title": "Keep the embarrassing bit",
+        "text": "Turn a debrief failure into a regression."
+      }
+    ],
+    "notes": "If you already have a harness, these are five changes you can make without a rewrite. Extract reusable technique knowledge from role prompts. Pick one durable home for facts and obligations, and be explicit about what still lives elsewhere. Take one limit you currently trust the model to obey, move it into code and test that the code actually reads it. Make model identity, failure cause and evidence traceable, including the case where review does not finish. Then take one real failure from a debrief and keep it as a regression. If you do not have a harness, build a small enough loop that you can explain every transition before adding more roles. The seven lessons reduce to a fairly old engineering idea: make the important state and boundaries explicit. The new part is how confidently an AI system can narrate around the places where you forgot to do that.",
+    "minutes": 1.25
+  },
+  {
+    "id": "questions",
+    "type": "closing",
+    "kicker": "Questions · Calimsec",
+    "title": "Questions? This is an operator gate.",
+    "lead": "Keep skills. Persist truth. Enforce limits. Make debriefs change something.",
+    "bullets": [
+      "calimsec.com",
+      "calimsha on Discord · Twitter · GitHub"
+    ],
+    "notes": "Thank you. I started by panicking about other people's tooling. The useful outcome was not a repository name; it was a clearer understanding of the workflow I was willing to trust. Keep the skills portable, keep truth outside context, put real limits in code, distinguish scope checks from containment, and make debriefs change something. I am happy to discuss the trade-offs, the mistakes, or where you would draw a different boundary. I will not discuss exam content, private target identities or unpublished benchmark numbers. You can find me as calimsha on Discord, Twitter and GitHub, or through the site. Leave this slide up for questions. If there are no questions, I will take that as a parked gate rather than an implicit approval.",
+    "minutes": 4
+  }
+]
