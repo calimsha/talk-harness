@@ -146,8 +146,9 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .reveal table.grid th{font-size:19px}
 .reveal table.grid td{padding:14px 18px}
 .reveal table.grid td:first-child{white-space:normal;min-width:230px}
-.reveal table.grid tbody tr:last-child td{color:var(--muted);border-bottom:none}
-.reveal table.grid tbody tr:last-child td:first-child{color:var(--fg)}
+.reveal table.grid.weak-last tbody tr:last-child td{color:var(--muted);border-bottom:none}
+.reveal table.grid.weak-last tbody tr:last-child td:first-child{color:var(--fg)}
+.reveal table.grid tbody tr:last-child td{border-bottom:none}
 .reveal table.grid td:nth-child(2){color:#ffb86b}
 .reveal table.grid td:nth-child(3){color:var(--accent)}
 .reveal table.grid td:nth-child(4){color:var(--mint)}
@@ -266,6 +267,12 @@ html,body,.reveal-viewport{background:var(--bg);color:var(--fg)}
 .ov-first-time-1,.ov-first-time-2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:none;background:none;padding:0;font-size:26px;line-height:1.08;width:46%;height:auto;text-align:center;justify-content:center}
 .ov-first-time-1{left:52%;top:4%}
 .ov-first-time-2{left:3%;top:54%}
+.ov-logo{aspect-ratio:1;height:auto;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(3px);box-shadow:0 2px 10px rgba(0,0,0,.3);padding:0;box-sizing:border-box;overflow:hidden}
+.meme-image .stack .ov-logo img{position:absolute;inset:19%;width:62%;height:62%;max-width:none;max-height:none;object-fit:contain;border-radius:0;margin:0}
+.ov-friendship-ended-1{left:74.5%;top:2%;width:15%;background:none;border-color:transparent;backdrop-filter:none;box-shadow:none}
+.ov-friendship-ended-2{left:41.5%;top:24.5%;width:13%}
+.ov-friendship-ended-3{left:7%;top:57.5%;width:13%}
+.ov-friendship-ended-4{left:80%;top:58.5%;width:13%}
 
 /* Screenshots: as tall as the body allows, centred, no frame around empty space */
 .ui-capture{display:flex;justify-content:center;background:none;border:none;border-radius:0;overflow:visible}

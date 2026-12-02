@@ -53,7 +53,7 @@ def image_aspect(path):
     return 1.0
 
 # Panel index shown at each overlay position on the template (positions live in theme.css)
-OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4], 'first-time': [0, 1]}
+OVERLAY_ORDER = {'drake': [0, 1], 'galaxy-brain': [0, 1, 2, 3], 'distracted-boyfriend': [2, 0, 1], 'anakin-padme': [0, 1, 2], 'is-this-a-pigeon': [0, 1, 2], 'two-buttons': [0, 1], 'doge': [0, 1, 2, 3, 4], 'first-time': [0, 1], 'friendship-ended': [0, 1, 2, 3]}
 
 slides = json.loads((ROOT / 'slides.json').read_text())
 main_count = len(slides)
@@ -94,7 +94,12 @@ for index, slide in enumerate(slides,1):
         panels = slide.get('panels', [])
         stem = Path(slide['image']).stem
         if stem in OVERLAY_ORDER:
-            spans = ''.join(f'<span class="ov ov-{stem}-{n}">{esc(panels[i])}</span>' for n, i in enumerate(OVERLAY_ORDER[stem], 1) if i < len(panels))
+            logos = slide.get('logos', [])
+            def overlay(n, i):
+                if i < len(logos) and logos[i]:
+                    return f'<span class="ov ov-logo ov-{stem}-{n}" role="img" aria-label="{esc(panels[i])}"><img src="assets/logos/{esc(logos[i])}" alt=""></span>'
+                return f'<span class="ov ov-{stem}-{n}">{esc(panels[i])}</span>'
+            spans = ''.join(overlay(n, i) for n, i in enumerate(OVERLAY_ORDER[stem], 1) if i < len(panels))
         else:
             spans = ''.join(f'<span class="cap cap-{stem}-{n}">{esc(p)}</span>' for n, p in enumerate(panels, 1) if p)
         shape = 'wide' if image_aspect(ROOT / 'assets' / 'memes' / slide['image']) >= 1.2 else 'tall'
@@ -108,16 +113,16 @@ for index, slide in enumerate(slides,1):
         cols = slide.get('columns', [])
         # "reveal": the first column is the row label, the next one is on screen on arrival, each later column appears on a click
         cell = lambda tag, j, c: f'<{tag}' + (f' class="fragment" data-fragment-index="{j - 1}"' if slide.get('reveal') and j > 1 else '') + f'>{esc(c)}</{tag}>'
-        body = '<table class="grid"><thead><tr>' + ''.join(cell('th', j, c) for j, c in enumerate(cols)) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(cell('td', j, c) for j, c in enumerate(row)) + '</tr>' for row in slide.get('rows', [])) + '</tbody></table>' + body
+        body = f'<table class="grid{" weak-last" if slide.get("weak_last") else ""}"><thead><tr>' + ''.join(cell('th', j, c) for j, c in enumerate(cols)) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(cell('td', j, c) for j, c in enumerate(row)) + '</tr>' for row in slide.get('rows', [])) + '</tbody></table>' + body
     elif kind == 'network':
         body = f'<figure class="architecture"><img src="assets/{esc(slide["image"])}" alt="{esc(slide.get("diagram_alt", slide["title"]))}"></figure>' + body
     elif kind == 'screenshot':
-        body = f'<figure class="ui-capture"><img src="assets/{esc(slide.get("image", "magi-console.png"))}" alt="{esc(slide.get("alt", "MAGI console, identifying fields redacted"))}"></figure>' + body
+        body = f'<figure class="ui-capture"><img src="assets/{esc(slide["image"])}" alt="{esc(slide.get("alt", "MAGI console, identifying fields redacted"))}"></figure>' + body
     sources = slide.get('sources', [])
     notes = ''.join(f'<p>{esc(p)}</p>' for p in slide.get('notes','').split('\n\n'))
     if sources:
         notes += '<h3>Sources</h3><ul>' + ''.join(f'<li>{esc(s["label"])}' + (f' — {esc(s["url"])}' if s.get('url') else '') + '</li>' for s in sources) + '</ul>'
-    notes += f'<p>Suggested time: {slide["minutes"]:g} min. Cumulative: {sum(s["minutes"] for s in slides[:index]):g} min.</p>'
+    notes += f'<p>Durée suggérée : {slide["minutes"]:g} min. Cumul : {sum(s["minutes"] for s in slides[:index]):g} min.</p>'
     sections.append(f'<section id="{esc(slide["id"])}" class="slide-{kind}" aria-label="{esc(slide["title"])}"><div class="slide-body">{head}{lead}{body}</div><footer><span></span><span>{index:02} / {main_count:02}</span></footer><aside class="notes">{notes}</aside></section>')
 
 output = '''<!doctype html>

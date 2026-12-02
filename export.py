@@ -2,10 +2,10 @@
 """Build the print pages for talk.pdf and talk-with-notes.pdf from slide captures and slides.json.
 
 1. Serve the deck:  python3 -m http.server 8765 --bind 127.0.0.1   (in this directory; python3 build.py first)
-2. Capture every slide into WORKDIR/shots/NN.jpg (NN = 01..62), 1600x900 CSS px at devicePixelRatio 2 (3200x1800 JPEG),
+2. Capture every slide into WORKDIR/shots/NN.jpg (NN = 01..68), 1600x900 CSS px at devicePixelRatio 2 (3200x1800 JPEG),
    with Reveal's controls, progress bar and transitions off:
    Reveal.configure({controls:false, progress:false, transition:'none', backgroundTransition:'none', hash:false});
-   then Reveal.slide(i, 0, 99) (99 = every click reveal shown: slides 2, 5, 34 and 60 build up on clicks) and a
+   then Reveal.slide(i, 0, 99) (99 = every click reveal shown: slides 2, 5, 34, 62 and 66 build up on clicks) and a
    screenshot per slide, in the managed Chromium (a Tern picture-in-picture cannot set the viewport or print PDFs).
 3. python3 export.py WORKDIR           (needs Pillow; writes talk.html, notes.html and small/ into WORKDIR)
 4. Serve WORKDIR over HTTP and print each page with preferCSSPageSize: talk.html -> talk.pdf (1152x648 pt, one
@@ -45,7 +45,7 @@ for i, x in enumerate(slides, 1):
 
 FIT = '''<script>document.fonts.ready.then(()=>{document.querySelectorAll('section').forEach(sec=>{
 const t=sec.querySelector('.t'),h=t.querySelector('h1'),limit=sec.clientHeight-46;let fs=15.3;
-while(46+t.offsetHeight>limit&&fs>10){fs-=0.2;t.style.fontSize=fs+'px';t.style.lineHeight=fs*1.3725+'px';
+while(46+t.offsetHeight>limit&&fs>9){fs-=0.2;t.style.fontSize=fs+'px';t.style.lineHeight=fs*1.3725+'px';
 h.style.fontSize=fs*1.1307+'px';h.style.lineHeight=fs*1.3725+'px';}
 if(fs<15.3)sec.dataset.fs=fs.toFixed(1)})});</script>'''
 (work / 'notes.html').write_text(f'''<!doctype html><meta charset=utf-8><title>notes</title><style>

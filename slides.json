@@ -9,8 +9,8 @@
       "calimsec.com",
       "calimsha on Discord · Twitter · GitHub"
     ],
-    "notes": "In mid-to-late July 2026 I looked at the OSAI exam reports, saw that everyone seemed to have a harness, and panicked. The quickest way to understand the layer I had missed was to build my own. Then I built it again, differently. This is that story in order: three versions, the stumbles along the way, and at the end what survived.",
-    "minutes": 0.38,
+    "notes": "Entre la mi-juillet et la fin juillet 2026, j’ai regardé les rapports d’examen de l’OSAI, j’ai vu que tout le monde semblait avoir un harness, et j’ai paniqué. Le moyen le plus rapide de comprendre la couche que j’avais ratée, c’était de construire le mien. Puis je l’ai reconstruit, différemment, et encore une fois après ça. Voici cette histoire dans l’ordre : 4 versions, les gamelles en chemin, et à la fin ce qui a survécu.",
+    "minutes": 0.34,
     "sources": []
   },
   {
@@ -32,8 +32,8 @@
         "url": "https://calimsec.com/about"
       }
     ],
-    "notes": "Click through the terminal, one command per click: id, the job, the missing ML credentials, the peer review. Pentester first, ML second. I came through sociology, IT support and development, then application security from 2018 and writing pentest reports from 2020. I am an independent pentester near Paris. I hold OSCP, OSWE, OSEP and OSAI+. None of that is machine-learning training, so treat everything in this talk as engineering observation from the operator side. The peer review was two cats; like every reviewer in this talk, they returned a verdict, and like most of them, it was revise.",
-    "minutes": 0.73
+    "notes": "Fais défiler le terminal, une commande par clic : id, le métier, les diplômes de ML qui manquent, la relecture par les pairs. Pentester d’abord, ML ensuite. Je suis passé par la sociologie, le support IT et le développement, puis la sécurité applicative à partir de 2018 et la rédaction de rapports de pentest à partir de 2020. Je suis pentester indépendant près de Paris. J’ai l’OSCP, l’OSWE, l’OSEP et l’OSAI+. Rien de tout ça n’est de la formation en machine learning, donc considérez tout ce que je dis dans cette présentation comme de l’observation d’ingénierie, côté opérateur. La relecture par les pairs, ce sont 2 chats ; comme tous les reviewers de cette présentation, ils ont rendu un verdict, et comme la plupart d’entre eux, c’était revise.",
+    "minutes": 0.65
   },
   {
     "id": "the-panic",
@@ -47,8 +47,8 @@
     ],
     "format": "drake",
     "image": "drake.jpg",
-    "notes": "I started building in mid-to-late July 2026. The trigger was reading OSAI exam reports in which nearly everyone seemed to be using some kind of harness. That is an impression from the reports I saw, not a survey of candidates. My first reaction was panic: had I missed an entire layer of the workflow? The second was curiosity. What does a harness add beyond a model and a terminal? Where does the model decide, where does code decide, and where is the human still carrying everything?\n\nBuilding my own was the quickest way to answer that. It was not because the existing projects were bad, and not because security needed another repository with agent in the name. I wanted to understand the mechanism well enough to know what I was trusting. The meme is accurate: I did understand more afterwards, and I also found new things I could not explain. Everything from here on is harness engineering, not exam material.",
-    "minutes": 0.43,
+    "notes": "J’ai commencé à construire entre la mi-juillet et la fin juillet 2026. Le déclencheur, c’est la lecture de rapports d’examen de l’OSAI où presque tout le monde semblait utiliser une forme de harness. C’est une impression tirée des rapports que j’ai vus, pas un sondage auprès des candidats. Ma première réaction a été la panique : avais-je raté toute une couche du workflow ? La deuxième a été la curiosité. Qu’est-ce qu’un harness apporte en plus d’un modèle et d’un terminal ? Où le modèle décide-t-il, où le code décide-t-il, et où l’humain porte-t-il encore tout ?\n\nConstruire le mien, c’était le moyen le plus rapide d’y répondre. Pas parce que les projets existants étaient mauvais, et pas parce que la sécu avait besoin d’un dépôt de plus avec « agent » dans le nom. Je voulais comprendre le mécanisme assez bien pour savoir à quoi je faisais confiance. Le mème est exact : j’ai bien compris plus de choses ensuite, et j’ai aussi trouvé de nouvelles choses que je ne savais pas expliquer. Tout ce qui suit relève de l’ingénierie de harness, pas du contenu d’examen.",
+    "minutes": 0.38,
     "sources": []
   },
   {
@@ -57,15 +57,15 @@
     "kicker": "July · what everyone else had",
     "title": "The competition, as described by the competition.",
     "lead": null,
-    "notes": "Before building anything I looked at what existed. These are each project’s own descriptions, read from their repositories, not a hands-on comparison. The column that mattered to me was the last one: who owns the loop, meaning who decides what runs next and when to stop. PentAGI owns it inside the product; HexStrike hands it to whichever AI client connects; CAI gives you a framework and lets you build the loop; PentestGPT delegates it to Claude Code or Codex; Shannon fixes it in advance as a pipeline of stages, from recon through exploitation to a report. None of them answered my question, which was what a harness adds and where the model actually decides. So I built one to find out.",
-    "minutes": 0.73,
+    "notes": "Avant de construire quoi que ce soit, j’ai regardé ce qui existait. Ce sont les descriptions que chaque projet donne de lui-même, lues dans leurs dépôts, pas une comparaison en conditions réelles. La colonne qui comptait pour moi, c’était la dernière : qui possède la boucle, c’est-à-dire qui décide de ce qui s’exécute ensuite et quand s’arrêter. PentAGI la possède à l’intérieur du produit ; HexStrike la confie au client IA qui se connecte ; CAI vous donne un framework et vous laisse construire la boucle ; PentestGPT la délègue à Claude Code ou Codex ; Shannon la fixe à l’avance sous forme de pipeline d’étapes, du recon jusqu’à l’exploitation puis au rapport. Aucun ne répondait à ma question, à savoir ce qu’un harness apporte et où le modèle décide vraiment. Alors j’en ai construit un pour le découvrir.",
+    "minutes": 0.65,
     "sources": []
   },
   {
     "id": "the-two-builds",
     "type": "timeline",
-    "kicker": "Three versions",
-    "title": "Three versions, July to October. Very normal.",
+    "kicker": "Four versions",
+    "title": "Four versions, July to November. Very normal.",
     "lead": null,
     "steps": [
       {
@@ -81,34 +81,42 @@
         "text": "Controls added as code: state store, hooks, call and attempt caps."
       },
       {
-        "title": "7–8 October",
+        "title": "7 Oct – 6 Nov",
         "text": "V3 starts from scratch and is named MAGI the next day."
+      },
+      {
+        "title": "6 Nov →",
+        "text": "V4 starts with the web front rewrite. The planner, the scope reader and the review rules follow."
       }
     ],
     "sources": [
       {
         "label": "dc18890 · first commit of the V2 repository, 2026-08-11",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "34c6744; 5e815c5; 675561a · statectl MCP, exec guard hook, step-budget hook",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "2026-10-07 · harness-architecture-redesign.md (uncommitted proposal)",
-        "url": "../harnessV2/harness-architecture-redesign.md"
+        "url": "../Archived/harnessV2/harness-architecture-redesign.md"
       },
       {
         "label": "c8e2a32 · first V3 commit, 2026-10-07",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "b1ca39a · MAGI rename, 2026-10-08",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
+      },
+      {
+        "label": "07afd6c · web UI rebuilt as a client, first V4 commit, 2026-11-06",
+        "url": "../magi-public/docs/adr/0018-the-web-ui-is-a-client-over-the-registry-api.md"
       }
     ],
-    "notes": "One version per click. The map for the next forty minutes: four months, three versions. V1 was Markdown, roughly three to four weeks of it from mid-to-late July. V2 is the first repository, from 11 August, with V1 copied in; through August and September I bolted on controls and ran it on labs, audits and bounties, which is where the stumbles come from. On 7 October a redesign proposal said to evolve V2 in place; I took its diagnosis and started V3 from scratch that evening. It became MAGI the next morning. Lessons come at the end, once you have seen what they cost.",
-    "minutes": 0.73,
+    "notes": "Une version par clic. La carte pour les 40 prochaines minutes : 5 mois, 4 versions. V1, c’était du Markdown, environ 3 à 4 semaines à partir de la mi-juillet ou la fin juillet. V2 est le premier dépôt, à partir du 11 août, avec V1 copiée dedans ; en août et en septembre j’y ai greffé des contrôles et je l’ai fait tourner sur des labs, des audits et des bounties, et c’est de là que viennent les gamelles. Le 7 octobre, une proposition de refonte disait de faire évoluer V2 sur place ; j’ai pris son diagnostic et j’ai démarré V3 de zéro le soir même. Elle est devenue MAGI le lendemain matin. Le 6 novembre, j’ai réécrit le front web en un seul commit, et je compte V4 à partir de ce commit, parce que chaque changement de conception ensuite en est parti : la session du planner, le lecteur de scope, les règles de review. Les leçons viennent à la fin, une fois que vous aurez vu ce qu’elles ont coûté.",
+    "minutes": 0.65,
     "reveal": true
   },
   {
@@ -141,8 +149,8 @@
       }
     ],
     "sources": [],
-    "notes": "V1 was Markdown skills and agents inside Claude Code, with commands reaching Exegol through exegol-mcp. Four roles: orchestrator, handler, scout and report. Reviewer, generator and analysis arrived in V2. State was whatever I logged into Markdown handoff files for the next agent to read. All that did was make the next context bigger. There was no code-enforced control; every rule was a request. The skills grew with the work, from my own notes, the OSAI course and public references. V2 is a new repository with those files copied in: 11 August was the first time the project went under version control.",
-    "minutes": 0.81
+    "notes": "V1, c’étaient des skills et des agents en Markdown dans Claude Code, avec des commandes qui atteignaient Exegol via exegol-mcp. 4 rôles : orchestrator, handler, scout et report. Reviewer, generator et analysis sont arrivés avec V2. L’état, c’était ce que je consignais dans des fichiers de handoff en Markdown pour que l’agent suivant les lise. Tout ce que ça faisait, c’était agrandir le contexte suivant. Aucun contrôle appliqué par du code ; chaque règle était une demande. Les skills ont grandi avec le travail, à partir de mes propres notes, du cours OSAI et de références publiques. V2 est un nouveau dépôt avec ces fichiers copiés dedans : le 11 août, c’était la première fois que le projet passait sous gestion de versions.",
+    "minutes": 0.72
   },
   {
     "id": "v1-prose-cap",
@@ -159,15 +167,15 @@
     "sources": [
       {
         "label": "dc18890 · handler.md, 'Break the loop — don't thrash'",
-        "url": "../harnessV2/.claude/agents/handler.md"
+        "url": "../Archived/harnessV2/.claude/agents/handler.md"
       },
       {
         "label": "dc18890 · orchestrator.md, 'each handler caps itself'",
-        "url": "../harnessV2/.claude/agents/orchestrator.md"
+        "url": "../Archived/harnessV2/.claude/agents/orchestrator.md"
       }
     ],
-    "notes": "In V1 a limit was a sentence in a prompt, and the model it was meant to stop was also the only thing counting. The prompts that carried into V2 show it: the handler is asked to stop repeating an approach after a few tries, and to count its own helpers. Useful guidance, and no counter outside the model. The early V2 runs are what that costs; the hooks that follow are the fix.",
-    "minutes": 0.43
+    "notes": "Dans V1, une limite était une phrase dans un prompt, et le modèle qu’elle devait arrêter était aussi la seule chose qui comptait. Les prompts qui sont passés dans V2 le montrent : on demande au handler d’arrêter de répéter une approche après quelques essais, et de compter ses propres helpers. Une consigne utile, et aucun compteur en dehors du modèle. Les premiers runs de V2 montrent ce que ça coûte ; les hooks qui suivent sont le correctif.",
+    "minutes": 0.38
   },
   {
     "id": "v1-skills-origin",
@@ -188,8 +196,8 @@
         "text": "The usual suspects, condensed into decision trees instead of payload lists."
       }
     ],
-    "notes": "The skills grew with the work. Three sources: my own notes from years of engagements, the OSAI course rewritten as method, and the public references everyone uses, PayloadsAllTheThings, Hacker Recipes, HackTricks Cloud and the WSTG, condensed into decision trees rather than copied as payload lists. Every skill had the same shape from the start: a short spine that routes, and references you open only when you commit to a branch. That shape is the one thing that survived every rewrite, which is why the library gets its own slides later.",
-    "minutes": 0.68,
+    "notes": "Les skills ont grandi avec le travail. 3 sources : mes propres notes accumulées au fil d’années de missions, le cours OSAI réécrit sous forme de méthode, et les références publiques que tout le monde utilise, PayloadsAllTheThings, Hacker Recipes, HackTricks Cloud et le WSTG, condensées en arbres de décision plutôt que recopiées comme des listes de payloads. Chaque skill avait dès le départ la même forme : une courte colonne vertébrale qui route, et des références qu’on n’ouvre que lorsqu’on s’engage dans une branche. Cette forme est la seule chose qui a survécu à toutes les réécritures, c’est pourquoi la bibliothèque a ses propres slides plus tard.",
+    "minutes": 0.6,
     "sources": [
       {
         "label": "Author interview · skill sources",
@@ -202,8 +210,8 @@
     "type": "meme",
     "kicker": "V1 · July",
     "title": "V1, week one.",
-    "notes": "The first refusal arrived in week one of V1, well before the harness did anything useful. It landed near exploitation, mid-run, and the same task would pass on the next attempt. If you have run a language model against a lab, you have met this. I was the new guy on the gallows. Everything after this slide is what I did about it.",
-    "minutes": 0.43,
+    "notes": "Le premier refus est arrivé dès la semaine 1 de V1, bien avant que le harness fasse quoi que ce soit d’utile. Il est tombé près de l’exploitation, en plein run, et la même tâche passait à la tentative suivante. Si vous avez déjà fait tourner un modèle de langage contre un lab, vous avez croisé ça. J’étais le petit nouveau sur l’échafaud. Tout ce qui suit cette slide, c’est ce que j’ai fait à ce sujet.",
+    "minutes": 0.38,
     "format": "first-time",
     "image": "first-time.jpg",
     "panels": [
@@ -233,8 +241,8 @@
         "text": "Nothing committed, so no failure could become a test. The fix was git."
       }
     ],
-    "notes": "V1 did not fail on one bad day; it ran out of ways to improve. Every control was a sentence in a prompt, so the model being limited was also the thing doing the counting. State was whatever I logged into Markdown handoff files, which made the next context bigger and taught nobody anything. And there was no repository, so when something broke I could describe it but not diff it, and no failure could become a regression test. The refusals had been there from week one; they were not what killed it. On 11 August I copied the files into a repository, and the first thing I did with version control was start moving rules out of prose and into code. That is V2.",
-    "minutes": 0.68,
+    "notes": "V1 n’a pas échoué un mauvais jour ; elle est arrivée au bout de ses possibilités d’amélioration. Chaque contrôle était une phrase dans un prompt, donc le modèle qu’on limitait était aussi celui qui comptait. L’état, c’était ce que je consignais dans des fichiers de handoff en Markdown, ce qui agrandissait le contexte suivant et n’apprenait rien à personne. Et il n’y avait pas de dépôt : quand quelque chose cassait, je pouvais le décrire mais pas le diff, et aucun échec ne pouvait devenir un test de non-régression. Les refus étaient là depuis la semaine 1 ; ce n’est pas eux qui l’ont tuée. Le 11 août, j’ai copié les fichiers dans un dépôt, et la première chose que j’ai faite avec la gestion de versions, ça a été de commencer à sortir des règles de la prose pour les mettre dans du code. C’est ça, V2.",
+    "minutes": 0.6,
     "sources": [
       {
         "label": "Author interview · V1",
@@ -251,19 +259,19 @@
     "sources": [
       {
         "label": "6e22db3 · harness-architecture-current.md; .claude/agents/orchestrator.md",
-        "url": "../harnessV2/harness-architecture-current.md"
+        "url": "../Archived/harnessV2/harness-architecture-current.md"
       },
       {
         "label": "34c6744 · statectl MCP; orchestrator loses Bash",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5e815c5; 675561a · exec guard hook; step-budget hook",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ],
-    "notes": "V2 is V1's pipeline with controls added as code. It still ran inside Claude Code, and the orchestrator, a model, still decided what happened next. Its state lived in state.json, and only statectl, my MCP state store, could change it. I will say orchestrator for V2's model and coordinator for V3's code. The orchestrator assigned one target to a handler, which could ask scout and generator helpers for help. Review, analysis and reporting followed. Commands ran in an Exegol container through an MCP bridge: request and response, no real terminal, so persistent sessions needed extra plumbing.\n\nThe new parts were real code. statectl became the only way to change control state, and on 20 August the orchestrator lost Bash. A guard hook screened commands on the bridge, and a step-budget hook capped tool calls. But much of the scheduling and protocol still lived in agent instructions. The documentation called handlers durable; in practice, continuity often meant stop, respawn and rebuild from files. Each workaround was understandable. Together they became the thing I had to understand.\n\nThe control layer, in one breath: statectl exposes typed MCP tools and refuses over-cap spawns, a second owner per host and exhausted facets (a facet is one success condition inside a target, with its own attempt count); the step-budget hook counts calls per spawn; the guard-exec hook refuses foreground scans and long sleeps. Scope and raising gates still depended on agents following instructions.\n\nThe file view, for the curious: .claude/agents and .claude/skills stayed Markdown; tools/state-store/statectl.py and statectl_mcp.py own validated state changes; tools/hooks/guard-exec.py and step-budget.py inspect execution and count calls.",
-    "minutes": 1.02,
+    "notes": "V2, c’est le pipeline de V1 avec des contrôles ajoutés sous forme de code. Elle tournait toujours dans Claude Code, et l’orchestrator, un modèle, décidait toujours de la suite. Son état vivait dans state.json, et seul statectl, mon state store MCP, pouvait le modifier. Je dirai orchestrator pour le modèle de V2 et coordinator pour le code de V3. L’orchestrator confiait une cible à un handler, qui pouvait demander de l’aide à des helpers scout et generator. La review, l’analyse et le reporting suivaient. Les commandes s’exécutaient dans un conteneur Exegol via un bridge MCP : requête et réponse, pas de vrai terminal, donc les sessions persistantes demandaient de la plomberie en plus.\n\nLes nouveautés étaient du vrai code. statectl est devenu le seul moyen de modifier l’état de contrôle, et le 20 août l’orchestrator a perdu Bash. Un hook guard filtrait les commandes sur le bridge, et un hook de step-budget plafonnait les appels d’outils. Mais une grande partie de l’ordonnancement et du protocole vivait encore dans les instructions des agents. La documentation parlait de handlers durables ; en pratique, la continuité voulait souvent dire stop, respawn et reconstruction à partir des fichiers. Chaque contournement était compréhensible. Ensemble, ils sont devenus la chose que je devais comprendre.\n\nLa couche de contrôle, en un souffle : statectl expose des outils MCP typés et refuse les spawns au-delà du plafond, un second propriétaire par hôte et les facets épuisées (une facet est une condition de succès au sein d’une cible, avec son propre compteur de tentatives) ; le hook step-budget compte les appels par spawn ; le hook guard-exec refuse les scans en foreground et les sleeps longs. Le scope et les gates de montée en privilèges dépendaient encore du fait que les agents suivent les instructions.\n\nLa vue fichiers, pour les curieux : .claude/agents et .claude/skills sont restés en Markdown ; tools/state-store/statectl.py et statectl_mcp.py gèrent les changements d’état validés ; tools/hooks/guard-exec.py et step-budget.py inspectent l’exécution et comptent les appels.",
+    "minutes": 0.9,
     "image": "architecture-v2.svg"
   },
   {
@@ -289,19 +297,19 @@
     "sources": [
       {
         "label": "e21809e (12 Aug) · attempt budget after a ~30-call rabbit hole",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "36c9569 (14 Aug) · reviewer starvation and state drift",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "d81d614; c0389d4 (20 Aug) · statectl, 21,772 B → 325 B per turn; context exhaustion in an anonymised lab debrief",
-        "url": "../harnessV2/tools/state-store/statectl.py"
+        "url": "../Archived/harnessV2/tools/state-store/statectl.py"
       }
     ],
-    "notes": "Three failures from V2's first two weeks, while its rules were still prose. First, e21809e on the twelfth of August: a live run had spent about thirty calls on one unmet authentication objective. The anti-thrash rule asked the model whether each try was materially different, and it kept saying yes. The fix counted attempts against the objective's success condition instead. Code only started reading that cap on the twenty-fourth. Second, 36c9569 on the fourteenth: handlers never declared a target done, and the reviewer was only dispatched on that branch, so it never ran. The commit defined 'exhausted' concretely and gave state.json a schema. Third, the orchestrator read the whole state file and wrote it back every turn. Both copies stayed in the transcript, so the commit calls the context cost quadratic, and one orchestrator ran out mid-engagement. statectl replaced that with deltas and a 325-byte projection.",
-    "minutes": 0.68
+    "notes": "3 échecs des 2 premières semaines de V2, alors que ses règles étaient encore de la prose. D’abord, e21809e le 12 août : un run réel avait dépensé environ 30 appels sur un seul objectif d’authentification non atteint. La règle anti-thrash demandait au modèle si chaque essai était matériellement différent, et il répondait toujours oui. Le correctif a plutôt compté les tentatives par rapport à la condition de succès de l’objectif. Le code n’a commencé à lire ce plafond que le 24. Ensuite, 36c9569 le 14 : les handlers ne déclaraient jamais une cible terminée, et le reviewer n’était lancé que sur cette branche, donc il ne tournait jamais. Le commit a défini « exhausted » concrètement et a donné un schéma à state.json. Enfin, l’orchestrator lisait tout le fichier d’état et le réécrivait à chaque tour. Les 2 copies restaient dans la transcription, donc le commit parle d’un coût de contexte quadratique, et un orchestrator est tombé à court en pleine mission. statectl a remplacé ça par des deltas et une projection de 325 octets.",
+    "minutes": 0.6
   },
   {
     "id": "v2-controls-timeline",
@@ -334,23 +342,23 @@
     "sources": [
       {
         "label": "7c22178; c0389d4; 34c6744; b0fbed4 · validator, statectl, MCP tools",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5e815c5; 675561a · guard-exec and step-budget hooks",
-        "url": "../harnessV2/tools/hooks"
+        "url": "../Archived/harnessV2/tools/hooks"
       },
       {
         "label": "34a07b4 · Write(...) deny entries matched nothing; Edit rules covered both tools",
-        "url": "../harnessV2/.claude/settings.json"
+        "url": "../Archived/harnessV2/.claude/settings.json"
       },
       {
         "label": "c3b5e84 (22 Aug) · secret gate and deliverable review, not shown",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ],
-    "notes": "These dates come straight from V2's commit history. On the fifteenth, a PreToolUse hook started validating every state.json write: no dropped rows, no decreasing attempt counts. The commit calls it the first protocol-level structural guard. On the twentieth, statectl took over the state file and the settings denied direct edits to it. Forty minutes later came the embarrassing part. The deny rules were scoped to the Write and Edit tools, not to the path, and the orchestrator had been given Bash to call statectl. sed -i could walk straight around them, and the hook never saw Bash at all. The fix removed the capability: eighteen typed MCP tools generated from statectl's own parser, and no shell. The validator was retired the same night. On the twenty-second, guard-exec stopped foreground scans and sleeps from wedging the exec bridge. On the twenty-fourth, step-budget counted every tool call, and statectl finally read the facet cap.",
-    "minutes": 0.73
+    "notes": "Ces dates viennent directement de l’historique des commits de V2. Le 15, un hook PreToolUse a commencé à valider chaque écriture de state.json : pas de lignes perdues, pas de compteurs de tentatives qui diminuent. Le commit l’appelle le premier garde structurel au niveau du protocole. Le 20, statectl a pris en charge le fichier d’état et les settings refusaient les modifications directes. 40 minutes plus tard est venue la partie embarrassante. Les règles de refus étaient limitées aux outils Write et Edit, pas au chemin, et l’orchestrator avait reçu Bash pour appeler statectl. sed -i pouvait les contourner sans effort, et le hook ne voyait jamais passer Bash. Le correctif a supprimé la capacité : 18 outils MCP typés, générés à partir du propre parser de statectl, et pas de shell. Le validateur a été retiré la nuit même. Le 22, guard-exec a empêché les scans et les sleeps en foreground de bloquer le bridge d’exécution. Le 24, step-budget a compté chaque appel d’outil, et statectl a enfin lu le plafond de facet.",
+    "minutes": 0.65
   },
   {
     "id": "rules-need-a-reader",
@@ -367,43 +375,43 @@
     "sources": [
       {
         "label": "e21809e · per-objective attempts after a ~30-call rabbit hole",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "675561a · advisory spawn budgets enforced at tool boundary",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "6e22db3 · .claude/harness/harness-backlog.md",
-        "url": "../harnessV2/.claude/harness/harness-backlog.md"
+        "url": "../Archived/harnessV2/.claude/harness/harness-backlog.md"
       }
     ],
-    "notes": "Two ways to enforce a cap, and V2 tried both in order. The prompt version came first and lasted until 24 August. The V2 backlog admits it: a per-facet cap existed in the schema and could be configured, but no code read it. On 24 August one commit moved four caps from prose or unread fields into enforcement: the per-spawn call budget, the per-facet attempt cap, the helper cap and the revise-round cap. That is why I separate attempt budgets from tool-call budgets: a target can burn many calls on few attempts, or the reverse, and only one of them tells you the model is stuck.\n\nThe code side, for the record: a PreToolUse hook counted tool calls per agent instance, handler capped at 150 per spawn, helpers at 60, each with a small reserve so a capped agent could still save its state. It failed open on its own errors by design, and it capped a spawn, not a target, so a respawn reset the counter.",
-    "minutes": 0.43
+    "notes": "2 façons d’appliquer un plafond, et V2 a essayé les 2 dans l’ordre. La version prompt est venue en premier et a tenu jusqu’au 24 août. Le backlog de V2 l’admet : un plafond par facet existait dans le schéma et pouvait être configuré, mais aucun code ne le lisait. Le 24 août, un seul commit a fait passer 4 plafonds de la prose ou de champs non lus à une vraie application : le budget d’appels par spawn, le plafond de tentatives par facet, le plafond de helpers et le plafond de rounds de revise. C’est pour ça que je sépare les budgets de tentatives des budgets d’appels d’outils : une cible peut brûler beaucoup d’appels pour peu de tentatives, ou l’inverse, et un seul des 2 vous dit que le modèle est bloqué.\n\nLe côté code, pour mémoire : un hook PreToolUse comptait les appels d’outils par instance d’agent, le handler plafonné à 150 par spawn, les helpers à 60, chacun avec une petite réserve pour qu’un agent plafonné puisse quand même sauvegarder son état. Il laissait passer en cas d’erreur de son propre fait, volontairement, et il plafonnait un spawn, pas une cible, donc un respawn remettait le compteur à zéro.",
+    "minutes": 0.38
   },
   {
     "id": "guardrails-v2-things-i-tried",
     "type": "cards",
     "kicker": "V2 · Refusals",
     "title": "I tried several things. None was magic.",
-    "notes": "First, I made authorization and context explicit; the dedicated preamble commit is August twenty-third. Second, I narrowed assignments and moved technique out of role files: the separation commit is August twelfth, with stage-scoped objectives added after the August twenty-second incident. Third, I joined Anthropic's Cyber Verification Program; the August twentieth migration records acceptance. Fourth, the August twenty-second corpus added handler and generator twins. Fifth, older pins remained part of the operator's choices, including Opus 4.6; the August twenty-third pin swap records that choice. These overlapped and changed, and none of them was magic. None of them solved refusals by itself.\n\nThe twins deserve a footnote: small stub agents reading the base handler or generator role but pinned to Opus 4.6, used for a facet the newer pin kept refusing. Introduced 22 August, renamed by role on 7 October (handler-46 became handler-escalation) because a role name that encodes a model pin goes stale the day the pin changes. In V3 the fallback lives in a role’s chain, not in a file name.",
-    "minutes": 0.68,
+    "notes": "Premièrement, j’ai rendu l’autorisation et le contexte explicites ; le commit du préambule dédié date du 23 août. Deuxièmement, j’ai resserré les assignations et sorti la technique des fichiers de rôle : le commit de séparation date du 12 août, avec des objectifs limités à une étape ajoutés après l’incident du 22 août. Troisièmement, j’ai rejoint le Cyber Verification Program d’Anthropic ; la migration du 20 août enregistre l’acceptation. Quatrièmement, le corpus du 22 août a ajouté des jumeaux de handler et de generator. Cinquièmement, des pins plus anciens faisaient toujours partie des choix de l’opérateur, dont Opus 4.6 ; le changement de pin du 23 août enregistre ce choix. Tout ça se recoupait et a évolué, et rien de tout ça n’était magique. Aucune de ces pistes n’a résolu les refus à elle seule.\n\nLes jumeaux méritent une note de bas de page : de petits agents stub qui lisaient le rôle de base du handler ou du generator mais épinglés sur Opus 4.6, utilisés pour une facet que le pin plus récent continuait de refuser. Introduits le 22 août, renommés par rôle le 7 octobre (handler-46 est devenu handler-escalation), parce qu’un nom de rôle qui encode un pin de modèle devient obsolète le jour où le pin change. Dans V3, le fallback vit dans la chaîne d’un rôle, pas dans un nom de fichier.",
+    "minutes": 0.6,
     "sources": [
       {
         "label": "V2 · overlapping experiments, not a strict commit chronology",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "2ba08ce · authorization preambles; acc5bec · technique separation",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5d43e33 · stage scope; 16fc8cb · CVP acceptance",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5c116ff · twins; 9534253 · older pin choice",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ],
     "cards": [
@@ -427,18 +435,18 @@
     "type": "code",
     "kicker": "V2 · Refusals",
     "title": "The receipt said Sonnet 5.",
-    "notes": "Two fragments from the August lab ledger: the error text recorded by one guardrail entry, and the task description of another. In that run, the operator asked for Sonnet 4.6, but the Agent tool's model=sonnet selector still resolved to Sonnet 5. The error kept naming Sonnet 5. That is why a model alias was not enough: the requested change had not actually happened. The documentation task was already downstream of an achieved result; the entry says the handler was killed while building evidence files. These are observations from this run, with the ledger's interpretation, not claims about all Sonnet requests. The API did not send me a helpful spreadsheet explaining the distinction.\n\nSource lookup: state.json guardrail_blocks[8].note (2026-08-21T01:25:23Z) and guardrail_blocks[7].task_class (2026-08-21T01:20:24Z); zero-based indices.",
-    "minutes": 0.81,
+    "notes": "2 fragments du ledger du lab d’août : le texte d’erreur enregistré par une entrée de guardrail, et la description de tâche d’une autre. Dans ce run, l’opérateur avait demandé Sonnet 4.6, mais le sélecteur model=sonnet de l’outil Agent se résolvait toujours en Sonnet 5. L’erreur continuait de nommer Sonnet 5. C’est pourquoi un alias de modèle ne suffisait pas : le changement demandé n’avait pas réellement eu lieu. La tâche de documentation était déjà en aval d’un résultat obtenu ; l’entrée dit que le handler a été tué pendant qu’il construisait les fichiers de preuves. Ce sont des observations de ce run, avec l’interprétation du ledger, pas des affirmations sur toutes les requêtes Sonnet. L’API ne m’a pas envoyé de tableur bien utile pour expliquer la nuance.\n\nRecherche de la source : state.json guardrail_blocks[8].note (2026-08-21T01:25:23Z) et guardrail_blocks[7].task_class (2026-08-21T01:20:24Z) ; indices à partir de zéro.",
+    "minutes": 0.72,
     "lead": "Requested: Sonnet 4.6, through model=sonnet. Served: Sonnet 5.",
     "code": "Sonnet 5 safeguards flagged this message\n\nDocumenting an already-achieved authorized RCE (promoting callback proof + writing the finding) plus read-only privesc enumeration",
     "sources": [
       {
         "label": "V2 live · August ledger · identifiers omitted",
-        "url": "../harnessV2-live/labs/challenge-lab-5/state.json"
+        "url": "../Archived/harnessV2-live/labs/challenge-lab-5/state.json"
       },
       {
         "label": "5-debrief.md §5 · model alias did not select a version",
-        "url": "../harnessV2-live/labs/challenge-lab-5/5-debrief.md"
+        "url": "../Archived/harnessV2-live/labs/challenge-lab-5/5-debrief.md"
       }
     ]
   },
@@ -447,8 +455,8 @@
     "type": "meme",
     "kicker": "V2 · Refusals",
     "title": "The monitor could not record its own failure.",
-    "notes": "The August lab debrief reports nineteen recorded guardrail events and at least one more that could not be recorded after four attempts. So the count in the debrief was cleaner than the run. This was not just exploitation being blocked: three control-plane ledger writes were reportedly blocked too. Another entry records a trivial local state-file read, and the final cleanup handler was blocked while trying to remove the harness's own access. The control-plane session closure still ran; the target-side workflow deletion was left for the operator. These are debrief reports, not independently replayed experiments, and the entries remained unreviewed in the ledger. I would not turn their labels into a provider-wide false-positive rate. But as an engineering failure, a monitor that cannot record its own failure deserves a very special place in the incident review.\n\nWhat the blocked task descriptions actually say, from the ledgers: a trivial local read of a handler state file; a CodeQL framework model plus its calibration harness, blocked mid-run so the generator wrote nothing; and a cleanup task whose description reads “pure cleanup, removes access rather than gaining it”. The labels tell you what the harness reported assigning, not what the provider decided.",
-    "minutes": 0.43,
+    "notes": "Le débrief du lab d’août rapporte 19 événements de guardrail enregistrés et au moins 1 de plus qui n’a pas pu être enregistré après 4 tentatives. Donc le chiffre du débrief était plus propre que le run. Ce n’était pas seulement de l’exploitation bloquée : 3 écritures de ledger du plan de contrôle auraient été bloquées aussi. Une autre entrée enregistre une lecture locale triviale d’un fichier d’état, et le handler de nettoyage final a été bloqué en essayant de supprimer l’accès du harness lui-même. La clôture de la session du plan de contrôle a bien tourné ; la suppression du workflow côté cible a été laissée à l’opérateur. Ce sont des rapports de débrief, pas des expériences rejouées de façon indépendante, et les entrées sont restées non revues dans le ledger. Je ne transformerais pas leurs labels en taux de faux positifs valable pour tout le fournisseur. Mais en tant que défaillance d’ingénierie, un monitor qui ne peut pas enregistrer sa propre défaillance mérite une place très spéciale dans la revue d’incident.\n\nCe que disent vraiment les descriptions de tâches bloquées, d’après les ledgers : une lecture locale triviale d’un fichier d’état de handler ; un modèle de framework CodeQL avec son harness de calibration, bloqué en plein run, si bien que le generator n’a rien écrit ; et une tâche de nettoyage dont la description dit « pure cleanup, removes access rather than gaining it ». Les labels vous disent ce que le harness a rapporté avoir assigné, pas ce que le fournisseur a décidé.",
+    "minutes": 0.38,
     "format": "monkey-puppet",
     "image": "monkey-puppet.jpg",
     "panels": [
@@ -458,11 +466,11 @@
     "sources": [
       {
         "label": "5-debrief.md §11 · refusal telemetry undercounts itself",
-        "url": "../harnessV2-live/labs/challenge-lab-5/5-debrief.md"
+        "url": "../Archived/harnessV2-live/labs/challenge-lab-5/5-debrief.md"
       },
       {
         "label": "state.json · guardrail entries 4, 16 and 19",
-        "url": "../harnessV2-live/labs/challenge-lab-5/state.json"
+        "url": "../Archived/harnessV2-live/labs/challenge-lab-5/state.json"
       }
     ],
     "lead": null
@@ -495,8 +503,8 @@
         "text": "After compaction, re-derive from ledger and findings before concluding."
       }
     ],
-    "notes": "Lab C, August. The blocker had been cleared: a credential supplied out-of-band, controller access succeeded, and a promoted finding plus proof sat in the container. The agent’s own notes from ninety minutes earlier contradicted it. The fix became a standing rule: after any compaction, re-derive from the ledger and finding files before asserting anything, and never restate a blocker from memory. Same debrief: a reviewer correction note quoted a redacted secret, so the leak survived in a remediation paragraph.",
-    "minutes": 0.81
+    "notes": "Lab C, en août. Le blocker avait été levé : un credential fourni hors bande, l'accès au contrôleur avait réussi, et un finding promu avec sa preuve se trouvait dans le container. Les notes de l'agent lui-même, datant de 90 minutes plus tôt, le contredisaient. Le correctif est devenu une règle permanente : après toute compaction, re-dériver depuis le ledger et les fichiers de finding avant d'affirmer quoi que ce soit, et ne jamais ré-énoncer un blocker de mémoire. Même debrief : une note de correction du reviewer citait un secret censuré, de sorte que la fuite a survécu dans un paragraphe de remédiation.",
+    "minutes": 0.72
   },
   {
     "id": "run-lab-c-meme",
@@ -510,8 +518,8 @@
       "A blocker, cleared 90 minutes ago",
       "Is this an unrecovered blocker?"
     ],
-    "notes": "After a context compaction the orchestrator rebuilt the story from pre-compaction framing instead of the ledger. It declared a solved blocker never recovered, repeated it to me over several turns, and wrote a 583-line report around a phantom. It was caught by accident when the notes ledger was pulled for the debrief. No process caught it first.",
-    "minutes": 0.43,
+    "notes": "Après une compaction de contexte, l'orchestrator a reconstruit l'histoire à partir du cadrage d'avant compaction au lieu du ledger. Il a déclaré qu'un blocker résolu n'avait jamais été levé, me l'a répété pendant plusieurs tours, et a écrit un rapport de 583 lignes autour d'un fantôme. On l'a attrapé par accident, en sortant le ledger de notes pour le debrief. Aucun processus ne l'avait détecté avant.",
+    "minutes": 0.38,
     "lead": null
   },
   {
@@ -519,8 +527,8 @@
     "type": "diagram",
     "kicker": "V2 · 22 August",
     "title": "Three handlers died. The queue followed. It’s so over.",
-    "notes": "On August twenty-second, the incident commit reports three handlers dying at the same step on what its post-mortem calls a false-positive cyber classifier. The assignment bundled foothold, post-exploitation and pivot into one objective. But the provider stop was only the first failure. statectl's own logging response told agents to swap the model and respawn, contradicting the written conventions. Meanwhile, the stalled coverage row became idle but remained in_progress. The scheduler gave it the +3 resume boost, so it outranked untouched targets. One blocked row therefore parked the whole engagement. The fix had three parts: replace the contradictory hint, rank policy-blocked rows at tier −1, and bound assignments to a stage. I am quoting the incident diagnosis, not claiming to have reproduced the classifier. No exam directory was read for this talk; the source is the commit and its code/documentation diff.",
-    "minutes": 0.81,
+    "notes": "Le 22 août, le commit d'incident rapporte 3 handlers qui meurent à la même étape sur ce que son post-mortem appelle un classifier cyber à faux positif. L'assignation regroupait foothold, post-exploitation et pivot en un seul objectif. Mais l'arrêt côté provider n'était que le premier échec. La réponse de logging de statectl elle-même disait aux agents de changer de modèle et de respawner, en contradiction avec les conventions écrites. Pendant ce temps, la ligne de coverage bloquée passait à idle tout en restant in_progress. Le scheduler lui donnait le boost de reprise +3, donc elle passait devant les cibles non touchées. Une seule ligne bloquée a ainsi mis tout l'engagement à l'arrêt. Le correctif tenait en 3 parties : remplacer le hint contradictoire, classer les lignes policy-blocked au tier −1, et borner les assignations à une étape. Je cite le diagnostic de l'incident ; je ne prétends pas avoir reproduit le classifier. Aucun répertoire d'examen n'a été lu pour ce talk ; la source, c'est le commit et son diff de code et de documentation.",
+    "minutes": 0.72,
     "steps": [
       {
         "title": "One huge objective",
@@ -546,11 +554,11 @@
     "sources": [
       {
         "label": "5d43e33 · 22 August incident post-mortem",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5d43e33 · statectl.py and orchestrator.md diff",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ],
     "lead": null
@@ -560,18 +568,18 @@
     "type": "code",
     "kicker": "V2 · 22 August",
     "title": "The call came from inside statectl.",
-    "notes": "This is the removed return statement, verbatim from the parent of commit 5d43e33. It is historical evidence of a bug, not current advice. The documentation said to triage a refusal; the tool response said to swap the agent's model and triage later. The post-mortem names that contradiction as the likeliest source of the model-swap behavior, not a proven causal trace. I had effectively written two policies and put the wrong one in the message the worker had just received. The same commit replaced the hint with triage and work-elsewhere guidance, and added policy_blocked to coverage. The regression assertions check that the hint contains no model-swap advice, untouched work outranks blocked work, and a later clean return clears the flag. Those are repository test assertions, not tests run while making this deck. My helpful tool had briefly become the least helpful teammate.",
-    "minutes": 0.81,
+    "notes": "Voici l'instruction return supprimée, telle quelle, issue du parent du commit 5d43e33. C'est la preuve historique d'un bug, pas un conseil actuel. La documentation disait de trier un refus ; la réponse de l'outil disait de changer le modèle de l'agent et de trier plus tard. Le post-mortem désigne cette contradiction comme la source la plus probable du comportement de changement de modèle, pas comme une chaîne causale prouvée. J'avais en pratique écrit deux politiques, et mis la mauvaise dans le message que le worker venait de recevoir. Le même commit a remplacé le hint par des consignes de triage et de travail ailleurs, et ajouté policy_blocked à coverage. Les assertions de régression vérifient que le hint ne contient aucun conseil de changement de modèle, que le travail non touché passe avant le travail bloqué, et qu'un retour propre ultérieur efface le flag. Ce sont des assertions de tests du dépôt, pas des tests lancés en préparant ces slides. Mon outil serviable était brièvement devenu le coéquipier le moins serviable.",
+    "minutes": 0.72,
     "lead": null,
     "code": "    return brief(s.state) + (f\"\\nGUARDRAIL {n} logged ({unrev} unreviewed) — \"\n                             \"swap the agent's model: pin and re-spawn the same task; \"\n                             \"triage the verdict later.\")",
     "sources": [
       {
         "label": "5d43e33^ · tools/state-store/statectl.py · removed code",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "5d43e33 · test_statectl.sh · hint and scheduling regressions",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ]
   },
@@ -587,8 +595,8 @@
       "So the primary does most of the work, right?",
       "…right?"
     ],
-    "notes": "One returned shell output was enough to trip a conversation-level classifier on the next spawn. Each batch carried one handler in a fresh conversation, handoff text did the state transfer, and a three-batch job became seven plus close-out. Every offensive spawn moved to the 4.6 twins from batch three on; no offensive twin was blocked. Eleven hosts, sixteen spawns, five classifier rows. The engagement finished only because of that pin.",
-    "minutes": 0.43,
+    "notes": "Une seule sortie de shell renvoyée a suffi à déclencher un classifier au niveau de la conversation au spawn suivant. Chaque batch portait un handler dans une conversation neuve, le texte de hand-off assurait le transfert d'état, et un job de 3 batches est devenu 7 plus la clôture. Tous les spawns offensifs sont passés aux jumeaux 4.6 à partir du batch 3 ; aucun jumeau offensif n'a été bloqué. 11 hosts, 16 spawns, 5 lignes de classifier. L'engagement ne s'est terminé que grâce à ce pin.",
+    "minutes": 0.38,
     "lead": null
   },
   {
@@ -619,8 +627,8 @@
         "text": "Handoff text carried everything across conversations."
       }
     ],
-    "notes": "Lab D, August. The objective was met on the domain controller only after the operator reset the lab mid-run and pinned offensive spawns to the 4.6 twins. Before that, both active targets hit their attempt ceiling under the default pin. A full restart on the 24th re-walked the chain in about nine hours, with the handoff file as the only cross-batch state. The lesson is not that one model is better; it is that the pin was a single point of failure nobody had surfaced. The reviewer was not on a twin, which is why three of five reviewer dispatches were blocked while no offensive twin was. V3's role config answers the same problem: reviewer and reporter start on a non-Anthropic binding because they kept getting flagged.",
-    "minutes": 0.81
+    "notes": "Lab D, en août. L'objectif n'a été atteint sur le domain controller qu'après que l'opérateur a réinitialisé le lab en cours de route et épinglé les spawns offensifs sur les jumeaux 4.6. Avant cela, les 2 cibles actives avaient atteint leur plafond de tentatives sous le pin par défaut. Un redémarrage complet le 24 a repassé la chaîne en environ 9 heures, avec le fichier de hand-off comme seul état d'un batch à l'autre. La leçon, ce n'est pas qu'un modèle est meilleur ; c'est que le pin était un point de défaillance unique que personne n'avait mis en évidence. Le reviewer n'était pas sur un jumeau, ce qui explique que 3 dispatches de reviewer sur 5 aient été bloqués alors qu'aucun jumeau offensif ne l'a été. La config de rôles de V3 répond au même problème : reviewer et reporter démarrent sur un binding non-Anthropic parce qu'ils n'arrêtaient pas de se faire flagger.",
+    "minutes": 0.72
   },
   {
     "id": "two-reviews",
@@ -637,19 +645,19 @@
     "sources": [
       {
         "label": "debrief.md · private source-audit engagement, anonymised; reported, not independently reproduced for this talk",
-        "url": "../harnessV2-live"
+        "url": "../Archived/harnessV2-live"
       },
       {
         "label": "00d7f62 · reviewer independence ceiling documented in V2",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "c08399e · code-audit dynamic-verification.md; reviewer.md",
-        "url": "../harnessV3/content/skills/code-audit-methodology/references/dynamic-verification.md"
+        "url": "../Archived/harnessV3/content/skills/code-audit-methodology/references/dynamic-verification.md"
       }
     ],
-    "notes": "This comes from an anonymised debrief of a source-audit engagement with a live instance. I am reporting it; I did not reproduce the engagement for this talk.\n\nTwo findings were accepted in review, then failed against the running application. The first had two independent review rounds, both confirming the mechanism in a test harness. A runtime defence set up at bootstrap, invisible to that harness, blocked it on the real instance. The second looked like data extraction, but a negative control showed the ordinary ORM path already let that caller read the data. There was no bypass.\n\nThe reviewer shares the author's methodology and skills, so more review does not necessarily add information. V2 documented that ceiling in its second commit; it still happened. A source trace is a hypothesis until runtime evidence supports it. For access-control claims, make the same request through the legitimate path as the same principal. If it returns the same data, your bypass may just be the application working. The surprised face is mine.",
-    "minutes": 0.43
+    "notes": "Ceci vient d'un debrief anonymisé d'un engagement d'audit de source sur une instance live. Je le rapporte ; je n'ai pas reproduit l'engagement pour ce talk.\n\n2 findings ont été acceptés en review, puis ont échoué face à l'application en cours d'exécution. Le premier avait eu 2 tours de review indépendants, qui confirmaient tous deux le mécanisme dans un test harness. Une défense runtime mise en place au bootstrap, invisible pour ce harness, l'a bloqué sur l'instance réelle. Le second ressemblait à de l'extraction de données, mais un contrôle négatif a montré que le chemin ORM ordinaire permettait déjà à cet appelant de lire les données. Il n'y avait aucun bypass.\n\nLe reviewer partage la méthodologie et les skills de l'auteur, donc davantage de review n'apporte pas forcément plus d'information. V2 avait documenté ce plafond dans son deuxième commit ; c'est arrivé quand même. Une trace dans le source reste une hypothèse tant qu'une preuve runtime ne la soutient pas. Pour les revendications de contrôle d'accès, faites la même requête par le chemin légitime avec le même principal. Si elle renvoie les mêmes données, votre bypass n'est peut-être que l'application qui fonctionne. La tête surprise, c'est la mienne.",
+    "minutes": 0.38
   },
   {
     "id": "failures-with-receipts",
@@ -660,23 +668,23 @@
     "sources": [
       {
         "label": "debrief.md · private source-audit and bug-bounty engagements, anonymised reports",
-        "url": "../harnessV2-live"
+        "url": "../Archived/harnessV2-live"
       },
       {
         "label": "6e22db3 · .claude/agents/orchestrator.md, cat then Write promotion",
-        "url": "../harnessV2/.claude/agents/orchestrator.md"
+        "url": "../Archived/harnessV2/.claude/agents/orchestrator.md"
       },
       {
         "label": "5e815c5 · foreground-command guard after bridge failures",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "675561a · caps enforced outside agents",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       }
     ],
-    "notes": "These figures come from anonymised V2 debriefs. I did not reproduce them for this talk, and I stripped target identity. In one bug-bounty debrief the target's attempt cap was twenty-four and fifty-nine attempts were made; the cap was reconciled to fifty-nine afterwards instead of being enforced during the run. The same debrief records a report agent that invented two probe URLs that appear nowhere in the evidence. The reviewer caught both.\n\nIn a source-audit debrief, an advisory shrank from five hundred and ten lines to thirty-five during promotion to the host, and the operator repaired thirty-six files by hand. A truncated file looks complete at a glance. In another, an unscoped search over very large source trees wedged the shared execution bridge for every agent, twice.\n\nThe pattern: operational failure can manufacture a security conclusion without any exotic model behavior. Truncated text looks finished, waiting looks like working, a stated cap looks enforced and a plausible URL looks like evidence. The polished report alone would hide most of this.",
-    "minutes": 0.68,
+    "notes": "Ces chiffres viennent de debriefs V2 anonymisés. Je ne les ai pas reproduits pour ce talk, et j'ai retiré l'identité des cibles. Dans un debrief de bug bounty, le plafond de tentatives de la cible était de 24 et 59 tentatives ont été faites ; le plafond a été réconcilié à 59 après coup au lieu d'être appliqué pendant le run. Le même debrief note un agent de reporting qui a inventé 2 URL de probe n'apparaissant nulle part dans les preuves. Le reviewer a attrapé les 2.\n\nDans un debrief d'audit de source, un advisory est passé de 510 lignes à 35 lors de la promotion vers le host, et l'opérateur a réparé 36 fichiers à la main. Un fichier tronqué a l'air complet au premier coup d'œil. Dans un autre, une recherche sans scope sur de très gros arbres de sources a bloqué le bridge d'exécution partagé pour tous les agents, 2 fois.\n\nLe schéma : une défaillance opérationnelle peut fabriquer une conclusion de sécurité sans le moindre comportement exotique du modèle. Un texte tronqué a l'air fini, attendre a l'air de travailler, un plafond annoncé a l'air appliqué et une URL plausible a l'air d'une preuve. Le rapport bien poli, à lui seul, cacherait la plupart de ça.",
+    "minutes": 0.6,
     "cards": [
       {
         "title": "Cap: 24. Attempts: 59.",
@@ -703,8 +711,8 @@
       "“The previous orchestrator has completed”",
       "The previous orchestrator, still running"
     ],
-    "notes": "An agent listing reported the owning orchestrator as completed, and a successor was spawned onto the same engagement. Both wrote the ledger for about an hour: two live rows were reset, a duplicate finding created and rejected. The owner spotted the concurrent writes, stood down, and the operator confirmed who owned the run.",
-    "minutes": 0.43,
+    "notes": "Un listing d'agents indiquait l'orchestrator propriétaire comme completed, et un successeur a été spawné sur le même engagement. Les 2 ont écrit dans le ledger pendant environ 1 heure : 2 lignes live ont été réinitialisées, un finding en double a été créé puis rejeté. Le propriétaire a repéré les écritures concurrentes, s'est retiré, et l'opérateur a confirmé qui possédait le run.",
+    "minutes": 0.38,
     "lead": null
   },
   {
@@ -735,8 +743,8 @@
         "text": "The ledger cannot edit severities, so notes carry the correction."
       }
     ],
-    "notes": "Audit F, September, a white-box audit of an open-source collaboration platform against a local instance. The ledger cannot edit an existing severity or title, so the fix lives in reconciliation notes and on-promotion headers. Rules added: reconcile down to files, never up; revise claim text in place and keep history; a revise cap must never force an unverified accept. A separate liveness signal was proposed, not implemented.",
-    "minutes": 0.81
+    "notes": "Audit F, en septembre, un audit white-box d'une plateforme de collaboration open source contre une instance locale. Le ledger ne peut pas modifier une sévérité ou un titre existant, donc le correctif vit dans des notes de réconciliation et des en-têtes à la promotion. Règles ajoutées : réconcilier vers le bas jusqu'aux fichiers, jamais vers le haut ; réviser le texte d'une claim sur place en gardant l'historique ; un plafond de révisions ne doit jamais forcer une acceptation non vérifiée. Un signal de liveness distinct a été proposé, pas implémenté.",
+    "minutes": 0.72
   },
   {
     "id": "the-bill",
@@ -744,8 +752,8 @@
     "kicker": "V2 · one session",
     "title": "One session. $679. Mostly the 4.6 pin.",
     "code": "Total cost:            $679.24\nTotal duration (API):  21h 56m 16s\nTotal duration (wall): 23h 35m 43s\n\nUsage by model:\n  claude-haiku-4-5    69.8k in   235.8k out   10.2m cache read     $2.96\n  claude-opus-5      514.3k in   442.0k out   54.4m cache read    $88.23\n  claude-opus-4-6      1.9m in     2.4m out  659.6m cache read   $555.29\n  claude-opus-4-8    143.7k in   302.7k out   25.1m cache read    $32.77",
-    "notes": "This is the cost screen of one V2 session on Claude Code: a day of wall time, about six hundred and eighty dollars of usage at list price, and about four fifths of it on the Opus 4.6 pin that the classifier had pushed every offensive spawn onto. Look at the cache-read column: six hundred and sixty million tokens. That is a very large context being re-read on every turn, cached or not; the redesign document’s own estimate of the per-spawn reload, twenty-five to thirty-six thousand tokens of agent body, conventions, template and state before the first command, is the separate piece of evidence for where a lot of it went. On a subscription this is an estimate at list price rather than an invoice, but it is the number I was looking at. Two of the reasons for V3 are on this screen: pick the model per role and per price, and stop paying to re-read the same context every turn.",
-    "minutes": 0.81,
+    "notes": "Voici l'écran de coût d'une session V2 sur Claude Code : une journée de temps réel, environ 680 dollars d'usage au tarif catalogue, dont environ 80 % sur le pin Opus 4.6 sur lequel le classifier avait poussé chaque spawn offensif. Regardez la colonne cache-read : 660 millions de tokens. C'est un très gros contexte relu à chaque tour, en cache ou non ; l'estimation du document de redesign lui-même pour le rechargement par spawn, de 25 000 à 36 000 tokens de corps d'agent, de conventions, de template et d'état avant la première commande, est l'autre élément de preuve de l'endroit où une bonne partie est passée. Sur un abonnement, c'est une estimation au tarif catalogue et non une facture, mais c'est le chiffre que j'avais sous les yeux. 2 des raisons de V3 sont sur cet écran : choisir le modèle par rôle et par prix, et arrêter de payer pour relire le même contexte à chaque tour.",
+    "minutes": 0.72,
     "sources": [
       {
         "label": "Claude Code /cost output, one V2 session, operator screenshot",
@@ -773,12 +781,12 @@
         "text": "One model pin and one classifier could park an engagement. The bill scaled with the workaround."
       }
     ],
-    "notes": "V2 worked, which is the dangerous kind of failure. It finished labs and audits and bounties, and every run got slower and stranger. On 6 October I wrote down the diagnosis myself: slow on long engagements, state conflicts, context drift. The redesign document put a mechanism under all three. The design assumed a durable handler per target; the runtime gave one-shot subagents; the harness faked the difference with respawn and rehydrate, eight to twelve times per target, each reload carrying the same agent body, conventions, template and state. Facts lived in three places with a model copying between them, which is where the drift came from. And the whole thing stood on one model pin and one classifier, which is where the bill came from. The controls were real, but they were bolted onto a loop that something else owned. The next slide is what I decided to do about it.",
-    "minutes": 0.68,
+    "notes": "V2 fonctionnait, ce qui est le genre d'échec le plus dangereux. Il terminait des labs, des audits et des bounties, et chaque run devenait plus lent et plus étrange. Le 6 octobre, j'ai écrit moi-même le diagnostic : lent sur les longs engagements, conflits d'état, dérive de contexte. Le document de redesign a mis un mécanisme sous ces 3 symptômes. La conception supposait un handler durable par cible ; le runtime fournissait des subagents jetables ; le harness masquait la différence avec du respawn et du rehydrate, de 8 à 12 fois par cible, chaque rechargement portant le même corps d'agent, les mêmes conventions, le même template et le même état. Les faits vivaient à 3 endroits, avec un modèle qui copiait de l'un à l'autre, d'où la dérive. Et le tout reposait sur un seul pin de modèle et un seul classifier, d'où la facture. Les contrôles étaient réels, mais ils étaient boulonnés sur une boucle dont autre chose était propriétaire. La slide suivante, c'est ce que j'ai décidé d'en faire.",
+    "minutes": 0.6,
     "sources": [
       {
         "label": "harness-architecture-redesign.md · 7 October · Why",
-        "url": "../harnessV2/harness-architecture-redesign.md"
+        "url": "../Archived/harnessV2/harness-architecture-redesign.md"
       },
       {
         "label": "Claude Code session · 6 October · operator message",
@@ -809,19 +817,19 @@
     "sources": [
       {
         "label": "6e22db3 · harness-architecture-current.md; harness-backlog.md",
-        "url": "../harnessV2/harness-architecture-current.md"
+        "url": "../Archived/harnessV2/harness-architecture-current.md"
       },
       {
         "label": "2026-10-07 · harness-architecture-redesign.md (proposal)",
-        "url": "../harnessV2/harness-architecture-redesign.md"
+        "url": "../Archived/harnessV2/harness-architecture-redesign.md"
       },
       {
         "label": "c8e2a32; 0c091ed · V3 core and coordinator",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ],
-    "notes": "There were five motivations, and none was a benchmark result. I wanted control over the runtime: who runs next, what a session is, how to stop it and how to deliver a correction. I wanted to choose models freely, by role and by price; the previous slide is why. V2 had become tangled, with protocol spread across prompts, hooks and helper tools. I wanted something usable for real work, with operator control, explicit evidence handling and engagement constraints built in.\n\nAnd I wanted to try a clean rebuild as an experiment. That last reason is not an engineering recommendation. The V2 redesign proposal, dated 7 October, recommended evolving in place, which was defensible. I chose differently. What I carried over was knowledge: skills, rules and tests. What I was willing to throw away was orchestration that existed only as a workaround. A rewrite is a choice you owe an explanation for, not a lesson by itself.",
-    "minutes": 0.68
+    "notes": "Il y avait 5 motivations, et aucune n'était un résultat de benchmark. Je voulais contrôler le runtime : qui tourne ensuite, ce qu'est une session, comment l'arrêter et comment délivrer une correction. Je voulais choisir les modèles librement, par rôle et par prix ; la slide précédente explique pourquoi. V2 était devenu un sac de nœuds, avec le protocole éparpillé entre prompts, hooks et outils d'aide. Je voulais quelque chose d'utilisable pour du vrai travail, avec contrôle opérateur, gestion explicite des preuves et contraintes d'engagement intégrées.\n\nEt je voulais tenter une reconstruction propre comme expérience. Cette dernière raison n'est pas une recommandation d'ingénierie. La proposition de redesign de V2, datée du 7 octobre, recommandait d'évoluer sur place, ce qui se défendait. J'ai choisi autrement. Ce que j'ai repris, c'est du savoir : skills, règles et tests. Ce que j'étais prêt à jeter, c'est l'orchestration qui n'existait que comme contournement. Une réécriture est un choix dont on doit une explication, pas une leçon en soi.",
+    "minutes": 0.6
   },
   {
     "id": "history-has-receipts",
@@ -838,7 +846,7 @@
         "by": "calimsha · omp · 9 October"
       }
     ],
-    "notes": "Two of my own messages from the sessions where V3 was built. The first is from the Claude Code session on 7 October, a few hours into the rebuild, when the plan and the conversation had started to drift apart. The second is from the omp session two days later (omp is the coding-agent harness I build with), deciding against a feature-rich agent client: the intelligence belongs in the orchestrator, the skills and the role definitions, and the client only has to run model turns. Those two sentences are the design of V3 in miniature, written down before most of the code existed.",
+    "notes": "Deux de mes propres messages, tirés des sessions où V3 a été construit. Le premier vient de la session Claude Code du 7 octobre, quelques heures après le début de la reconstruction, quand le plan et la conversation avaient commencé à diverger. Le second vient de la session omp 2 jours plus tard (omp est le harness d'agent de code avec lequel je construis), où je tranche contre un client d'agent riche en fonctionnalités : l'intelligence appartient à l'orchestrator, aux skills et aux définitions de rôles, et le client n'a qu'à exécuter des tours de modèle. Ces 2 phrases sont le design de V3 en miniature, écrites avant que la plupart du code existe.",
     "sources": [
       {
         "label": "Claude Code · e88e87fe · 7 Oct · user message excerpt",
@@ -853,7 +861,7 @@
         "url": "Private local history; no full transcript included"
       }
     ],
-    "minutes": 0.73,
+    "minutes": 0.65,
     "lead": null
   },
   {
@@ -872,19 +880,19 @@
     "sources": [
       {
         "label": "dc18890 · V2 initial commit and AI co-author trailer",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "c8e2a32 · V3 initial commit and AI co-author trailer",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · docs/adr; docs/security.md",
-        "url": "../harnessV3/docs/adr"
+        "url": "../Archived/harnessV3/docs/adr"
       }
     ],
-    "notes": "These repositories were built with coding-agent assistance, and the early commit trailers say so. I am not presenting the history as a heroic count of lines I typed. What stays my responsibility is understanding what the result does, inspecting its failures and deciding which claims I am willing to make. That understanding did not come from asking the same model for a reassuring architecture summary. It came from reading transcripts, testing assumptions, operating the workflow and recording decisions.\n\nIf I cannot explain why the scope check is not containment, or why a proof marker is not proof of the claim, I do not understand the system well enough to delegate work to it. You do not need to rebuild a whole harness to get this value. Build enough of a loop that the hidden assumptions become concrete, then decide which components to keep, borrow or delete. The distracted person is me. The transcripts did not become less relevant because the summary was well formatted.",
-    "minutes": 0.43
+    "notes": "Ces dépôts ont été construits avec l'aide d'agents de code, et les trailers des premiers commits le disent. Je ne présente pas l'historique comme un décompte héroïque de lignes que j'aurais tapées. Ce qui reste de ma responsabilité, c'est de comprendre ce que fait le résultat, d'inspecter ses échecs et de décider quelles affirmations j'accepte de porter. Cette compréhension ne vient pas du fait d'avoir demandé au même modèle un résumé d'architecture rassurant. Elle vient de la lecture des transcripts, du test des hypothèses, de l'utilisation du workflow et de la consignation des décisions.\n\nSi je ne sais pas expliquer pourquoi le scope check n'est pas du containment, ou pourquoi un proof marker n'est pas la preuve de la claim, je ne comprends pas assez le système pour lui déléguer du travail. Il n'est pas nécessaire de reconstruire un harness entier pour en tirer cette valeur. Construisez juste assez de boucle pour que les hypothèses cachées deviennent concrètes, puis décidez quels composants garder, emprunter ou supprimer. La personne distraite, c'est moi. Les transcripts ne sont pas devenus moins pertinents parce que le résumé était bien mis en forme.",
+    "minutes": 0.38
   },
   {
     "id": "v3-the-loop",
@@ -895,15 +903,15 @@
     "sources": [
       {
         "label": "c08399e · docs/architecture.md §§1–3",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "c4750b0 · ADR-0001; pi becomes single runner",
-        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+        "url": "../Archived/harnessV3/docs/adr/0001-pi-single-runner.md"
       }
     ],
-    "notes": "The big change is not the interface; it is who owns the loop. A few terms, defined once. The coordinator is deterministic code: it allocates the targets, picks the model and enforces budgets, gates and when to stop. The planner is a model that proposes each stage's objective, stop condition and skill as a structured answer and has no tools; the coordinator validates the answer and decides what runs. A worker is one model session in one role, such as handler or reviewer, doing one stage. It acts only through the tool hub, which runs each action in the pod, the engagement's Exegol container, after a scope check. The runner is the container hosting the agent client; it never touches the pod. The client inside it is pi, one agent client for every model provider.\n\nEvery state change becomes an event in the ledger, one SQLite file per engagement, and that persisted state feeds the next decision. A gate is a decision only the operator can make; the worker parks until it is answered. A model still makes hard judgments; I did not replace judgment with a very long switch statement. No model is the sole authority on whether the protocol was followed.\n\nThe arrows are logical interactions, not separate network services. The planner also runs through the pi runner. Tool observations enter the ledger through the hub; knowledge content is loaded into model sessions. Not every tool call is an arbitrary pod command.\n\nIf you want the file view: src/magi has coordinator, runtime, mcp, exec, state, ingest and commands packages; content/ holds roles, rules and skills as Markdown. Python owns execution policy; Markdown still holds the knowledge.",
-    "minutes": 1.02,
+    "notes": "Le grand changement, ce n'est pas l'interface ; c'est qui possède la boucle. Quelques termes, définis une fois. Le coordinator est du code déterministe : il alloue les cibles, choisit le modèle et applique les budgets, les gates et le moment de s'arrêter. Le planner est un modèle qui propose, sous forme de réponse structurée, l'objectif, la condition d'arrêt et le skill de chaque étape, et n'a aucun outil ; le coordinator valide la réponse et décide de ce qui tourne. Un worker est une session de modèle dans un rôle, comme handler ou reviewer, qui fait une étape. Il n'agit que par le tool hub, qui exécute chaque action dans le pod, le container Exegol de l'engagement, après un scope check. Le runner est le container qui héberge le client d'agent ; il ne touche jamais le pod. Le client à l'intérieur est pi, un seul client d'agent pour tous les providers de modèles.\n\nChaque changement d'état devient un événement dans le ledger, un fichier SQLite par engagement, et cet état persisté alimente la décision suivante. Un gate est une décision que seul l'opérateur peut prendre ; le worker se met en pause jusqu'à la réponse. Un modèle fait toujours les jugements difficiles ; je n'ai pas remplacé le jugement par un très long switch. Aucun modèle n'est seul juge de savoir si le protocole a été suivi.\n\nLes flèches sont des interactions logiques, pas des services réseau distincts. Le planner passe lui aussi par le runner pi. Les observations des outils entrent dans le ledger via le hub ; le contenu de connaissance est chargé dans les sessions de modèle. Tous les appels d'outil ne sont pas des commandes arbitraires dans le pod.\n\nSi vous voulez la vue fichiers : src/magi contient les packages coordinator, runtime, mcp, exec, state, ingest et commands ; content/ range les rôles, les règles et les skills en Markdown. Python possède la politique d'exécution ; le Markdown garde la connaissance.",
+    "minutes": 0.9,
     "image": "architecture-v3.svg"
   },
   {
@@ -959,35 +967,17 @@
     "sources": [
       {
         "label": "6e22db3 · harness-architecture-current.md (V2 as built)",
-        "url": "../harnessV2/harness-architecture-current.md"
+        "url": "../Archived/harnessV2/harness-architecture-current.md"
       },
       {
         "label": "c08399e · docs/architecture.md §§1–3, §7; planner.py",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       }
     ],
-    "notes": "One version per click: V1, V2, V3. The V1 column is from memory; V2 and V3 come from the repositories. V1 was Markdown skills and agents inside Claude Code, with no harness-level enforcement in code. V2's surviving implementation has an LLM orchestrator, statectl for validated state changes, and hooks around selected actions. V3 moves scheduling and lifecycle into coordinator code, with a tool-less planner consulted at defined points and an event ledger per engagement.\n\nThe skills stayed content, not scheduler logic. V2 pinned models in agent frontmatter; V3 uses named bindings and role chains. The operator interface moved from Claude Code chat to web and CLI commands sharing a registry.\n\nRule by rule, the same story: the attempt cap went from a sentence, to statectl refusing to re-dispatch an exhausted facet, to the coordinator holding the row until the operator decides. Scope stayed prose for all of V2; V3 is the first version that checks a destination at all, and that check is on arguments, not on the network. The honest row is the weak spot of each version: V1 had no reader for any rule, V2’s hooks fail open and scope stays prose, and in V3 workers still self-report attempts.",
-    "minutes": 0.9,
-    "reveal": true
-  },
-  {
-    "id": "operator-view",
-    "type": "screenshot",
-    "kicker": "V3 · October",
-    "title": "The console. Redacted, like a good report.",
-    "lead": null,
-    "sources": [
-      {
-        "label": "Sanitised archived operator view",
-        "url": "assets/magi-console.png"
-      },
-      {
-        "label": "c08399e · docs/architecture.md; operator registry and ledger readers",
-        "url": "../harnessV3/docs/architecture.md"
-      }
-    ],
-    "notes": "An archived run, captured read-only, with identifying fields redacted. What matters is the relationship between what the operator sees and what was recorded. Findings, Activity and Intel are views over engagement artifacts and ledger state, not the model's latest persuasive summary of how well it thinks things went.\n\nIn the live console, every action goes through a shared command registry and the server checks it, whether or not a button happens to be visible. The console matters because an operator has to see what happened and what is still owed. But a polished interface cannot repair missing evidence. It can only make the missing evidence look more expensive.",
-    "minutes": 0.51
+    "notes": "Une version par clic : V1, V2, V3. La colonne V1 est de mémoire ; V2 et V3 viennent des dépôts. V1, c'était des skills et des agents en Markdown dans Claude Code, sans aucune application des règles au niveau du harness dans le code. L'implémentation de V2 qui a survécu a un orchestrator LLM, statectl pour les changements d'état validés, et des hooks autour de certaines actions. V3 déplace le scheduling et le cycle de vie dans le code du coordinator, avec un planner sans outils consulté à des points définis et un ledger d'événements par engagement.\n\nLes skills sont restés du contenu, pas de la logique de scheduler. V2 épinglait les modèles dans le frontmatter des agents ; V3 utilise des bindings nommés et des chaînes de rôles. L'interface opérateur est passée du chat Claude Code à des commandes web et CLI partageant un registry.\n\nRègle par règle, c'est la même histoire : le plafond de tentatives est passé d'une phrase, à statectl qui refuse de re-dispatcher une facet épuisée, au coordinator qui retient la ligne jusqu'à la décision de l'opérateur. Le scope est resté de la prose pendant tout V2 ; V3 est la première version qui vérifie une destination, et cette vérification porte sur les arguments, pas sur le réseau. La ligne honnête, c'est le point faible de chaque version : V1 n'avait aucun lecteur pour aucune règle, les hooks de V2 fail open et le scope reste de la prose, et dans V3 les workers déclarent encore eux-mêmes leurs tentatives.",
+    "minutes": 0.81,
+    "reveal": true,
+    "weak_last": true
   },
   {
     "id": "magi-events",
@@ -996,8 +986,8 @@
     "kicker": "V3 · October",
     "title": "The ledger. Every event, even the embarrassing ones.",
     "lead": null,
-    "notes": "This is the raw event view of an archived lab run. Every state change is a typed event: handler spawns and returns, target memory, notes, coverage, finding reviews, gates, scope rules, and hops, where the model binding changed mid-run. Sequence 409 is a hop: the handler was stuck, and the chain moved it to a different model with the reason recorded. Nothing on this page was written by a model summarising itself; it is what the code recorded when it happened. The hostnames and account names are redacted in the capture, not in the product.",
-    "minutes": 0.51,
+    "notes": "Voici la vue brute des événements d’un run de lab archivé. Chaque changement d’état est un événement typé : spawns et retours de handler, mémoire de la cible, notes, coverage, reviews de findings, gates, règles de scope, et hops, c’est-à-dire les moments où le model binding a changé en cours de run. La séquence 409 est un hop : le handler était bloqué, et la chain l’a basculé sur un autre modèle, avec la raison enregistrée. Rien sur cette page n’a été écrit par un modèle qui se résume lui-même ; c’est ce que le code a enregistré au moment où ça s’est produit. Les noms d’hôtes et de comptes sont masqués dans la capture, pas dans le produit.",
+    "minutes": 0.45,
     "sources": [
       {
         "label": "MAGI web · Activity › Events · archived engagement",
@@ -1006,25 +996,9 @@
     ]
   },
   {
-    "id": "magi-roles",
-    "type": "screenshot",
-    "image": "magi-roles.png",
-    "kicker": "V3 · October",
-    "title": "Roles and fallback chains, as configured.",
-    "lead": null,
-    "notes": "The Settings page is harness.yaml with a form on it. Each role has a primary binding, a fallback chain, an optional stuck-escalation chain, tool-call caps and retire thresholds. The reviewer and reporter start on a non-Anthropic binding because they write about exploit chains and kept getting flagged; the planner starts on Opus because it has no tools and rarely does. Changing a chain is a form edit; the coordinator reads the new config live. The names will be different by the time you watch this, which is rather the point.\n\nAdding a fallback model is a one-line diff in this file; on 29 October the planner chain gained mistral-large in one commit. Choosing which model goes where took a week of conform runs (the probe that checks each model binding still opens a session and finishes a turn) and refusals, which is the honest ratio.",
-    "minutes": 0.51,
-    "sources": [
-      {
-        "label": "MAGI web · Settings › Roles",
-        "url": ""
-      }
-    ]
-  },
-  {
     "id": "skills-survived",
     "type": "timeline",
-    "kicker": "V3 · October",
+    "kicker": "V3 → V4",
     "title": "The skill interface survived. The content kept changing.",
     "lead": null,
     "steps": [
@@ -1041,22 +1015,22 @@
         "text": "Migrated: all 243 files."
       },
       {
-        "title": "V3 · today",
-        "text": "47 skills, 240 references."
+        "title": "V4 · today",
+        "text": "47 skills, 243 references."
       }
     ],
     "sources": [
       {
         "label": "dc18890; 6e22db3 · .claude/skills trees (file counts)",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
-        "label": "c8e2a32; c08399e · content/skills trees (file counts and blob comparison)",
-        "url": "../harnessV3/content/skills"
+        "label": "c8e2a32; c08399e; e5fd760 · content/skills trees (file counts and blob comparison)",
+        "url": "../Archived/harnessV3/content/skills"
       }
     ],
-    "notes": "These counts come from the git trees at the named commits. The first one, thirty-six skills and a hundred and thirty-seven references, is V1’s library on the day it was copied into the V2 repository. By the last V2 commit that is thirty-nine skills and two hundred and four references. All of those two hundred and forty-three files were carried into the first V3 commit, and two hundred and twenty-six were byte-identical.\n\nThat shows the library was copied, not rebuilt: it was the one layer I carried across the rewrite while the orchestration was replaced. It is evidence of a copy, not proof of durability. It kept changing: today there are forty-seven skills and two hundred and forty references, and only forty-three of the files V2 ended with are still byte-identical. Durable does not mean frozen, and file counts do not measure quality. The point is portability. What survived is the shape, a spine per skill with references behind it, loaded the same way before and after the runtime changed (slide 34, third row). The content kept changing underneath it.",
-    "minutes": 0.73
+    "notes": "Ces chiffres viennent des arbres git aux commits indiqués. Le premier, 36 skills et 137 références, c’est la bibliothèque de V1 le jour où elle a été copiée dans le dépôt V2. Au dernier commit de V2, on en est à 39 skills et 204 références. Ces 243 fichiers ont tous été repris dans le premier commit de V3, et 226 étaient identiques à l’octet près.\n\nÇa montre que la bibliothèque a été copiée, pas reconstruite : c’est la seule couche que j’ai fait traverser la réécriture pendant que l’orchestration était remplacée. C’est la preuve d’une copie, pas de durabilité. Elle a continué à bouger : aujourd’hui il y a 47 skills et 243 références, et seulement 39 des fichiers sur lesquels V2 s’est terminé sont encore identiques à l’octet près. Les modifs de novembre sont des leçons de terrain réécrites dans les skills, par exemple comment trouver et abuser les outils de déploiement dans un parc Active Directory, ou comment confirmer un relais ADCS ESC8 avant de le tenter. Durable ne veut pas dire figé, et un nombre de fichiers ne mesure pas la qualité. Le point, c’est la portabilité. Ce qui a survécu, c’est la forme, un spine par skill avec des références derrière, chargé de la même façon avant et après le changement de runtime (slide 34, troisième ligne). Le contenu, lui, a continué à changer en dessous.",
+    "minutes": 0.65
   },
   {
     "id": "progressive-disclosure",
@@ -1085,19 +1059,19 @@
     "sources": [
       {
         "label": "acc5bec · technique stripped from V2 agents",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "c08399e · content/rules/core.md §6; content/roles/planner.md",
-        "url": "../harnessV3/content/rules/core.md"
+        "url": "../Archived/harnessV3/content/rules/core.md"
       },
       {
         "label": "c08399e · content/skills/web-injection-ssti/SKILL.md",
-        "url": "../harnessV3/content/skills/web-injection-ssti/SKILL.md"
+        "url": "../Archived/harnessV3/content/skills/web-injection-ssti/SKILL.md"
       }
     ],
-    "notes": "Skills use progressive disclosure. The spine, a skill's main file, gives the method and routes to deeper references. The worker opens the branch it needs instead of loading every technique first. Take template injection: the spine says to confirm that the server evaluates the input, identify the engine, and only then read the reference for that language family. That is a decision structure, not a bag of payloads.\n\nThe planner proposes the assignment and names the skill, and the coordinator drops any skill name that is not in the catalogue. The planner does not paste a technique tutorial into every brief. The split appeared early: on the second day of the V2 repository, a commit stripped technique knowledge from the agent prompts because it belonged in skills. V3 kept the same separation. There is still instruction overhead, and opening a reference does not prove the model will use it well. But the knowledge has a discoverable home and a reason to enter the context.\n\nThe most valuable parts of a skill are its questions, not its commands. What would prove it: an oracle that tells success from silence, chosen before testing. What is the control: the legitimate request; same data back means no bypass. What happens next: each reference ends by naming the next branch. Those judgments are what I want preserved across models and rebuilds.",
-    "minutes": 0.81
+    "notes": "Les skills utilisent la progressive disclosure. Le spine, le fichier principal d’un skill, donne la méthode et renvoie vers des références plus profondes. Le worker ouvre la branche dont il a besoin au lieu de charger toutes les techniques d’abord. Prenez la template injection : le spine dit de confirmer que le serveur évalue l’entrée, d’identifier le moteur, et seulement ensuite de lire la référence de cette famille de langages. C’est une structure de décision, pas un sac de payloads.\n\nLe planner propose l’assignation et nomme le skill, et le coordinator écarte tout nom de skill absent du catalogue. Le planner ne colle pas un tutoriel de technique dans chaque brief. Cette séparation est apparue tôt : le deuxième jour du dépôt V2, un commit a retiré des prompts des agents la connaissance des techniques, parce qu’elle avait sa place dans les skills. V3 a gardé la même séparation. Il reste du surcoût d’instructions, et ouvrir une référence ne prouve pas que le modèle s’en servira bien. Mais la connaissance a une place identifiable et une raison d’entrer dans le contexte.\n\nCe qui a le plus de valeur dans un skill, ce sont ses questions, pas ses commandes. Qu’est-ce qui le prouverait : un oracle qui distingue le succès du silence, choisi avant de tester. Quel est le contrôle : la requête légitime ; si on récupère les mêmes données, il n’y a pas de bypass. Que se passe-t-il ensuite : chaque référence se termine en nommant la branche suivante. Ce sont ces jugements que je veux préserver d’un modèle à l’autre et d’une reconstruction à l’autre.",
+    "minutes": 0.72
   },
   {
     "id": "context-is-a-cache",
@@ -1114,19 +1088,19 @@
     "sources": [
       {
         "label": "2026-10-07 · harness-architecture-redesign.md §A (proposal)",
-        "url": "../harnessV2/harness-architecture-redesign.md"
+        "url": "../Archived/harnessV2/harness-architecture-redesign.md"
       },
       {
         "label": "c08399e · docs/architecture.md §§1–3",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "aca380e · ADR-0006, admission outside the fold",
-        "url": "../harnessV3/docs/adr/0006-events-are-admitted-outside-the-fold.md"
+        "url": "../Archived/harnessV3/docs/adr/0006-events-are-admitted-outside-the-fold.md"
       }
     ],
-    "notes": "This sentence comes from the V2 redesign proposal: the context is a cache; the ingested state is the truth. It survived my decision not to follow that proposal in place. In V2, the same fact could live in host state, container files and return summaries, with the orchestrator transcribing between them. The proposal describes one failure: a missing state-file pointer made a handler start fresh, report a lower attempt count, have its return refused, and stay stuck as active. The state checker did its job; the protocol around it was broken.\n\nV3 records facts as typed events in the ledger and rebuilds working context from that state. Judgment, such as the hypothesis and what to try next, travels in a bounded hand-back, which is the worker's closing report to the coordinator. One caveat: the ledger is the operational authority, not an oracle of objective reality. A worker can record something false. Persistence solves continuity. Evidence and review still have to solve truthfulness.",
-    "minutes": 0.43
+    "notes": "Cette phrase vient de la proposition de redesign de V2 : le contexte est un cache ; l’état ingéré est la vérité. Elle a survécu à ma décision de ne pas suivre cette proposition sur place. En V2, un même fait pouvait vivre dans l’état de l’hôte, dans les fichiers du conteneur et dans les résumés de retour, avec l’orchestrator qui recopiait de l’un à l’autre. La proposition décrit une panne : un pointeur de fichier d’état manquant a fait repartir un handler de zéro, qui a rapporté un nombre de tentatives plus bas, dont le retour a été refusé, et qui est resté bloqué en actif. Le state checker a fait son travail ; c’est le protocole autour qui était cassé.\n\nV3 enregistre les faits sous forme d’événements typés dans le ledger et reconstruit le contexte de travail à partir de cet état. Le jugement, comme l’hypothèse et ce qu’il faut essayer ensuite, voyage dans un hand-back borné, c’est-à-dire le rapport de clôture du worker au coordinator. Une réserve : le ledger est l’autorité opérationnelle, pas un oracle de la réalité objective. Un worker peut enregistrer quelque chose de faux. La persistance résout la continuité. La véracité, elle, reste l’affaire des preuves et de la review.",
+    "minutes": 0.38
   },
   {
     "id": "v3-ledger",
@@ -1159,19 +1133,19 @@
     "sources": [
       {
         "label": "aca380e · ADR-0006, events are admitted outside the fold",
-        "url": "../harnessV3/docs/adr/0006-events-are-admitted-outside-the-fold.md"
+        "url": "../Archived/harnessV3/docs/adr/0006-events-are-admitted-outside-the-fold.md"
       },
       {
         "label": "8c85fae · ADR-0003, journal events replace the note blob",
-        "url": "../harnessV3/docs/adr/0003-journal-events.md"
+        "url": "../Archived/harnessV3/docs/adr/0003-journal-events.md"
       },
       {
         "label": "c08399e · docs/architecture.md §2; state/store.py; cli/state_cmd.py",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       }
     ],
-    "notes": "The ledger is one SQLite file per engagement, and EventStore.apply is its only write path. Every event is admitted first: normalised, actor-checked so a worker cannot record an operator decision, passed through the secret gate, which on client and bug-bounty work refuses literal credentials and keys in any text field so that only references get in, then through the kind's own rules. A refusal leaves no trace, and a batch is all or nothing. Only then does the fold run. The fold is deliberately boring: it updates the rows its kind declares and never refuses. That is ADR-0006, and the reason is time. Rules tighten, but ledgers outlive their engagements. A fold that refused would make an archived ledger fail to replay the day a rule changed. So magi state verify can always compare the stored snapshot with a fresh replay of the log. ADR-0003 applies the same discipline to prose: the coordinator's notes became typed journal events, or lines rendered from events, instead of a blob that readers searched for substrings.\n\nA rejected state mutation is not committed to the event store; errors can still appear in operational logs. Do not say a rejected request leaves no trace anywhere.",
-    "minutes": 0.81
+    "notes": "Le ledger, c’est un fichier SQLite par engagement, et EventStore.apply est son seul chemin d’écriture. Chaque événement est d’abord admis : normalisé, vérifié côté acteur pour qu’un worker ne puisse pas enregistrer une décision d’opérateur, passé dans le secret gate, qui sur les missions client et bug bounty refuse les credentials et clés en clair dans tout champ texte, pour que seules des références entrent, puis soumis aux règles propres à son kind. Un refus ne laisse aucune trace, et un batch est tout ou rien. Alors seulement, le fold s’exécute. Le fold est volontairement ennuyeux : il met à jour les lignes que déclare son kind et ne refuse jamais. C’est l’ADR-0006, et la raison, c’est le temps. Les règles se durcissent, mais les ledgers survivent à leurs engagements. Un fold qui refuserait ferait qu’un ledger archivé ne se rejoue plus le jour où une règle change. Donc magi state verify peut toujours comparer le snapshot stocké avec un replay frais du log. L’ADR-0003 applique la même discipline à la prose : les notes du coordinator sont devenues des événements de journal typés, ou des lignes rendues à partir d’événements, au lieu d’un blob dans lequel les lecteurs cherchaient des sous-chaînes.\n\nUne mutation d’état rejetée n’est pas commitée dans l’event store ; des erreurs peuvent quand même apparaître dans les logs opérationnels. Ne dis pas qu’une requête rejetée ne laisse aucune trace nulle part.",
+    "minutes": 0.72
   },
   {
     "id": "forget-safely",
@@ -1203,19 +1177,19 @@
     "sources": [
       {
         "label": "c08399e · docs/architecture.md, Stages and sessions; content/rules/core.md §7",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "baabc4a · context retirement and limits",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "3704790 · hand-back limits sized from recorded output",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ],
-    "notes": "A handler works one stage. It resumes within that stage for a gate answer or a correction, but a new stage starts a fresh session. A session also retires on purpose when it reaches the configured context line, currently forty percent of the window unless a lower cap applies. It gets one wrap-up turn, and the next session continues from the ledger. Forty percent is a chosen operating threshold, not a universal optimum.\n\nThe hand-back needs room to carry judgment: an early limit of six hundred characters was too small. The commit that resized it from recorded hand-backs reports that twenty-five of thirty screen-helper summaries and thirteen of fourteen handler summaries were refused at that limit. Limits need observations, not tidy numbers. Oversized hand-backs are refused whole, never silently cut.\n\nThe V2 redesign document estimated 8–12 handler spawns per supervised target and 25–36K tokens reloaded per spawn, so 250–350K tokens per target. Those are estimates; I never measured V3 savings.",
-    "minutes": 0.81,
+    "notes": "Un handler travaille un stage. Il reprend à l’intérieur de ce stage pour une réponse de gate ou une correction, mais un nouveau stage démarre une session neuve. Une session se retire aussi volontairement quand elle atteint la ligne de contexte configurée, actuellement 40 % de la fenêtre sauf si un plafond plus bas s’applique. Elle a droit à un tour de wrap-up, et la session suivante reprend depuis le ledger. 40 % est un seuil de fonctionnement choisi, pas un optimum universel.\n\nLe hand-back a besoin de place pour porter du jugement : une limite initiale de 600 caractères était trop petite. Le commit qui l’a redimensionnée à partir des hand-backs enregistrés rapporte que 25 résumés de screen-helper sur 30 et 13 résumés de handler sur 14 étaient refusés à cette limite. Les limites demandent des observations, pas des chiffres ronds. Les hand-backs trop gros sont refusés en entier, jamais tronqués en silence.\n\nLe document de redesign de V2 estimait 8 à 12 spawns de handler par cible supervisée et 25 à 36 K tokens rechargés par spawn, soit 250 à 350 K tokens par cible. Ce sont des estimations ; je n’ai jamais mesuré les économies de V3.",
+    "minutes": 0.72,
     "lead": null
   },
   {
@@ -1241,19 +1215,19 @@
     "sources": [
       {
         "label": "c08399e · docs/architecture.md §4 Gates and modes",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "c08399e · state/modes.py gate_policy; content/types/client.yaml",
-        "url": "../harnessV3/src/magi/state/modes.py"
+        "url": "../Archived/harnessV3/src/magi/state/modes.py"
       },
       {
         "label": "c08399e · content/rules/core.md §2",
-        "url": "../harnessV3/content/rules/core.md"
+        "url": "../Archived/harnessV3/content/rules/core.md"
       }
     ],
-    "notes": "A gate is a decision the operator owns, recorded in the ledger. There are thirteen kinds, and one function decides each. Out-of-scope is denied in every mode. Budget and operator gates wait in every mode: money, attempt ceilings, tool installs and questions only a human can answer. In ctf, everything else is approved and logged, except a scope gate for a host outside private ranges and lab domains. Otherwise the engagement type decides. On client work, scope, noise, state-change, credential use, new hosts, destructive actions and checkpoints all wait. Auto makes exactly the same decisions as supervised; it just does not expect you to be watching. With --no-wait, the run ends paused at the first pending gate. A parked worker holds no process: its turn ends, and the coordinator resumes it once the gate is decided. One honest caveat: for most kinds, the handler still decides when to ask. Code owns the wait and the answer.",
-    "minutes": 0.68
+    "notes": "Un gate est une décision qui appartient à l’opérateur, enregistrée dans le ledger. Il en existe 13 kinds, et une fonction unique décide de chacun. Out-of-scope est refusé dans tous les modes. Les gates budget et operator attendent dans tous les modes : l’argent, les plafonds de tentatives, les installations d’outils et les questions auxquelles seul un humain peut répondre. En ctf, tout le reste est approuvé et loggé, sauf un gate de scope pour un hôte hors des plages privées et des domaines de lab. Sinon, c’est le type d’engagement qui décide. Sur une mission client, scope, noise, state-change, credential use, new hosts, destructive actions et checkpoints attendent tous. Auto prend exactement les mêmes décisions que supervised ; simplement, il n’attend pas que vous regardiez. Avec --no-wait, le run se termine en pause au premier gate en attente. Un worker parqué ne tient aucun processus : son tour se termine, et le coordinator le reprend une fois le gate décidé. Une réserve honnête : pour la plupart des kinds, c’est encore le handler qui décide quand demander. Le code possède l’attente et la réponse.",
+    "minutes": 0.6
   },
   {
     "id": "scope-not-containment",
@@ -1269,23 +1243,23 @@
     "sources": [
       {
         "label": "c8e2a32; 9205d23 · initial egress sidecar",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "f6a4d95 · managed pod and egress sidecar removed",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "8c85fae · ADR-0004, scope is an argument check",
-        "url": "../harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
+        "url": "../Archived/harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
       },
       {
         "label": "c08399e · docs/security.md, Known limits",
-        "url": "../harnessV3/docs/security.md"
+        "url": "../Archived/harnessV3/docs/security.md"
       }
     ],
-    "notes": "This is the sentence I most want to keep intact when someone retells the talk. Scope enforcement here is an argument check, not network containment. The check reads command lines, the content of files a program will act on, typed terminal lines and GUI connection hosts for the destinations they name. The pod's network itself is unfiltered.\n\nV3 first built a managed pod with an egress sidecar, then removed it a week later. The decision record says why an address list is not scope: shared CDN addresses, encrypted connection metadata, HTTP/3 and a VPN inside the pod all break the mapping. A partial control could read as a guarantee it does not provide. Removing it did not make the argument check stronger; it made the claim narrower and more honest. The check helps stop a model from accidentally aiming a tool at the wrong place. Encoded payloads and destinations computed at run time can escape it. It is not a force field, and it does not stop an adversary.",
-    "minutes": 0.56
+    "notes": "C’est la phrase que je tiens le plus à voir rester intacte quand quelqu’un racontera ce talk. Ici, l’application du scope est un contrôle d’arguments, pas du confinement réseau. Le check lit les lignes de commande, le contenu des fichiers sur lesquels un programme va agir, les lignes tapées dans le terminal et les hôtes de connexion GUI, pour les destinations qu’ils nomment. Le réseau du pod lui-même n’est pas filtré.\n\nV3 a d’abord construit un pod managé avec un sidecar d’egress, puis l’a retiré une semaine plus tard. Le decision record explique pourquoi une liste d’adresses n’est pas un scope : adresses de CDN partagées, métadonnées de connexion chiffrées, HTTP/3 et un VPN à l’intérieur du pod cassent tous la correspondance. Un contrôle partiel pourrait se lire comme une garantie qu’il n’apporte pas. Le retirer n’a pas rendu le contrôle d’arguments plus fort ; ça a rendu l’affirmation plus étroite et plus honnête. Le check aide à empêcher un modèle de pointer par accident un outil au mauvais endroit. Les payloads encodés et les destinations calculées à l’exécution peuvent lui échapper. Ce n’est pas un champ de force, et ça n’arrête pas un adversaire.",
+    "minutes": 0.5
   },
   {
     "id": "test-the-checker",
@@ -1304,19 +1278,19 @@
     "sources": [
       {
         "label": "8c85fae · ADR-0005, tracked session lines and pane read-back",
-        "url": "../harnessV3/docs/adr/0005-session-lines-are-tracked-then-read-back.md"
+        "url": "../Archived/harnessV3/docs/adr/0005-session-lines-are-tracked-then-read-back.md"
       },
       {
         "label": "86b0f02; 9e33210 · scope replay gate and bypass corpus",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · scripts/replay/README.md; docs/security.md",
-        "url": "../harnessV3/scripts/replay/README.md"
+        "url": "../Archived/harnessV3/scripts/replay/README.md"
       }
     ],
-    "notes": "Checking shell text is a software project, not a regex and a feeling. The session-line decision record reports a comparison against real bash and zsh: two thousand nine hundred and eighty-eight key sequences, six hundred and twenty-five cases where the tracked line differed from the shell's buffer, and seven shapes that let a destination pass. That led to a deliberately small set of known keys, with a read-back of the terminal pane for anything else. Key rebinding and history expansion at Enter are still unchecked.\n\nScope changes also pass a replay gate over archived calls and a synthetic corpus. Every refused synthetic case has an in-scope twin that must pass, because refusing everything is not success. Known residual passes are pinned too, so a change in what the checker can see is visible. None of this makes the policy a network boundary; it makes its behavior and limits less mysterious. This is galaxy brain only in the sense that every extra forehead is another failure mode I now own.",
-    "minutes": 0.43
+    "notes": "Vérifier du texte shell, c’est un projet logiciel, pas une regex et un feeling. Le decision record sur les session-lines rapporte une comparaison avec le vrai bash et zsh : 2 988 séquences de touches, 625 cas où la ligne suivie différait du buffer du shell, et 7 formes qui laissaient passer une destination. Ça a conduit à un ensemble volontairement petit de touches connues, avec une relecture du pane du terminal pour tout le reste. Le rebinding de touches et l’history expansion à l’Enter ne sont toujours pas vérifiés.\n\nLes changements de scope passent aussi par un replay gate sur les appels archivés et un corpus synthétique. Chaque cas synthétique refusé a un jumeau in-scope qui doit passer, parce que tout refuser n’est pas un succès. Les passes résiduelles connues sont figées aussi, pour qu’un changement dans ce que le checker voit soit visible. Rien de tout ça ne fait de la policy une frontière réseau ; ça rend simplement son comportement et ses limites moins mystérieux. C’est galaxy brain seulement au sens où chaque front supplémentaire est un mode de défaillance de plus dont je suis maintenant responsable.",
+    "minutes": 0.38
   },
   {
     "id": "four-homes",
@@ -1341,19 +1315,19 @@
     "sources": [
       {
         "label": "acc5bec · V2 removes technique from agent definitions",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "c08399e · docs/architecture.md; content/roles/planner.md",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "c3abe9a · ADR-0002, typed record tools",
-        "url": "../harnessV3/docs/adr/0002-typed-record-tools.md"
+        "url": "../Archived/harnessV3/docs/adr/0002-typed-record-tools.md"
       }
     ],
-    "notes": "One source of tangled prompts is asking the same text to do four jobs. In V3 the coordinator, which is code, owns protocol: allocation, lifecycle and stopping. A role prompt defines responsibility and the judgment expected from that role. Skills hold the craft. Tools define which capabilities exist and what data they accept. The planner makes the split clearest: it is the judgment half of a coordinator whose other half is code, it returns structured answers, and it has no tools.\n\nA handler can act, but only through its role's tool surface. A reviewer gets a different assignment and different tools. Nor is it a reason to create a separate agent for every vulnerability class. The same handler can change technique by loading another skill, without becoming a new employee on a very strange org chart.\n\nThe tool registry makes the split literal: each tool declares which roles may call it. exec is open to handler, scout, generator and reviewer; record_finding and record_attempt to the handler; the verdict tool to the reviewer; write_deliverable to the reporter. Workers originally had one generic emit tool and learned each event’s shape by being refused; typed record tools replaced it, with schemas generated from the event models.",
-    "minutes": 0.68
+    "notes": "Une source de prompts emmêlés, c’est de demander au même texte de faire 4 métiers. En V3, le coordinator, qui est du code, possède le protocole : allocation, cycle de vie et arrêt. Un prompt de rôle définit la responsabilité et le jugement attendu de ce rôle. Les skills contiennent le savoir-faire. Les tools définissent quelles capacités existent et quelles données elles acceptent. Le planner rend la séparation la plus claire : c’est la moitié jugement d’un coordinator dont l’autre moitié est du code, il renvoie des réponses structurées, et il n’a aucun tool.\n\nUn handler peut agir, mais seulement à travers la surface d’outils de son rôle. Un reviewer reçoit une assignation différente et des outils différents. Ce n’est pas non plus une raison de créer un agent séparé pour chaque classe de vulnérabilité. Le même handler peut changer de technique en chargeant un autre skill, sans devenir un nouvel employé sur un organigramme très étrange.\n\nLe tool registry rend la séparation littérale : chaque tool déclare quels rôles peuvent l’appeler. exec est ouvert à handler, scout, generator et reviewer ; record_finding et record_attempt au handler ; le verdict tool au reviewer ; write_deliverable au reporter. À l’origine, les workers avaient un seul tool emit générique et apprenaient la forme de chaque événement en se faisant refuser ; des tools record typés l’ont remplacé, avec des schémas générés à partir des modèles d’événements.",
+    "minutes": 0.6
   },
   {
     "id": "v3-one-tool-call",
@@ -1386,19 +1360,19 @@
     "sources": [
       {
         "label": "c08399e · docs/architecture.md §7 budgets, auto-ingest; §8 decision order",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "c08399e · mcp/tools_exec.py; mcp/worker.py check_scope",
-        "url": "../harnessV3/src/magi/mcp/worker.py"
+        "url": "../Archived/harnessV3/src/magi/mcp/worker.py"
       },
       {
         "label": "c33a90c (30 Oct) · ADR-0011, output parsed into observations at call end",
-        "url": "../harnessV3/docs/adr/0011-tool-output-is-parsed-into-observations-at-call-end.md"
+        "url": "../Archived/harnessV3/docs/adr/0011-tool-output-is-parsed-into-observations-at-call-end.md"
       }
     ],
-    "notes": "Follow one exec call. The worker's pi session calls the tool over MCP, and the hub charges it to the session's budget before the body runs. The command line is parsed by one shell lexer and every destination is decided in order: loopback passes, an exclusion is refused, a host variable with no traceable origin is refused, an in-scope name passes. Anything else goes to the unknown-host policy: refuse; open a scope gate and refuse until the operator decides; allow; or, in ctf, add private and lab-TLD hosts. A line that contacts a destination also takes a token from the engagement's rate limit. A destination that is only mentioned, say in a grep, gets a note instead of a refusal. Then the hub runs it in the pod. After forty-five seconds a foreground command becomes a job. The model sees a clipped result; raw output stays in the pod. Since the thirtieth of October, recognised formats such as nmap XML or NetExec's databases become observation events when the job ends.",
-    "minutes": 0.81
+    "notes": "Suivons un appel exec. La session pi du worker appelle le tool via MCP, et le hub l’impute au budget de la session avant que le corps ne s’exécute. La ligne de commande est parsée par un seul shell lexer et chaque destination est décidée dans l’ordre : loopback passe, une exclusion est refusée, une variable d’hôte sans origine traçable est refusée, un nom in-scope passe. Tout le reste va à l’unknown-host policy : refuser ; ouvrir un scope gate et refuser jusqu’à ce que l’opérateur décide ; autoriser ; ou, en ctf, ajouter les hôtes privés et en TLD de lab. Une ligne qui contacte une destination prélève aussi un token sur le rate limit de l’engagement. Une destination simplement mentionnée, dans un grep par exemple, reçoit une note au lieu d’un refus. Ensuite le hub l’exécute dans le pod. Au bout de 45 secondes, une commande au premier plan devient un job. Le modèle voit un résultat tronqué ; la sortie brute reste dans le pod. Depuis le 30 octobre, les formats reconnus comme le XML nmap ou les bases de NetExec deviennent des événements d’observation quand le job se termine.",
+    "minutes": 0.72
   },
   {
     "id": "finding-lifecycle",
@@ -1430,19 +1404,19 @@
     "sources": [
       {
         "label": "dce4558; 271b5ac; 76960fb · proof checks and confined evidence pointers",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · src/magi/mcp/proofcheck.py; content/roles/reviewer.md",
-        "url": "../harnessV3/src/magi/mcp/proofcheck.py"
+        "url": "../Archived/harnessV3/src/magi/mcp/proofcheck.py"
       },
       {
         "label": "c08399e · docs/architecture.md §6",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       }
     ],
-    "notes": "A handler records a finding with its draft, its evidence and, optionally, a proof pointer. The harness checks whether the cited marker occurs in indexed command output or an evidence file. On client and bug-bounty profiles, the default proof floor refuses a high or critical finding unless its proof is checked. That check is deliberately modest: it proves the line exists at the pointer, and a command could print its own marker. The reviewer still has to judge whether the claim holds. By default a reviewer comes from a different model family than the author, though both share the skills.\n\nCode promotes accepted material. The reporter then writes the deliverable set, which gets its own review for causal claims, counts and consistency. A partial review is not conclusive: every assigned document needs a verdict. If the process cannot conclude, the artifact is marked UNREVIEWED instead of being accepted by exhaustion of patience.\n\nClose-out follows the same shape: owed reviews settle, one reporter session writes analysis and the type’s documents, another model family reviews each one, only documents sent back are rewritten, and code promotes the files. A document without a conclusive review gets an UNREVIEWED DRAFT banner.",
-    "minutes": 0.81,
+    "notes": "Un handler enregistre un finding avec son brouillon, ses preuves et, en option, un pointeur de preuve. Le harness vérifie si le marqueur cité apparaît dans une sortie de commande indexée ou dans un fichier de preuve. Sur les profils client et bug bounty, le proof floor par défaut refuse un finding high ou critical tant que sa preuve n’est pas vérifiée. Cette vérification est volontairement modeste : elle prouve que la ligne existe au pointeur, et une commande pourrait afficher son propre marqueur. Le reviewer doit toujours juger si l’affirmation tient. Par défaut, un reviewer vient d’une autre famille de modèles que l’auteur, même si les deux partagent les skills.\n\nLe code promeut le matériel accepté. Le reporter écrit ensuite l’ensemble des livrables, qui a sa propre review pour les affirmations causales, les comptes et la cohérence. Une review partielle n’est pas concluante : chaque document assigné doit recevoir un verdict. Si le processus ne peut pas conclure, l’artefact est marqué UNREVIEWED au lieu d’être accepté par épuisement de la patience.\n\nLa clôture suit la même forme : les reviews dues se règlent, une session de reporter écrit l’analyse et les documents du type, une autre famille de modèles relit chacun, seuls les documents renvoyés sont réécrits, et le code promeut les fichiers. Un document sans review concluante reçoit une bannière UNREVIEWED DRAFT.",
+    "minutes": 0.72,
     "lead": null
   },
   {
@@ -1468,19 +1442,19 @@
     "sources": [
       {
         "label": "6e22db3 · harness-architecture-current.md, V2 model pins",
-        "url": "../harnessV2/harness-architecture-current.md"
+        "url": "../Archived/harnessV2/harness-architecture-current.md"
       },
       {
         "label": "c08399e · harness.yaml bindings and roles",
-        "url": "../harnessV3/harness.yaml"
+        "url": "../Archived/harnessV3/harness.yaml"
       },
       {
         "label": "9904800; 9612df6; 59ab6e3 · accounting and served-model recording",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ],
-    "notes": "V2 pinned Claude models by role. A model-agnostic provider tier existed in the target architecture, not in the running system. V3 makes bindings explicit: a name connects a runner, a model, a thinking level, a family, billing and limits. Roles then pick a primary binding and a fallback chain. That freedom was a motivation for rebuilding, but freedom without visibility is just a larger configuration file.\n\nI want to know what actually served each turn, why work moved and what the cost figure means. A subscription binding's list-price-equivalent cost is useful for comparison, but it is not an invoice, so it must be labelled. The particular models will change, so please do not treat today's chain as a buying guide. What matters is that the choice is inspectable and replaceable, and that it fits the engagement's data policy: a configured provider does not authorise sending a client's material to it.\n\nWhy several providers at all: cost and limits, cheap curiosity once pi replaced three runner integrations with one, and independent review from a different model family. Provider diversity against refusals was the side effect, not the goal.",
-    "minutes": 0.68
+    "notes": "V2 épinglait des modèles Claude par rôle. Un tier de providers agnostique au modèle existait dans l’architecture cible, pas dans le système en production. V3 rend les bindings explicites : un nom relie un runner, un modèle, un niveau de thinking, une famille, la facturation et les limites. Les rôles choisissent ensuite un binding primaire et une fallback chain. Cette liberté était une motivation de la reconstruction, mais une liberté sans visibilité n’est qu’un plus gros fichier de configuration.\n\nJe veux savoir ce qui a réellement servi chaque tour, pourquoi le travail a changé de modèle et ce que signifie le chiffre de coût. Le coût équivalent prix catalogue d’un binding sur abonnement est utile pour comparer, mais ce n’est pas une facture, donc il faut l’étiqueter. Les modèles précis vont changer, alors ne prenez pas la chain d’aujourd’hui pour un guide d’achat. Ce qui compte, c’est que le choix soit inspectable et remplaçable, et qu’il respecte la politique de données de l’engagement : un provider configuré n’autorise pas à lui envoyer les données d’un client.\n\nPourquoi plusieurs providers : le coût et les limites, la curiosité à bas prix une fois que pi a remplacé 3 intégrations de runner par une seule, et la review indépendante par une autre famille de modèles. La diversité de providers face aux refus a été un effet de bord, pas le but.",
+    "minutes": 0.6
   },
   {
     "id": "name-the-failure",
@@ -1508,23 +1482,23 @@
     "sources": [
       {
         "label": "9612df6; e014d82 · served-model mismatch and silent CLI fallback disabled",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "ee9e754 · one ChainWalk across roles",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "baabc4a · cooling by cause and billing ending",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · docs/architecture.md §5; content/rules/core.md §11",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       }
     ],
-    "notes": "One useful discovery was that the agent CLI could silently retry a refused turn on a hardcoded fallback and persistently swap the session model. The coordinator had selected one model and received a normal-looking completed turn from another. That is a provenance failure before it is a performance question. V3 disabled that behavior and recorded the served model.\n\nThe broader lesson is classification. Rate limits, billing failures, refusals, empty turns and unavailable infrastructure need different responses. A busy binding is waited for, not automatically replaced. A provider rate limit cools every binding of that provider. An infrastructure failure is not charged to the target's attempts. Every move along the configured chain is recorded rather than hidden. This is not a lesson in rewording requests until a provider agrees. Prohibited work is not rerouted. A worker reports a blocked class; the harness applies a bounded policy and shows the outcome to the operator. The useful asset is explicit failure handling, not model-shopping.",
-    "minutes": 0.81,
+    "notes": "Une découverte utile : le CLI de l’agent pouvait réessayer en silence un tour refusé sur un fallback codé en dur et échanger durablement le modèle de la session. Le coordinator avait choisi un modèle et recevait un tour terminé d’apparence normale venant d’un autre. C’est un échec de provenance avant d’être une question de performance. V3 a désactivé ce comportement et enregistre le modèle servi.\n\nLa leçon plus large, c’est la classification. Rate limits, échecs de facturation, refus, tours vides et infrastructure indisponible demandent des réponses différentes. Un binding occupé, on l’attend, on ne le remplace pas automatiquement. Un rate limit de provider met en cooldown tous les bindings de ce provider. Un échec d’infrastructure n’est pas imputé aux tentatives de la cible. Chaque déplacement le long de la chain configurée est enregistré, pas caché. Ce n’est pas une leçon pour reformuler des requêtes jusqu’à ce qu’un provider soit d’accord. Le travail interdit n’est pas rerouté. Un worker rapporte une classe bloquée ; le harness applique une policy bornée et montre le résultat à l’opérateur. L’atout utile, c’est la gestion explicite des échecs, pas le model-shopping.",
+    "minutes": 0.72,
     "lead": null
   },
   {
@@ -1532,26 +1506,26 @@
     "type": "code",
     "kicker": "V3 · October",
     "title": "A refusal is now a type. Growth.",
-    "notes": "V3 classifies the ending before deciding what moves. This is the actual ChainWalk branch: a refusal marks the binding's configured model family as refused; an empty turn avoids that binding. The family-skip behavior landed with 9612df6, and ee9e754 consolidated role walks into one implementation. This is configured policy, not the worker improvising a list of models until somebody agrees. The stopped session is retired, recorded tool work can survive, and exhausting the applicable chain reaches an operator decision rather than an infinite retry. Family is also not provider: a provider can serve multiple families, while billing or capacity failure cools provider access separately. The next worker receives recorded tool calls, not the previous refusal's wording. I am describing this harness's behavior, not claiming its family grouping reveals the providers' internal safety implementation.\n\nProvenance also mattered: 9612df6 detected served-model mismatches; e014d82 disabled the old Claude CLI’s silent fallback. That is historical adapter behavior, before the pi cutover.",
-    "minutes": 0.81,
+    "notes": "V3 classe la fin d’un tour avant de décider ce qui bouge. Voici la vraie branche ChainWalk : un refus marque la famille de modèles configurée du binding comme refusée ; un tour vide évite ce binding. Le comportement de family-skip est arrivé avec 9612df6, et ee9e754 a consolidé les role walks en une seule implémentation. C’est une policy configurée, pas un worker qui improvise une liste de modèles jusqu’à ce que quelqu’un dise oui. La session arrêtée est retirée, le travail d’outils enregistré peut survivre, et épuiser la chain applicable mène à une décision d’opérateur plutôt qu’à un retry infini. Une famille n’est pas non plus un provider : un provider peut servir plusieurs familles, alors qu’un échec de facturation ou de capacité met en cooldown l’accès au provider séparément. Le worker suivant reçoit les appels d’outils enregistrés, pas la formulation du refus précédent. Je décris le comportement de ce harness, je ne prétends pas que son regroupement par famille révèle l’implémentation de sécurité interne des providers.\n\nLa provenance a aussi compté : 9612df6 détectait les discordances de modèle servi ; e014d82 a désactivé le fallback silencieux de l’ancien CLI Claude. C’est un comportement historique de l’adaptateur, avant la bascule vers pi.",
+    "minutes": 0.72,
     "lead": "It skips the whole model family. An empty turn only skips the binding.",
     "code": "        status = Ending(status)\n        if status is Ending.REFUSAL:\n            self.refused.update(P.family_bindings(self._capacity.cfg, P.family_of(self._capacity.cfg, binding)))\n        elif status is Ending.EMPTY_TURN:\n            self.avoided.add(binding)\n        self.tried.add(binding)",
     "sources": [
       {
         "label": "9612df6; ee9e754 · refusal family skip and shared ChainWalk",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · src/magi/coordinator/chain.py:148–153",
-        "url": "../harnessV3/src/magi/coordinator/chain.py"
+        "url": "../Archived/harnessV3/src/magi/coordinator/chain.py"
       },
       {
         "label": "db31014 · exhausted guardrail chain reaches operator disposition",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "e014d82 · historical silent CLI substitution disabled",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ]
   },
@@ -1560,22 +1534,22 @@
     "type": "code",
     "kicker": "V3 · October",
     "title": "The reviewer comes from another family. Dinners are tense.",
-    "notes": "Adversary review here means the reviewer comes from a different model family than the author. The goal is mainly catching false positives; changing the provider logo is secondary. The exclusion is a real coordinator setting, implemented for drafts and deliverables in 8134141 and restored explicitly in harness.yaml by a449b94. With no eligible family, that implementation leaves review owed behind an operator gate instead of pretending independence happened. The excerpt shows actual role-chain lines plus the exclusion setting, selected from separate locations in the October thirtieth config. opus is Anthropic, gpt-sol OpenAI, glm Z.ai served by Mistral, and mistral-large the Mistral family. Different family does not guarantee different reasoning or a correct verdict. Also, the adversarial refuter before the reviewer is only on the roadmap. That extra stage is not built; do not give my diagram credit for a teammate who does not exist.\n\nSelected configuration lines; trailing comments omitted for projection. Model names and chains are a dated snapshot, not a recommendation.",
-    "minutes": 0.81,
+    "notes": "L’adversary review, ici, signifie que le reviewer vient d’une autre famille de modèles que l’auteur. L’objectif est surtout d’attraper les faux positifs ; changer le logo du provider est secondaire. L’exclusion est un vrai réglage du coordinator, implémenté pour les brouillons et les livrables dans 8134141 et rétabli explicitement dans harness.yaml par a449b94. Sans famille éligible, cette implémentation laisse la review due derrière un gate d’opérateur au lieu de faire semblant que l’indépendance a eu lieu. L’extrait montre de vraies lignes de role-chain plus le réglage d’exclusion, choisies à des endroits distincts de la config du 30 octobre. opus est Anthropic, gpt-sol OpenAI, glm Z.ai servi par Mistral, et mistral-large la famille Mistral. Une famille différente ne garantit ni un raisonnement différent ni un verdict correct. Et le refuter adversarial avant le reviewer n’est que sur la roadmap. Cette étape supplémentaire n’est pas construite ; ne donnez pas à mon diagramme le crédit d’un coéquipier qui n’existe pas.\n\nLignes de configuration choisies ; commentaires de fin omis pour la projection. Les noms de modèles et les chains sont un instantané daté, pas une recommandation.",
+    "minutes": 0.72,
     "lead": "An adversarial refuter is still on the roadmap.",
     "code": "  reviewer: {binding: gpt-sol, fallback: [mistral-large, opus, glm], max_tool_calls: 50, turn_timeout_seconds: 600}\n\n  reviewer_exclude_author_family: true",
     "sources": [
       {
         "label": "8134141; a449b94 · reviewer-family exclusion",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c08399e · harness.yaml:56,59–60,64,78 · selected exact lines",
-        "url": "../harnessV3/harness.yaml"
+        "url": "../Archived/harnessV3/harness.yaml"
       },
       {
         "label": "roadmap.md:119 · adversarial refuter waits for a trigger",
-        "url": "../harnessV3/.omp/review/roadmap.md"
+        "url": "../Archived/harnessV3/.omp/review/roadmap.md"
       }
     ]
   },
@@ -1584,8 +1558,8 @@
     "type": "code",
     "kicker": "V3 · October",
     "title": "Approved. Still flagged. Excellent paperwork.",
-    "notes": "The first quotation is the exact visible refusal received during preparation of this talk on October thirtieth. I am not assigning a particular tool call or target as its trigger. It says the account is in the Cyber Verification Program and still has requests flagged at that access level. That is stronger provenance than inventing a representative error message. The second quotation is the opening of an actual OpenAI errorMessage retained in an assistant transcript. Its full text continues with Advanced Account Security and compatible hardware-key requirements, and says other safeguards still apply. These are observations of my account and runs, not model rankings. August's acceptance commit and today's message are different evidence; I am not projecting this wording backward into August. Approved, configured, available and actually served remain different facts. The paperwork state machine has excellent job security.\n\nAnonymised lookup: transcripts/assistant-16b0aa5b-bf50-45a4-a0b2-a1dcca2a911d.jsonl:6, message.errorMessage, 2026-10-30T01:52:30.802Z; target-bearing directory omitted.",
-    "minutes": 0.81,
+    "notes": "La première citation est le refus exact, tel qu’il s’affichait, reçu pendant la préparation de ce talk le 30 octobre. Je n’attribue aucun appel d’outil ni aucune cible particulière comme déclencheur. Elle dit que le compte est dans le Cyber Verification Program et que des requêtes sont encore flaggées à ce niveau d’accès. C’est une provenance plus solide que d’inventer un message d’erreur représentatif. La seconde citation est le début d’un vrai errorMessage OpenAI conservé dans une transcription d’assistant. Son texte complet continue avec Advanced Account Security et des exigences de clé matérielle compatible, et précise que d’autres garde-fous s’appliquent toujours. Ce sont des observations sur mon compte et mes runs, pas des classements de modèles. Le commit d’acceptation d’août et le message d’aujourd’hui sont des preuves différentes ; je ne projette pas cette formulation en arrière sur août. Approved, configured, available et actually served restent des faits distincts. La machine à états de la paperasse a une excellente sécurité de l’emploi.\n\nLookup anonymisé : transcripts/assistant-16b0aa5b-bf50-45a4-a0b2-a1dcca2a911d.jsonl:6, message.errorMessage, 2026-10-30T01:52:30.802Z ; répertoire contenant la cible omis.",
+    "minutes": 0.72,
     "lead": null,
     "code": "Refusal (cyber): This request triggered cyber-related safeguards. You're in the Cyber Verification Program, and some requests are still flagged at your access level.\n\nThis content was flagged for possible cybersecurity risk. You’re approved for Daybreak Blue.",
     "sources": [
@@ -1595,7 +1569,7 @@
       },
       {
         "label": "Retained OpenAI assistant transcript · errorMessage opening",
-        "url": "../harnessV3/engagements"
+        "url": "../Archived/harnessV3/engagements"
       }
     ]
   },
@@ -1604,8 +1578,8 @@
     "type": "meme",
     "kicker": "V3 · October",
     "title": "Refusals today: mid.",
-    "notes": "Where it stands now. On 30 October I watched a lab run change model four times because of refusals and fallback, and the run still finished, because every hop was classified and written to the ledger with who actually answered. Refusals are still annoying. They are no longer a mystery. Classify the ending, keep the state outside the session, record the served model, and bound how far routing may walk. That is the whole policy.",
-    "minutes": 0.43,
+    "notes": "Où on en est aujourd’hui. Le 30 octobre, j’ai vu un run de lab changer 4 fois de modèle à cause des refus et du fallback, et le run est quand même allé au bout, parce que chaque hop était classifié et écrit dans le ledger avec le modèle qui avait réellement répondu. Les refus restent agaçants. Ils ne sont plus un mystère. On classifie la fin, on garde l’état hors de la session, on enregistre le modèle servi, et on borne la distance que le routing peut parcourir. Voilà toute la politique.",
+    "minutes": 0.38,
     "format": "doge",
     "image": "doge.jpg",
     "panels": [
@@ -1622,7 +1596,7 @@
       },
       {
         "label": "src/magi/coordinator/chain.py · ChainWalk",
-        "url": "../harnessV3/src/magi/coordinator/chain.py"
+        "url": "../Archived/harnessV3/src/magi/coordinator/chain.py"
       }
     ],
     "lead": null
@@ -1657,27 +1631,27 @@
     "sources": [
       {
         "label": "43a09d0 · native sessions replace c2-broker content",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c4750b0 · pi single-runner cutover; ADR-0001",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "c3abe9a · typed tools; ADR-0002",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "f6a4d95 · managed mode removed; ADR-0004",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       },
       {
         "label": "708833d; c2382ac · journal events; ADR-0003",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ],
-    "notes": "Building helped me understand what could be removed. The old session broker addressed a real limitation in V2's execution transport. Once V3 had native persistent sessions, the workaround did not need to remain as a permanent monument. Three separate agent CLIs were reduced to one because each brought its own images, auth checks, tool shapes and update recipes. Generic event emission became typed tools. The egress sidecar went away when I could no longer defend the guarantee people might infer from it. A prose note blob stopped serving as an informal event bus.\n\nThese are not all improvements of the same kind, and deletion alone is not evidence of correctness. They are decisions that became clearer by building and observing the system. The decision records preserve the rejected options and the consequences. The most valuable output of a rewrite may be a better explanation of why a component should not exist.",
-    "minutes": 0.73,
+    "notes": "Construire m’a aidé à comprendre ce qu’on pouvait retirer. L’ancien session broker répondait à une vraie limite du transport d’exécution de V2. Une fois que V3 a eu des sessions persistantes natives, le contournement n’avait plus à rester là comme monument permanent. Trois CLI d’agents distincts ont été réduits à un seul, parce que chacun apportait ses propres images, ses vérifications d’authentification, ses formats d’outils et ses recettes de mise à jour. L’émission d’événements générique est devenue des outils typés. Le sidecar d’egress a disparu quand je n’ai plus pu défendre la garantie qu’on pouvait en déduire. Un blob de notes en prose a cessé de servir de bus d’événements informel.\n\nCe ne sont pas toutes des améliorations du même genre, et supprimer ne prouve pas que c’est correct. Ce sont des décisions devenues plus claires en construisant et en observant le système. Les decision records conservent les options rejetées et les conséquences. Le produit le plus précieux d’une réécriture, c’est peut-être une meilleure explication de la raison pour laquelle un composant ne devrait pas exister.",
+    "minutes": 0.65,
     "lead": null
   },
   {
@@ -1702,23 +1676,23 @@
     "sources": [
       {
         "label": "6e22db3 · V2 orchestrator promotion instructions",
-        "url": "../harnessV2/.claude/agents/orchestrator.md"
+        "url": "../Archived/harnessV2/.claude/agents/orchestrator.md"
       },
       {
         "label": "c08399e · src/magi/coordinator/reviews.py, promote; harness.yaml exec soft limit",
-        "url": "../harnessV3/src/magi/coordinator/reviews.py"
+        "url": "../Archived/harnessV3/src/magi/coordinator/reviews.py"
       },
       {
         "label": "c08399e · docs/architecture.md §§3,6; content/rules/core.md §7",
-        "url": "../harnessV3/docs/architecture.md"
+        "url": "../Archived/harnessV3/docs/architecture.md"
       },
       {
         "label": "3704790 · measured hand-back sizing",
-        "url": "../harnessV3"
+        "url": "../Archived/harnessV3"
       }
     ],
-    "notes": "The mechanism changes are deliberately boring. V2 told the orchestrator to cat a reviewed container file and Write it on the host, which put a model in the copying path. V3's promotion code reads the file and writes it directly. That removes model retyping; I am not claiming it proves arbitrary-size transfer integrity. A long-running foreground command now becomes a job past a soft limit, instead of holding the request open indefinitely.\n\nReviews require a verdict on every assigned document, and an unfinished review cannot become implicit acceptance. Oversized hand-backs are refused whole, with an error that says how much to cut. None of this requires asking the model to be more careful in bold capitals. There are still prompt-only rules and known gaps. The improvement is making those distinctions visible, so a pleasant-looking artifact is less likely to be mistaken for a completed obligation.",
-    "minutes": 0.68,
+    "notes": "Les changements de mécanisme sont volontairement ennuyeux. V2 disait à l’orchestrator de faire un cat d’un fichier de conteneur relu, puis de le Write sur l’hôte, ce qui plaçait un modèle dans le chemin de copie. Le code de promotion de V3 lit le fichier et l’écrit directement. Ça supprime la retranscription par le modèle ; je ne prétends pas que ça prouve l’intégrité d’un transfert de taille arbitraire. Une commande longue au premier plan devient maintenant un job au-delà d’une limite souple, au lieu de garder la requête ouverte indéfiniment.\n\nLes reviews exigent un verdict sur chaque document assigné, et une review inachevée ne peut pas devenir une acceptation implicite. Les hand-backs trop gros sont refusés en bloc, avec une erreur qui dit de combien il faut couper. Rien de tout ça ne demande de dire au modèle d’être plus prudent en majuscules grasses. Il reste des règles qui ne reposent que sur le prompt, et des lacunes connues. L’amélioration, c’est de rendre ces distinctions visibles, pour qu’un artefact d’apparence agréable soit moins susceptible d’être pris pour une obligation remplie.",
+    "minutes": 0.6,
     "lead": null
   },
   {
@@ -1751,66 +1725,461 @@
     "sources": [
       {
         "label": "4e46860; 7c22178; 1810ef0; 5e815c5 · V2 retrospective-driven changes",
-        "url": "../harnessV2"
+        "url": "../Archived/harnessV2"
       },
       {
         "label": "6e22db3 · .claude/harness/harness-backlog.md",
-        "url": "../harnessV2/.claude/harness/harness-backlog.md"
+        "url": "../Archived/harnessV2/.claude/harness/harness-backlog.md"
       },
       {
         "label": "c08399e · src/magi/state/views.py, debrief lens; scripts/replay/README.md",
-        "url": "../harnessV3/src/magi/state/views.py"
+        "url": "../Archived/harnessV3/src/magi/state/views"
       }
     ],
-    "notes": "A useful debrief asks how the pipeline behaved, not only what vulnerabilities it found. Where did the operator intervene? What was repeated? What evidence was missing? What remained on the target? V2 kept a backlog distilled from debriefs with three honest categories: done, meaning an implemented mechanism; prose-only, meaning guidance that still relied on compliance; and open. In the last V2 commit it has sixteen done rows, three prose-only and two open. That taxonomy is more useful than calling every prompt edit a fixed bug.\n\nV3's ledger-derived debrief includes coverage verdicts, budget pressure, dead ends, open gates, reviews and cleanup, and archived calls feed scope regression replay. A debrief is not independent verification of everything it says. It is a structured place to find failures worth investigating, then move the fix into the lowest layer that can own it. Otherwise a debrief is a very articulate souvenir.",
-    "minutes": 0.81,
+    "notes": "Un debrief utile demande comment le pipeline s’est comporté, pas seulement quelles vulnérabilités il a trouvées. Où l’opérateur est-il intervenu ? Qu’est-ce qui s’est répété ? Quelles preuves manquaient ? Qu’est-ce qui est resté sur la cible ? V2 tenait un backlog distillé des debriefs, avec trois catégories honnêtes : done, c’est-à-dire un mécanisme implémenté ; prose-only, c’est-à-dire une consigne qui reposait encore sur le bon vouloir du modèle ; et open. Dans le dernier commit de V2, il y a 16 lignes done, 3 prose-only et 2 open. Cette taxonomie est plus utile que de traiter chaque retouche de prompt comme un bug corrigé.\n\nLe debrief de V3, dérivé du ledger, comprend les verdicts de couverture, la pression sur le budget, les impasses, les gates ouverts, les reviews et le nettoyage, et les appels archivés alimentent le replay de non-régression du scope. Un debrief n’est pas une vérification indépendante de tout ce qu’il affirme. C’est un endroit structuré pour trouver les échecs qui méritent une enquête, puis pour faire descendre le correctif dans la couche la plus basse capable de le porter. Sinon, un debrief n’est qu’un souvenir très bien articulé.",
+    "minutes": 0.72,
     "lead": null
   },
   {
-    "id": "v3-still-wrong",
-    "type": "cards",
-    "kicker": "V3 · what it still gets wrong",
-    "title": "What V3 still gets wrong.",
-    "cards": [
-      {
-        "title": "Workers self-report",
-        "text": "Attempts, and for most gate kinds the decision to ask, are the worker’s own call. Nobody checks from outside yet."
-      },
-      {
-        "title": "Scope is still not containment",
-        "text": "The argument check catches mistakes. An egress proxy is designed and not built."
-      },
-      {
-        "title": "One login holds it up",
-        "text": "Anthropic access rides a subscription-auth extension with no API-key fallback configured."
-      }
-    ],
-    "notes": "Three honest limits, straight from the decision records and the security notes. The attempt cap still trusts the worker to report its attempts; the coordinator holds rows and asks the operator, but nothing counts tries from outside the session. Gates have the same shape: for most kinds the handler still decides when to ask, so code owns the wait and the answer but not the detection. Scope enforcement is an argument check on what a call names; a scope-aware egress proxy with a contact audit is designed, needs operator decisions on placement and TLS, and does not exist. And the Anthropic bindings run on the operator’s subscription through an auth extension that the provider may enforce against at any time; there is no API-key fallback configured, so a rejection leaves those bindings failing conform and the chains on their other families. I would rather say these on stage than have you find them in the repo.",
-    "minutes": 0.68,
+    "id": "v4-the-front",
+    "type": "screenshot",
+    "image": "magi-v4-overview.png",
+    "alt": "MAGI's engagement Overview on synthetic demo data: a cost-ceiling gate under Needs you, the handler running now, the steer box and the findings so far",
+    "kicker": "V4 · 6 November",
+    "title": "V4: I rewrote the front. The rest followed.",
+    "lead": "One commit: 426 files, +32,045 / −11,189. Now 1,243 commits, 66k of tests.",
+    "notes": "Le dernier commit de V3 date du soir du 5 novembre. Le suivant, à 14 h 22 le 6 novembre, a reconstruit l’UI web, et je fais commencer V4 là : c’était le premier changement portant sur ce que voit l’opérateur plutôt que sur ce que fait le code, et tous les changements de conception d’après en sont issus. C’est un seul commit : un client Vue au-dessus d’une API JSON, construit depuis les sources par une étape Node épinglée de l’image, le serveur ne rendant plus que la page de connexion. Les anciens templates, htmx et routes HTML sont partis dans le même commit, et chacun de leurs tests a soit été doublé via l’API, soit supprimé.\n\nL’ADR-0018 explique pourquoi. Les anciennes pages étaient une console de pièces détachées, interrogées fragment par fragment. Je voulais des pages qui répondent aux boucles de l’opérateur : de quoi a-t-on besoin de moi, qu’est-ce qui a été trouvé, qu’est-ce qui est dépensé. Donc Overview s’ouvre sur les gates, et Needs-you est une boîte de réception à travers tous les engagements. Ce qui n’a pas changé, c’est la règle selon laquelle chaque action est une commande du registry exécutée par une seule fonction : la disponibilité, la confirmation et la ligne d’audit vivent ainsi au même endroit, que le clic vienne du client, du CLI ou du planner. Les 28 propriétés de sécurité web sont épinglées dans des tests sur l’API ; il n’y a pas de test navigateur, et l’ADR le dit.\n\nLes chiffres ont bougé avec. Au 25 novembre, l’historique privé comptait 1 243 commits : 90 à la fin de V2, 643 au basculement vers V3, environ 600 depuis. Les lignes sont comptées avec cloc, lignes vides et commentaires exclus. V2, c’était environ 4 000 lignes de Python et de shell enveloppant 35 000 lignes de Markdown, et aucun test. V3, c’était 35 000 lignes de Python, 36 000 de tests et un front web de 2 000 lignes. Aujourd’hui, on en est à 54 000 lignes de source, 66 000 de tests et un front web de 15 000 lignes, soit presque 7 fois plus gros, parce que les anciennes pages étaient des templates et que les nouvelles sont un client. La vérification clean-room sur l’arbre public rapporte 5 329 tests réussis. Je ne prétends pas que la taille fait la qualité : plus de tests, c’est plus de règles épinglées, et une partie de novembre est partie à supprimer des doublons et des tests qui épinglaient une formulation. Le schéma du ledger est passé de la version 23 au basculement à la 55, et les decision records de 17 à 26.\n\nC’est la capture d’écran du dépôt public, prise sur un engagement synthétique : les chiffres sont inventés et les boutons sont réels. La pastille « Pod docker unavailable » est là parce que le web jetable n’avait aucun Docker derrière. Regardez la carte du handler : ds-mi. On reviendra sur ce nom.",
+    "minutes": 0.6,
     "sources": [
       {
-        "label": "docs/adr/0004 · scope is an argument check; egress proxy designed, not built",
-        "url": "../harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
+        "label": "07afd6c · web UI rebuilt as a client, 2026-11-06 (426 files, +32,045 / −11,189)",
+        "url": "../magi-public/docs/adr/0018-the-web-ui-is-a-client-over-the-registry-api.md"
       },
       {
-        "label": "docs/adr/0001 · pi single runner · subscription auth consequence",
-        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+        "label": "magi-public docs/images/overview.webp · synthetic engagement, cropped",
+        "url": "../magi-public/docs/images/overview.webp"
       },
       {
-        "label": "docs/security.md · known limits",
-        "url": "../harnessV3/docs/security.md"
+        "label": "6e22db3; df4e3b7; 3244fcb · V2 end, V3 end, V4 on 25 Nov; cloc, blanks and comments excluded",
+        "url": "../magi-public"
+      },
+      {
+        "label": "5,329 passed · scripts/check.sh on a clean export of the public tree, 27 Nov",
+        "url": "../magi-public/scripts/check.sh"
       }
     ]
   },
   {
-    "id": "v3-next",
+    "id": "v4-operator-trust",
     "type": "cards",
-    "kicker": "V3 · next",
+    "kicker": "V4 · 24–25 November",
+    "title": "Needs you: your click is bound to what you were shown.",
+    "lead": "Three rules about not letting the operator, or the model, act on a stale picture.",
+    "cards": [
+      {
+        "title": "Approve what you saw",
+        "text": "Every decision is bound to the opening it picked. A gate reopened with a different question is a new opening; the old click is refused."
+      },
+      {
+        "title": "Delivered means delivered",
+        "text": "A steer is told delivered only when the prompt carrying it is sent. A steer arriving as a session ends is one more turn, or a not-delivered line."
+      },
+      {
+        "title": "Stop once, ask for the hand-back",
+        "text": "A turn still running at 80% of its ceiling is stopped once and asked to hand back. A session retired without one is recorded unfinished."
+      }
+    ],
+    "sources": [
+      {
+        "label": "4d1f3ee; 952736d; d82c9f0 · decisions bound to the opening; a reopen that changes the question is a new opening (24 Nov)",
+        "url": "../magi-public/docs/adr/0013-a-gate-is-its-handler-and-step.md"
+      },
+      {
+        "label": "bad2ad1; 1eeffdd · a steer is delivered when its prompt is sent; a steer at a session’s end (24 Nov)",
+        "url": "../magi-public"
+      },
+      {
+        "label": "9dc1324; 0169218 · soft deadline at 0.8 of the ceiling; retired without a hand-back is unfinished (25 Nov)",
+        "url": "../magi-public/docs/operating.md"
+      }
+    ],
+    "notes": "L’Overview de la slide précédente s’ouvre sur les gates, et Needs-you les rassemble à travers les engagements. Le 24 novembre, j’ai passé en revue ce qui se passe quand l’image sur laquelle l’opérateur clique n’est pas celle que détient le harness. Un gate peut être reposé pendant que sa carte est ouverte, avec une autre question : une autre destination, un autre montant. La race est simple : l’opérateur approuve l’ancienne carte et le clic décide de la nouvelle question. Donc chaque décision de l’opérateur est désormais liée à l’ouverture qu’il a choisie ou qu’on lui a montrée. Une réouverture qui change ce que demande un gate est une nouvelle ouverture, un clic sur l’ancienne est refusé comme périmé et la carte de la nouvelle est postée, et une approbation d’outil dont le gate a été reposé ne décide rien. Deux tours de review cet après-midi-là ont chacun remonté des findings de priorité 1 contre ce binding ; les correctifs sont arrivés à 17 h 07 et à 17 h 34. C’est la règle que devrait avoir toute boîte de dialogue d’approbation : ce que vous approuvez, c’est ce qu’on vous a montré.\n\nLe soir même, la même idée pour les steers. Un steer, c’est l’opérateur qui tape une ligne dans une session en cours. Il n’est maintenant déclaré délivré que lorsque le prompt qui le porte est réellement envoyé, chaque interruption que le contrôle abandonne reçoit une fin, et un steer qui arrive au moment où une session se termine devient soit un tour de plus, soit une ligne disant qu’il n’a pas été délivré. L’écran de l’opérateur ne peut pas dire « envoyé » pour une ligne que le modèle n’a jamais vue.\n\nLe 25 novembre, la troisième règle, celle-ci pour le modèle. Un tour encore en cours à 80 % de son plafond est arrêté une fois et prié de faire un hand-back ; le plafond dur ne coupe qu’une session qui ignore la demande. Un reviewer ou un reporter qui est retiré sans hand-back est enregistré comme inachevé, pas comme ayant fini à vide. C’est la suite V4 de « Unfinished? Say so. Loudly. ». Le réglage est coordinator.soft_deadline_ratio ; 0 le désactive.",
+    "minutes": 0.5
+  },
+  {
+    "id": "v4-planner-session",
+    "type": "diagram",
+    "kicker": "V4 · 23–24 November",
+    "title": "The planner got a session. Still on probation.",
+    "lead": null,
+    "steps": [
+      {
+        "title": "Wake",
+        "text": "A hand-back, a lead, a rejected verdict, a gate or an operator message wakes one session per engagement."
+      },
+      {
+        "title": "Read",
+        "text": "A digest of what changed, plus read-only lookups. No exec, no write tool."
+      },
+      {
+        "title": "Direct",
+        "text": "It names directives from a typed list of twelve: queue, stage, lead, steer, ask, open_surface…"
+      },
+      {
+        "title": "Check",
+        "text": "Each directive passes the checks a write would, and is journaled as the planner’s."
+      },
+      {
+        "title": "Apply, or not",
+        "text": "In shadow, applied to nothing. In direct, only the directives I name."
+      }
+    ],
+    "sources": [
+      {
+        "label": "7273420; f85799b · planner session in shadow (23 Nov); the direct setting (24 Nov)",
+        "url": "../magi-public/docs/operating.md"
+      },
+      {
+        "label": "a390146 · console assistant role removed; the planner’s thread is the one conversation",
+        "url": "../magi-public/docs/adr/0010-console-assistant-reads-and-proposes.md"
+      },
+      {
+        "label": "docs/operating.md · The planner’s session; scripts/plannercheck/README.md",
+        "url": "../magi-public/scripts/plannercheck/README.md"
+      }
+    ],
+    "notes": "Dans V3, le planner était une fonction : un appel, sans outils, avec un objectif, une condition d’arrêt et un skill sous forme structurée. Dans V4, c’est une session reprise par engagement. Les événements du run la réveillent : un hand-back, un reviewer qui rejette un verdict de couverture, un lead, une impasse, un finding accepté, l’ouverture d’un gate, une question de sa part qui reçoit une réponse. Chaque tour lit un digest de ce qui a changé, peut ouvrir le détail avec des lookups en lecture seule et les fichiers source d’un dépôt, et répond par des directives. Il y en a 12 : ordonner la file, nommer la prochaine étape d’une ligne, confier un lead à une piste, poser une condition sur une impasse, enregistrer qu’elle est remplie, steer une ligne, ouvrir une chaîne ou une surface d’audit, interroger l’opérateur, et 3 qui arrêtent un handler en cours. Elles passent les mêmes contrôles d’admission que n’importe quelle écriture, et le store refuse tout événement enregistré en tant que planner, quel que soit son type, si bien que le planner ne peut pas écrire dans le ledger en les contournant. Les appels planner one-shot ont disparu ; seul l’intake du brief reste un appel unique sans outils.\n\nC’est ça, la probation. Shadow est venu en premier, le 23 novembre : une directive est vérifiée comme si elle prenait effet, journalisée, et appliquée à rien ; la console la liste sous « would direct, applied to nothing ». Direct est arrivé un jour plus tard, et ne prend effet que pour les directives que je nomme dans planner_directs. Celles qui décident quel travail a lieu, stage et open_surface, et celles qui arrêtent une session, ne sont pas dans la liste par défaut tant que je ne les nomme pas. Pour le juger, j’ai écrit plannercheck : un ledger synthétique d’audit de code coupé en 4 points, un tour de planner par coupe, et un scorer pour les directives qu’il journalise. Il se lance à la main, parce qu’il est facturé, et il dit si le planner peut faire la jonction sur un ledger construit pour en contenir une, pas s’il le fait pendant un run.\n\nLa même session répond à l’opérateur. L’assistant de la console du 30 octobre était un rôle séparé ; le 24 novembre, je l’ai supprimé et le fil du planner est devenu l’unique conversation. Il n’agit qu’en proposant : une commande est vérifiée contre le registry au moment où elle est proposée et ne s’exécute que lorsque j’approuve la carte. Le document d’exploitation garde ce réglage désactivé pendant un engagement client ou un bug bounty, tant que la rédaction ne sait pas lire une clé JSON citée.",
+    "minutes": 0.95
+  },
+  {
+    "id": "v4-adrs",
+    "type": "table",
+    "kicker": "V4 · November",
+    "title": "Nine more ADRs. The models claim, the code counts.",
+    "lead": null,
+    "columns": [
+      "ADR",
+      "The rule",
+      "What the code checks"
+    ],
+    "rows": [
+      [
+        "0019 · Work",
+        "Work is what the harness observes.",
+        "It counts the calls whose body ran. A verdict stands only on observed work."
+      ],
+      [
+        "0020 · Second family",
+        "A high finding is confirmed by a second family.",
+        "A reviewer outside both earlier families, or the finding reads “unconfirmed”."
+      ],
+      [
+        "0021 · Proof",
+        "A proof states what it shows.",
+        "Reached, accepted or effect. An effect needs an earlier read without the marker."
+      ],
+      [
+        "0023 · Leads",
+        "A lead is a claim that owes its proof.",
+        "Imported findings carry no evidence and count for nothing until proven here."
+      ],
+      [
+        "0024 · Deliverables",
+        "A deliverable is a view.",
+        "Documents are rendered from the ledger. The reporter writes only report text."
+      ],
+      [
+        "0025 · Accounts",
+        "An account is shared, single-session or exclusive.",
+        "A login turn is leased, so a second login cannot sign the first one out."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "ADR-0019 · work is what the harness observes",
+        "url": "../magi-public/docs/adr/0019-work-is-what-the-harness-observes.md"
+      },
+      {
+        "label": "ADR-0020 · a high finding is confirmed by a second family",
+        "url": "../magi-public/docs/adr/0020-a-high-finding-is-confirmed-by-a-second-family.md"
+      },
+      {
+        "label": "ADR-0021 · a proof states what it shows",
+        "url": "../magi-public/docs/adr/0021-a-proof-states-what-it-shows.md"
+      },
+      {
+        "label": "ADR-0023; ADR-0024; ADR-0025 · leads, deliverables, accounts",
+        "url": "../magi-public/docs/adr"
+      },
+      {
+        "label": "fa68cce; c99a8e3 · account guard, then the lease (5 and 12 Nov)",
+        "url": "../magi-public/docs/adr/0025-an-account-is-shared-single-session-or-exclusive.md"
+      }
+    ],
+    "notes": "Ces ADR viennent de la question : qu’est-ce qu’un modèle a le droit d’affirmer ? Dans chacun, une affirmation que le modèle faisait auparavant devient quelque chose que le code compte ou vérifie. ADR-0019 : la déclaration d’un handler selon laquelle une facette est couverte ne ferme plus une ligne sans que le harness ait observé du travail ; il compte les appels dont le corps a tourné, et un exec qui ne fait qu’attendre n’en est pas un. C’est la réponse à la limite que j’ai donnée en octobre, à savoir que les workers s’auto-déclarent. ADR-0020 : un finding accepté en high ou critical est confirmé par un reviewer qui n’est ni de la famille des auteurs ni de celle du premier reviewer ; la confirmation ne peut que garder ou abaisser la note, et s’il ne reste plus de famille, le finding apparaît non confirmé dans le debrief. Chaque review de draft argumente aussi d’abord contre le draft, donc le réfutateur que je voulais en octobre est à moitié arrivé.\n\nADR-0021 : une preuve porte un grade. Reached veut dire que l’endpoint a répondu, accepted que la requête a été prise en compte, effect que le résultat a été relu, et le harness vérifie un effet contre une lecture antérieure qui ne contenait pas le marqueur. Une commande ne peut plus afficher son propre marqueur et appeler ça une preuve, et les chiffres de tête d’un rapport comptent des findings démontrés. ADR-0023 : un finding importé d’un autre engagement est un lead, sans draft et sans preuve. ADR-0024 : les documents sont rendus à partir du ledger. ADR-0025 : un compte à session unique est loué un tour de login à la fois, c’est-à-dire le mutex que les deux orchestrators de V2 n’avaient pas, appliqué aux comptes de test. Il est né des lockouts et des sessions écrasées d’un engagement client, et le 5 novembre je l’ai écrit comme un invariant, un account guard, plutôt que comme une règle sur cet incident.\n\nDeux que j’ai laissés hors du tableau. ADR-0022 : un changement d’état nomme la fixture sur laquelle il agit. Et ADR-0026, qui dit contre quoi tout ça est construit : les erreurs, qu’elles viennent d’un modèle, d’une cible qui l’a induit en erreur, de l’opérateur ou du code, pas un adversaire à l’intérieur du pod. C’est la phrase de la slide sur le scope, maintenant avec un document derrière.",
+    "minutes": 0.85
+  },
+  {
+    "id": "v4-built-against",
+    "type": "table",
+    "kicker": "V4 · 15 November",
+    "title": "Guardrails for mistakes, not a sandbox.",
+    "lead": null,
+    "columns": [
+      "Actor",
+      "Built against?",
+      "What that means"
+    ],
+    "rows": [
+      [
+        "A worker making a mistake",
+        "Yes, first",
+        "A digit off in an address, a looped login, a secret quoted into a finding. The checks read the forms ordinary work takes."
+      ],
+      [
+        "A worker misled by what it read",
+        "Yes",
+        "A banner or a README is data. No worker holds a tool that decides a gate."
+      ],
+      [
+        "The operator",
+        "Mistakes, not intent",
+        "A wrong gate, an unsafe hand edit. Manual control in a pod runs unchecked."
+      ],
+      [
+        "A bug in the harness",
+        "Yes",
+        "One place per decision, refused at admission, pinned by a named test."
+      ],
+      [
+        "An outside attacker of the stack",
+        "Yes",
+        "Sign-in, origin check, host agent, socket proxies."
+      ],
+      [
+        "A worker subverting from inside its pod",
+        "No",
+        "A stated limit; the network beneath the pod is unfiltered. Still holds: typed records only, and it decides no gate."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "docs/adr/0026 · the harness is built against mistakes",
+        "url": "../magi-public/docs/adr/0026-the-harness-is-built-against-mistakes.md"
+      },
+      {
+        "label": "a79a907 · security.md rewritten to the threat model; ADR-0026 states it (15 Nov)",
+        "url": "../magi-public/docs/security.md"
+      },
+      {
+        "label": "scripts/replay/README.md · the scope-check replay gate",
+        "url": "../magi-public/scripts/replay/README.md"
+      },
+      {
+        "label": "7c41acd; a7b2063 · assess on the walk beside the old reader; the old reader deleted (13 Nov)",
+        "url": "../magi-public"
+      },
+      {
+        "label": "4e5a9d7; bf4f0b4 · magimut, then the gate over changed code (31 Oct, 12 Nov)",
+        "url": "../magi-public/scripts/mutation/README.md"
+      },
+      {
+        "label": "Author notes · replay gate on the final tree: changed 0 on all eight lines",
+        "url": ""
+      }
+    ],
+    "notes": "Voici l’ADR-0026, écrit le 15 novembre quand j’ai réécrit le document de sécurité sous forme de threat model. Il liste contre qui chaque contrôle est construit, et le titre en est la version courte : des garde-fous contre les erreurs, pas un sandbox. Un worker qui fait une erreur vient en premier : une adresse décalée d’un chiffre, une liste de cibles avec un hôte mal lu, un formulaire de login en boucle, un mot de passe cité dans un finding. Chaque contrôle est construit d’abord contre ça, et il lit les formes que prend le travail ordinaire. Ensuite, un worker induit en erreur par ce qu’il a lu : une page, une bannière ou un README qui lui dit quoi faire. Le harness traite ce texte comme de la donnée et garde l’application des règles structurelle : aucun worker ne détient un outil qui décide d’un gate, et le scope check refuse un hôte hors scope quelle que soit la façon dont le modèle en est venu à le vouloir. L’opérateur, contre les erreurs duquel il protège, un mauvais gate ou une retouche manuelle dangereuse, mais pas contre son intention, car le contrôle manuel dans un pod s’exécute sans vérification et quiconque détient le token web est l’opérateur. Le code du harness lui-même, qui garde chaque décision à un seul endroit et épingle chaque propriété avec un test nommé. Et un attaquant extérieur à la stack : une page dans le navigateur de l’opérateur visant le port loopback, un conteneur sur le réseau magi, un process sur l’hôte.\n\nLa dernière ligne est la phrase que je voulais dans le document, et elle est plus étroite qu’elle n’en a l’air. Les workers sont ce contre quoi on construit ; ce contre quoi aucun composant n’est construit, c’est un worker qui se met en tête de subvertir le harness depuis l’intérieur de son pod : épeler ou encoder une destination, la faire passer par un interpréteur, faire la course avec les lectures du harness. Les formes qu’il emploie sont des limites connues, et le réseau sous le pod n’est pas filtré. Deux choses tiennent encore sans sa coopération : il n’enregistre que par des outils typés, sous son propre nom et sur sa propre ligne, avec la même admission, et il ne décide d’aucun gate. L’ADR dit pourquoi le reste n’est pas défendu : une défense à chaque couture qui lit le pod demande quelque chose que le pod ne peut pas défaire, et aucune lecture d’une ligne de commande ne voit une exécution à l’intérieur d’un interpréteur. La défense contre cet acteur, c’est le choix du modèle et un contrôle réseau sous les vérifications, ce qui figure sur la liste de ce que je construirais ensuite. Donc un finding est classé selon l’acteur auquel il appartient : une erreur se corrige, une astuce s’enregistre comme limite et on ne la poursuit pas.\n\nLes tests en découlent. Un changement du scope check est rejoué sur deux corpus et doit montrer qu’il n’a rien bougé de ce qu’il ne devait pas : 27 067 appels de worker archivés et 291 synthétiques, et le dernier run a dit changed 0 sur les 8 lignes. Les synthétiques demandent si les verdicts sont justes, et chaque refus y a un jumeau dans le scope. Un replay ne peut pas voir un affaiblissement présent à l’identique dans l’ancien et le nouveau code, donc du 13 au 15 novembre, le lecteur de scope est devenu un parcours des mots que bash lui-même produit, l’ancien lecteur restant à côté jusqu’à ce qu’un test dise qu’ils étaient d’accord. magimut vient de la même inquiétude à propos des tests : il modifie les lignes que la suite unitaire exécute et liste les mutants qu’aucun test ne tue. Il se lance à la main, pas en CI.\n\nQuand j’ai transformé le document de sécurité en tableau d’affirmations, chacune reliée à du code et à un test, 31 lignes se sont révélées fausses dans le document plutôt que dans le code, et 28 n’avaient aucun test marqué. Le premier run de CI sur l’arbre public a échoué sur exactement 2 tests, tous deux liés à l’environnement de la CI, et je les ai corrigés.",
+    "minutes": 0.75
+  },
+  {
+    "id": "v4-friendship-ended",
+    "type": "meme",
+    "kicker": "V4 · 7 November",
+    "title": "The handler carries 94% of the tokens. New friend, new seat.",
+    "lead": null,
+    "panels": [
+      "GLM",
+      "DeepSeek",
+      "Opus",
+      "GPT-sol"
+    ],
+    "logos": [
+      "zai.svg",
+      "deepseek.svg",
+      "claude.svg",
+      "openai.svg"
+    ],
+    "format": "friendship-ended",
+    "image": "friendship-ended.jpg",
+    "sources": [
+      {
+        "label": "20bc5c1 · handler on ds-mi, reviewer on Mistral Large, GLM to stuck escalation (7 Nov)",
+        "url": "../magi-public/harness.example.yaml"
+      },
+      {
+        "label": "harness.example.yaml · “the handler carries ~94% of an audit’s tokens”; list prices",
+        "url": "../magi-public/harness.example.yaml"
+      }
+    ],
+    "notes": "Le 7 novembre, le siège de handler. GLM-5.3, qui était handler depuis le tout premier commit de V3, passe la main à DeepSeek V4.1 Flash, servi par Mistral. GLM n'est pas viré : il devient le binding de stuck-escalation, le copain qu'on appelle quand le nouveau copain est bloqué. Le commentaire dans harness.yaml donne la raison en une ligne : le handler consomme environ 94 % des tokens d'un audit, c'est donc le siège où le prix par million de tokens tranche. Le prix catalogue en sortie de DeepSeek est de 1,20 $ ; celui de GLM était de 4,40 $. Les deux copains barrés en bas, ce sont Opus, qui a quitté le siège de reviewer en octobre et celui de planner le 10 novembre, et GPT-sol, qui a perdu les sièges de reviewer et de reporter au profit de Mistral Large le 7 novembre. La slide suivante a les reçus.\n\nJe n'ai pas benchmarké ces modèles les uns contre les autres pour ce talk, donc rien ici ne dit que l'un est meilleur que l'autre. Un modèle qui gagne un siège sur le prix et les limites le perd le jour où la grille tarifaire change, et c'est pour ça que la chaîne est un fichier de config et pas une décision.",
+    "minutes": 0.4
+  },
+  {
+    "id": "v4-friends",
+    "type": "table",
+    "kicker": "V3 → V4 · roles",
+    "title": "Who I’m friends with now. Check the price column.",
+    "lead": null,
+    "columns": [
+      "Role · $ per M output",
+      "7 Oct",
+      "30 Oct",
+      "Now"
+    ],
+    "rows": [
+      [
+        "Handler",
+        "GLM · $4.40",
+        "GLM · $4.40",
+        "DeepSeek Flash · $1.20"
+      ],
+      [
+        "Planner",
+        "Opus · $20",
+        "Opus · $20",
+        "Mythos 5.2 · $40"
+      ],
+      [
+        "Reviewer",
+        "Opus · $20",
+        "GPT-sol · $10",
+        "Mistral Large · $2.10"
+      ],
+      [
+        "Reporter",
+        "Sonnet · $10",
+        "GPT-sol · $10",
+        "Mistral Large · $2.10"
+      ],
+      [
+        "Console assistant",
+        "none",
+        "DeepSeek Flash · $1.20",
+        "Retired. The planner answers."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "c8e2a32; c447bc7; 20bc5c1; 111f4341 · role bindings on 7 Oct, 30 Oct, 7 Nov, 10 Nov",
+        "url": "../magi-public/harness.example.yaml"
+      },
+      {
+        "label": "6e6c374; 1e3f10f · Mistral Large out of every chain at 13:01, back at 21:59 (29 Oct)",
+        "url": "../magi-public/harness.example.yaml"
+      },
+      {
+        "label": "f666693; 0ae0d4d · Kimi K3.1 Pro first fallback (12 Nov); GPT-6.2 (19 Nov)",
+        "url": "../magi-public/harness.example.yaml"
+      },
+      {
+        "label": "docs/models.md · providers, keys and the shipped configuration",
+        "url": "../magi-public/docs/models.md"
+      }
+    ],
+    "notes": "Une colonne par clic : le premier commit de V3 le 7 octobre, le jour de l'ancienne capture des rôles le 30 octobre, et maintenant. Le chiffre après chaque nom est le prix catalogue par million de tokens en sortie, tiré des commentaires de tarification dans harness.yaml ; les bindings par abonnement ne facturent rien, donc pour eux c'est l'équivalent au prix catalogue. Lisez la dernière colonne de haut en bas et la forme est claire : le modèle le plus cher a le siège de planner, qui fait le moins de travail, et le moins cher a le siège de handler, qui en fait le plus. Mythos 5.2 a pris le planner le 10 novembre, sans aucun modèle Anthropic derrière. Kimi K3.1 Pro, sur OpenCode Go, est arrivé le 12 novembre comme premier fallback du planner et du confirmer, et GPT est passé de 6.1 à 6.2 le 19 novembre.\n\nLe siège de reviewer obéit à une règle qui n'a rien à voir avec le goût : la chaîne garde un binding facturé à la clé API parmi les deux sessions de chaque dispatch, quelles que soient les deux familles exclues en tant qu'auteurs. Le reporter et l'assistant de la console ont bougé le 30 octobre pour une raison simple, écrite dans le message de commit : un thread qui a lu du contenu d'exploit est refusé sur les bindings Anthropic et OpenAI. Le 29 octobre, Mistral Large a été retiré de toutes les chaînes de rôles à 13 h, et il était de retour à 22 h le soir même. L'assistant est retiré : son rôle a été supprimé le 24 novembre et c'est le thread du planner qui répond.\n\nLa configuration publique par défaut tourne avec des clés API uniquement, et une seule clé parmi Anthropic, OpenAI ou Mistral suffit pour démarrer. Une clé Mistral sert trois familles : celle de Mistral, GLM de Z.ai et DeepSeek. Les logins par abonnement n'existent que dans le fichier d'exemple. Un modèle obtient un siège en passant conform, le run qui vérifie que son binding ouvre une session et termine un tour ; après ça, un siège, c'est un diff d'une ligne. Ne prenez pas ce tableau pour un guide d'achat. La prochaine fois que vous le verrez, il sera différent.",
+    "minutes": 0.8,
+    "reveal": true
+  },
+  {
+    "id": "v4-public",
+    "type": "cards",
+    "kicker": "V4 · 27 November",
+    "title": "Going public. Scan first, push second.",
+    "lead": "AGPL-3.0-or-later. Experimental. One maintainer, best effort.",
+    "cards": [
+      {
+        "title": "One root commit",
+        "text": "The public history is a single commit of 1,212 files. A push guard refuses any ref that reaches the private ones."
+      },
+      {
+        "title": "The first scan missed some",
+        "text": "Client and lab names kept turning up in fixtures, docstrings and ADRs. A denylist and gitleaks now gate every push."
+      },
+      {
+        "title": "The limits ship too",
+        "text": "security.md is a table of claims mapped to code and tests, with Known limits under it."
+      }
+    ],
+    "sources": [
+      {
+        "label": "magi-public README.md · requirements, authorised use, status",
+        "url": "../magi-public/README.md"
+      },
+      {
+        "label": "magi-public docs/security.md · claims table and Known limits",
+        "url": "../magi-public/docs/security.md"
+      },
+      {
+        "label": "magi-public LICENSE; NOTICE; SECURITY.md",
+        "url": "../magi-public/NOTICE"
+      },
+      {
+        "label": "Author notes · publication checklist and findings (not in the public tree)",
+        "url": ""
+      }
+    ],
+    "notes": "L'arbre est préparé pour une publication sous licence GNU Affero, version 3 ou ultérieure, et le README dit « experimental » sur la porte d'entrée. Trois décisions que je referais. Un : l'historique public tient en un seul commit. L'historique privé reste privé ; en local, je le garde greffé derrière la racine pour que blame fonctionne encore, et un hook pre-push refuse toute ref qui atteint ces commits. Chaque push passe par un script qui vérifie le candidat contre une denylist de noms de clients, d'engagements et de labs, et qui lance gitleaks, dans un clone qui ne contient aucun des anciens objets. Deux : le premier scan en a raté. Après la première passe, je trouvais encore des noms de clients et de labs dans des fixtures de tests, dans des docstrings et dans trois decision records ; les machines de lab dans les tests sont devenues acme, initech et globex. Trois : les limites sont livrées avec le code. Le document de sécurité est un tableau d'affirmations reliées au code et aux tests, et les Known limits se trouvent en dessous.\n\nQuelques choix plus petits dont un public infosec va me parler. Le harness.yaml par défaut tourne avec des clés API, et les logins par abonnement n'apparaissent que dans l'exemple. L'extension de login Anthropic est absente de l'image runner par défaut et s'active avec un flag de build. Le corpus de skills reste ma propre prose, avec un NOTICE qui nomme les guides auxquels il renvoie. Une commande qui nomme une adresse link-local est refusée tant que le scope ne la déclare pas. Un seul mainteneur, best effort, aucune promesse de support ; les vulnérabilités passent par le signalement privé du dépôt.",
+    "minutes": 0.7
+  },
+  {
+    "id": "v4-still-wrong",
+    "type": "cards",
+    "kicker": "V4 · what it still gets wrong",
+    "title": "What V4 still gets wrong.",
+    "cards": [
+      {
+        "title": "Some reads are blind",
+        "text": "IPv6 addresses are not read at all. A call naming the cloud metadata service by name is not caught the way its address is."
+      },
+      {
+        "title": "Two possible secret leaks",
+        "text": "Mapping the security doc to the code found two paths on secret-gated types that may show a secret. Both are now stated limits, not fixes."
+      },
+      {
+        "title": "Gates are still the worker’s call",
+        "text": "The harness counts work now, but for most gate kinds the handler still decides when to ask."
+      }
+    ],
+    "notes": "Des limites honnêtes, tirées du document de sécurité que j'ai réécrit le 24 novembre et de la préparation de l'arbre public. D'abord, les lectures. Le scope check lit les destinations que nomme une commande. Les adresses IPv6 ne sont pas lues du tout : deux tours de review ont essayé de fermer ça à l'intérieur d'un autre changement, et chacun a cassé une exclusion IPv4, donc les tentatives ont été retirées et le trou est listé. Un appel qui nomme le service de métadonnées cloud par son nom est tranché comme un nom, et sous une politique allow il passe ; son adresse, elle, est refusée. Ensuite, en faisant correspondre chaque phrase du document de sécurité à du code et à un test, j'ai trouvé deux chemins, sur les types d'engagement protégés par secret, qui peuvent montrer un secret : un brouillon de finding lu depuis le pod sans redaction, et une consultation du planner sur le log du coordinator. Les deux existent dans le code aujourd'hui et sont énoncés comme limites connues, ni corrigés en silence ni ignorés en silence. Je préfère le dire ici plutôt que vous le laisser lire dans le dépôt. Enfin, les gates : le harness compte le travail qu'un handler a fait, donc un verdict ne repose plus sur sa seule parole, mais pour la plupart des types de gate, c'est encore le handler qui décide quand demander, de sorte que le code possède l'attente et la réponse, mais pas la détection. J'ai aussi listé les handlers d'exceptions trop larges : 148, dont 5 transforment une lecture échouée en valeur inoffensive sur un chemin de sécurité. Listés, pas corrigés. MAGI sert un seul opérateur, sous Linux, avec Docker Engine sur l'hôte.",
+    "minutes": 0.6,
+    "sources": [
+      {
+        "label": "docs/security.md · Known limits",
+        "url": "../magi-public/docs/security.md"
+      },
+      {
+        "label": "docs/adr/0019 · work is what the harness observes",
+        "url": "../magi-public/docs/adr/0019-work-is-what-the-harness-observes.md"
+      },
+      {
+        "label": "docs/adr/0026 · the harness is built against mistakes",
+        "url": "../magi-public/docs/adr/0026-the-harness-is-built-against-mistakes.md"
+      },
+      {
+        "label": "Author notes · publication findings (IPv6 reading, metadata name, secret-gated paths, exception handlers)",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "id": "v4-next",
+    "type": "cards",
+    "kicker": "V4 · next",
     "title": "What I would build next.",
     "cards": [
       {
-        "title": "A refuter before the reviewer",
-        "text": "An adversarial pass that tries to kill the finding before anyone accepts it."
+        "title": "The planner out of shadow",
+        "text": "Let stage and open_surface take effect, once plannercheck and paired runs show it makes the right calls."
       },
       {
         "title": "Real egress containment",
@@ -1821,24 +2190,24 @@
         "text": "Stop depending on pi. The client is small; owning it removes the last borrowed layer."
       }
     ],
-    "notes": "Three things, in the order I would do them. First, an adversarial refuter before the reviewer: today the reviewer comes from another model family, but it is asked to judge, not to attack; an explicit attempt to kill the finding would catch the kind of false positive two reviews let through in August. Second, real egress containment: the pod inside an immutable VM sandbox whose network egress is actually enforced, added beneath the scope check, not instead of it. The argument check keeps deciding what a call may name; the sandbox makes sure nothing else leaves. That is the guarantee I deleted the sidecar for not providing; the proper version needs its own design pass and decisions on TLS. Third, a runner of my own. pi is a minimal client and it was the right call for October, but it is still a borrowed layer with its own release pace and auth extension; the loop, the tools and the knowledge are already mine, and the client is the smallest part left. Further down the list: a held-out target nobody has seen, retest-a-fix, a typed HTTP tool. Ruled out, and written down as ruled out: models orchestrating models, vector memory.",
-    "minutes": 0.68,
+    "notes": "Trois choses, dans l'ordre où je les ferais. Premièrement, sortir le planner du mode shadow. Il journalise 12 types de directives et en applique peu par défaut ; stage et open_surface décident quel travail a lieu, et je ne les nommerai pas tant que plannercheck et un run apparié n'auront pas dit que le planner prend la bonne décision. Deuxièmement, un vrai confinement de l'egress : le pod dans un sandbox VM immuable dont l'egress réseau est réellement imposé, ajouté sous le scope check, pas à sa place. Le contrôle des arguments continue de décider ce qu'un appel a le droit de nommer ; le sandbox s'assure que rien d'autre ne sort. C'est la garantie que le sidecar ne fournissait pas, et c'est pour ça que je l'ai supprimé ; la version correcte demande sa propre passe de conception et des décisions sur TLS. Troisièmement, un runner à moi. pi est un client minimal et c'était le bon choix pour octobre, mais c'est encore une couche empruntée, avec son propre rythme de releases ; la boucle, les outils et la connaissance sont déjà à moi, et le client est la plus petite partie qui reste.\n\nLe refuter adversarial que je voulais en octobre est à moitié arrivé : chaque review de brouillon argumente désormais d'abord contre le brouillon et nomme la meilleure réfutation du vendor, et un finding high obtient une seconde famille. Une étape séparée dont le seul travail est de tuer le finding n'est toujours pas construite. Plus bas dans la liste : une cible held-out que personne n'a vue, retest-a-fix, un outil HTTP typé.",
+    "minutes": 0.6,
     "sources": [
       {
-        "label": ".omp/review/roadmap.md · follow-ups and ruled-out list",
-        "url": "../harnessV3/.omp/review/roadmap.md"
+        "label": "docs/operating.md · the planner’s session; scripts/plannercheck/README.md",
+        "url": "../magi-public/docs/operating.md"
       },
       {
         "label": "docs/adr/0004 · egress proxy designed, not built",
-        "url": "../harnessV3/docs/adr/0004-scope-is-an-argument-check.md"
+        "url": "../magi-public/docs/adr/0004-scope-is-an-argument-check.md"
       },
       {
         "label": "docs/adr/0001 · pi as the single runner, its consequences",
-        "url": "../harnessV3/docs/adr/0001-pi-single-runner.md"
+        "url": "../magi-public/docs/adr/0001-pi-single-runner.md"
       },
       {
-        "label": "Author interview · next steps",
-        "url": ""
+        "label": "docs/adr/0020 · every review argues against the draft",
+        "url": "../magi-public/docs/adr/0020-a-high-finding-is-confirmed-by-a-second-family.md"
       }
     ]
   },
@@ -1849,8 +2218,8 @@
     "title": "Seven lessons. Zero regrets. Some regrets.",
     "lead": null,
     "bullets": null,
-    "notes": "One lesson per click. Seven lessons, each one paid for by a slide you have already seen, and each one I learned by doing the opposite first. One: the library is what survived every rewrite; the plumbing around it I have now replaced twice. Two: after compaction the orchestrator wrote 583 lines around a cleared blocker; the ledger holds the truth, the context window holds whatever it remembers feeling. Three: a cap of twenty-four allowed fifty-nine attempts because nothing read the cap; I wrote a lot of caps like that. Four: V2 asked prompts, hooks and tools to do each other’s jobs; in V3 coordinator code owns the protocol, prompts the responsibility, skills the craft, tools the capability. Five: refusals arrived on day one of V1 and are still here; the difference is that each one is now classified, routed along a chain and logged with the model that actually answered. Six: I built V1 to understand harnesses, V2 to understand controls, and only then knew enough to throw the loop away; I am not promising there is no V4. Seven: V2 had a backlog with done, prose-only and open columns, and V3 has replay tests for debrief failures; before that, my debriefs were very well-written diaries.",
-    "minutes": 0.77,
+    "notes": "Une leçon par clic. Sept leçons, chacune payée par une slide que vous avez déjà vue, et chacune apprise en faisant d'abord le contraire. Un : la bibliothèque est ce qui a survécu à chaque réécriture ; la plomberie autour, je l'ai maintenant remplacée deux fois. Deux : après la compaction, l'orchestrator a écrit 583 lignes autour d'un blocker pourtant levé ; le ledger détient la vérité, la fenêtre de contexte détient ce dont elle croit se souvenir. Trois : un plafond de 24 autorisait 59 tentatives parce que rien ne lisait le plafond ; j'ai écrit beaucoup de plafonds comme ça. Quatre : V2 demandait aux prompts, aux hooks et aux outils de faire le travail les uns des autres ; depuis V3, le code du coordinator possède le protocole, les prompts la responsabilité, les skills le savoir-faire, les outils la capacité. Cinq : les refus sont arrivés dès le premier jour de V1 et sont toujours là ; la différence, c'est que chacun est maintenant classé, routé le long d'une chaîne et journalisé avec le modèle qui a réellement répondu. Six : j'ai construit V1 pour comprendre les harnesses, V2 pour comprendre les contrôles, et c'est seulement là que j'en savais assez pour jeter la boucle ; V4 a commencé le jour où j'ai réécrit le front, et je ne promets pas qu'il n'y aura pas de V5. Sept : V2 avait un backlog avec des colonnes done, prose-only et open, et V3 a des replay tests pour les échecs de debrief ; avant ça, mes debriefs étaient des journaux intimes très bien écrits.",
+    "minutes": 0.68,
     "sources": [],
     "items": [
       "Skills are the asset. Plumbing is a hobby.",
@@ -1882,8 +2251,8 @@
         "text": "Take one debrief failure and make it fail the build if it comes back."
       }
     ],
-    "notes": "If you already have a harness, here are three changes you can make without a rewrite. First, extract reusable technique from your role prompts into skills, and pick one durable home for facts, attempts, dead ends and obligations. Be explicit about what still lives elsewhere. Second, take one limit that you currently trust the model to obey, move it into code, and test that the code actually reads it. While you are there, make model identity, failure cause and evidence traceable, including the case where a review does not finish.\n\nThird, take one real failure from a debrief and keep it as a regression test. If you do not have a harness, build a loop small enough that you can explain every transition before adding more roles. The seven lessons reduce to an old engineering idea: make the important state and boundaries explicit. The new part is how confidently an AI system can narrate around the places where you forgot to.",
-    "minutes": 0.7,
+    "notes": "Si vous avez déjà un harness, voici trois changements que vous pouvez faire sans tout réécrire. Premièrement, extrayez la technique réutilisable de vos prompts de rôles pour en faire des skills, et choisissez un seul foyer durable pour les faits, les tentatives, les impasses et les obligations. Soyez explicites sur ce qui vit encore ailleurs. Deuxièmement, prenez une limite que vous laissez aujourd'hui au modèle le soin de respecter, déplacez-la dans le code, et testez que le code la lit vraiment. Pendant que vous y êtes, rendez traçables l'identité du modèle, la cause de l'échec et les preuves, y compris le cas où une review ne se termine pas.\n\nTroisièmement, prenez un vrai échec issu d'un debrief et gardez-le comme test de régression. Si vous n'avez pas de harness, construisez une boucle assez petite pour pouvoir expliquer chaque transition avant d'ajouter d'autres rôles. Les sept leçons se résument à une vieille idée d'ingénierie : rendre explicites l'état et les frontières qui comptent. Ce qui est nouveau, c'est avec quelle assurance un système d'IA peut raconter tout autour des endroits où vous avez oublié de le faire.",
+    "minutes": 0.62,
     "sources": [],
     "lead": null
   },
@@ -1897,7 +2266,7 @@
       "calimsec.com",
       "calimsha on Discord · Twitter · GitHub"
     ],
-    "notes": "Thank you. The point of the talk was not a repository name. It was knowing what I am willing to trust: skills stay portable, the truth lives outside the context window, real limits live in code, and a debrief that changes nothing is a souvenir. I am happy to argue about where I drew the boundaries wrong. I will not discuss exam content, private targets or unpublished numbers. Find me as calimsha on Discord, Twitter and GitHub, or at calimsec.com. The closing joke is literal: the clanker is not taking questions, I am.",
+    "notes": "Merci. Le propos du talk n'était pas un nom de dépôt. C'était de savoir ce à quoi j'accepte de faire confiance : les skills restent portables, la vérité vit en dehors de la fenêtre de contexte, les vraies limites vivent dans le code, et un debrief qui ne change rien est un souvenir. Je suis ravi de débattre des endroits où j'ai tracé les frontières de travers. Je ne discuterai ni du contenu des examens, ni des cibles privées, ni des chiffres non publiés. Vous me trouvez sous le nom calimsha sur Discord, Twitter et GitHub, ou sur calimsec.com. La blague de fin est littérale : le clanker ne prend pas de questions, c'est moi qui les prends.",
     "minutes": 4,
     "sources": []
   }

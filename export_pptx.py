@@ -201,7 +201,7 @@ def table(slide, cols, rows, y, tint=True, font_size=25):
 
 # ---------- meme overlays (fractions of the image box, mirrored from theme.css) ----------
 OUTLINE = ('000000', 1.6)
-def meme_caption(slide, ix, iy, iw, ih, stem, panels):
+def meme_caption(slide, ix, iy, iw, ih, stem, panels, logos=()):
     def cap(t, fx, fy, fw, fh, size=40, font=IMPACT, color=RGBColor(0xFF, 0xFF, 0xFF), align=PP_ALIGN.CENTER, caps=True, anchor=MSO_ANCHOR.TOP, outline=OUTLINE):
         text(slide, ix + iw * fx, iy + ih * fy, iw * fw, ih * fh, t, size=size, font=font, color=color, align=align, caps=caps, anchor=anchor, outline=outline, line_spacing=1.05)
     dark = RGBColor(0x10, 0x12, 0x15)
@@ -228,6 +228,14 @@ def meme_caption(slide, ix, iy, iw, ih, stem, panels):
     elif stem == 'first-time':
         if len(panels) > 0: cap(panels[0], 0.52, 0.04, 0.46, 0.12, size=26)
         if len(panels) > 1: cap(panels[1], 0.03, 0.54, 0.46, 0.12, size=26)
+    elif stem == 'friendship-ended':
+        for k, (fx, fy, fw, chip) in enumerate([(0.745, 0.02, 0.15, False), (0.415, 0.245, 0.13, True), (0.07, 0.575, 0.13, True), (0.80, 0.585, 0.13, True)]):
+            if k < len(logos) and logos[k]:
+                d = iw * fw
+                if chip:
+                    c = rect(slide, ix + iw * fx, iy + ih * fy, d, d, fill=RGBColor(0xFF, 0xFF, 0xFF), line=RGBColor(0xFF, 0xFF, 0xFF), shape=MSO_SHAPE.OVAL, lw=1.5)
+                    etree.SubElement(c.fill._xPr.find(qn('a:solidFill'))[0], qn('a:alpha')).set('val', '55000')
+                picture(slide, PNG / f'logo-{Path(logos[k]).stem}.png', ix + iw * fx + d * 0.19, iy + ih * fy + d * 0.19, d * 0.62, d * 0.62)
     elif stem == 'doge':
         cols = ['FF5AD9', '7CFF5A', 'FFD83D', '5AD9FF', 'FF8A5A']; pos = [(0.05, 0.05), (0.62, 0.14), (0.06, 0.44), (0.58, 0.62), (0.40, 0.86)]
         for k, t in enumerate(panels[:5]):
@@ -246,7 +254,7 @@ def meme_slide(slide, s):
         iw, ih = fit(path, 1420, min(530, FOOT_Y - by)); ix, iy = PAD_L + (CONTENT_W - iw) / 2, by
     rect(slide, ix - 12, iy - 12, iw + 24, ih + 24, fill=SURFACE, line=BORDER)
     picture(slide, path, ix, iy, iw, ih)
-    meme_caption(slide, ix, iy, iw, ih, Path(s['image']).stem, [p for p in s.get('panels', [])])
+    meme_caption(slide, ix, iy, iw, ih, Path(s['image']).stem, [p for p in s.get('panels', [])], s.get('logos', []))
 
 def contact_row(slide, y):
     x = PAD_L
@@ -287,7 +295,7 @@ def build(s):
         p = PNG / Path(s['image']).with_suffix('.png').name; w, h = fit(p, CONTENT_W, 480); picture(sl, p, PAD_L, y, w, h)
     elif kind == 'screenshot':
         s['_body_y'] = chrome(sl, s['_i'], s.get('kicker'), s['title']); y = lead_block(sl, s)
-        p = ROOT / 'assets' / s.get('image', 'magi-console.png'); w, h = fit(p, CONTENT_W, 560)
+        p = ROOT / 'assets' / s['image']; w, h = fit(p, CONTENT_W, 560)
         pic = picture(sl, p, PAD_L + (CONTENT_W - w) / 2, y, w, h); pic.line.color.rgb = BORDER; pic.line.width = Pt(0.75)
     elif kind == 'comparison':
         s['_body_y'] = chrome(sl, s['_i'], s.get('kicker'), s['title']); y = lead_block(sl, s)
